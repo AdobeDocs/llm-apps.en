@@ -141,7 +141,7 @@ Adobe provides a live demo app built for Sunstar oral care that you can connect 
 
 Here are resources to help you get the most out of Adobe LLM Apps:
 
-- **[Join the beta program](#)** — Partner with Adobe to shape the future of AI-driven customer journeys inside LLMs and secure first-mover advantage in AI performance channels.
+- Join the beta program— Partner with Adobe to shape the future of AI-driven customer journeys inside LLMs and secure first-mover advantage in AI performance channels.
 - **[Adobe Experience Manager documentation](https://experienceleague.adobe.com/en/docs/experience-manager)** — Learn about the AEM platform that powers LLM Apps.
 - **[Adobe Customer Journey Analytics](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-landing)** — Explore the analytics capabilities underlying LLM Apps reporting.
 - **[Adobe LLM Optimizer](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/home)** — Complement LLM Apps with brand visibility tracking and generative engine optimization.

@@ -21,8 +21,6 @@ The system begins scanning your AEM experience fragments and website to generate
 
 > **Note:** If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
 
----
-
 ### Step 2: Review and customize actions
 
 Once action generation is complete, navigate to **LLM Actions** to review the suggested actions.
@@ -45,8 +43,6 @@ Repeat this process for each action. When all actions are reviewed, a confirmati
 
 > **Tip:** You can also create actions manually by clicking **Create Action** at the top of the LLM Actions page.
 
----
-
 ### Step 3: Deploy your app
 
 1. From the **Your app** overview page, click **Deploy**.
@@ -60,8 +56,6 @@ Once deployed to staging, the **Test the app** section on the **Your app** page 
 After staging validation is complete, repeat the deployment process and select **Production** as the target environment.
 
 > **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your Adobe account representative for guidance on this step.
-
----
 
 ### Step 4: Link and test inside ChatGPT
 
@@ -87,8 +81,6 @@ To test your deployed app inside ChatGPT:
    - *"I'd like to schedule a test drive."*
    - *"Build me a custom BMW."*
 
----
-
 ### Step 5: Control visibility after deployment
 
 After deployment, you can enable or disable individual actions from the **Your app** overview page without triggering a full redeployment.
@@ -96,8 +88,6 @@ After deployment, you can enable or disable individual actions from the **Your a
 Each action card displays a **Visibility** toggle. Turning a toggle off hides that action from the live LLM surface immediately.
 
 > **Note:** If you update and re-review an action after deployment, a *Deployment needed* banner appears. Redeploy the app to apply the latest changes.
-
----
 
 ## Analytics
 
@@ -123,8 +113,6 @@ For deeper analysis, click **Open in CJA** to access full Customer Journey Analy
 - **Conversation tone and sentiment** — Measure the emotional tone of conversations that activated your brand experiences.
 - **Augmented existing analytics** — Combine LLM interaction data with your existing web and app analytics for a unified view of the customer journey.
 
----
-
 ## Try a live demo: The Sunstar app
 
 Adobe provides a live demo app built for Sunstar oral care that you can connect to your own ChatGPT account today — no deployment required.
@@ -149,8 +137,6 @@ Adobe provides a live demo app built for Sunstar oral care that you can connect 
    - Click **More details** on one of the product cards that appears.
    - *"Find a nearby store where I can buy it."*
 
----
-
 ## Learn more
 
 Here are resources to help you get the most out of Adobe LLM Apps:
@@ -159,7 +145,3 @@ Here are resources to help you get the most out of Adobe LLM Apps:
 - **[Adobe Experience Manager documentation](https://experienceleague.adobe.com/en/docs/experience-manager)** — Learn about the AEM platform that powers LLM Apps.
 - **[Adobe Customer Journey Analytics](https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-landing)** — Explore the analytics capabilities underlying LLM Apps reporting.
 - **[Adobe LLM Optimizer](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/home)** — Complement LLM Apps with brand visibility tracking and generative engine optimization.
-
----
-
-*Adobe LLM Apps is part of Adobe Experience Manager. This product is currently in beta. Features, UI, and documentation are subject to change.*

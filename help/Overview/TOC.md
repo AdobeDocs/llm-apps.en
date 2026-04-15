@@ -7,4 +7,4 @@ user-guide-description: LLM Apps documentation.
 # LLM Apps guide {#using}
 
 + [Overview](overview.md)
-+ [Quickstart Guide](quickstart.md)
++ [Quickstart Guide](../Quickstart/quickstart.md)

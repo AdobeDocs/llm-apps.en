@@ -11,8 +11,8 @@ Follow these steps to create your first LLM App and deploy it to a staging envir
 1. Log in to Adobe Experience Manager and navigate to **LLM Apps**.
 2. Click **Create App**.
 3. In the *Create LLM App* dialog, provide the following:
-   - **LLM App Name** — A display name for your app (for example, *Frescopa App*).
-   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Frescopa and a coffee testing  through ChatGPT*).
+   - **LLM App Name** — A display name for your app (for example: *Frescopa App*).
+   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Frescopa and a coffee testing through ChatGPT*).
    - **Your website** — The URL of your brand website (for example, `www.frescopa.com`). LLM Apps uses this to create pre-configured actions.
    - **Select repository** — Choose the GitHub repository where LLM widgets will be stored and managed.
 4. Click **Create LLM App**.
@@ -36,7 +36,7 @@ For each action, you can:
 1. Click **Review** to open the action detail view.
 2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the widget and opens a pull request in your repository.
 3. Once the pull request is merged, update the **LLM Widget Link** to point to the main branch URL.
-4. Under **Action details**, review or edit the action description, annotations (Destructive hint, Open world hint, Read only hint), and OpenAI metadata.
+4. Under **Action details**, review or edit the action description, annotations (*Destructive hint, Open world hint, Read only hint*), and OpenAI metadata.
 5. Click **Mark as reviewed** when the action is ready.
 
 Repeat this process for each action you want to publish. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
@@ -51,7 +51,7 @@ Repeat this process for each action you want to publish. When all actions are re
 
 The app status updates to *Deployed to staging* and all reviewed actions are activated in that environment.
 
-Once deployed to staging, the **Test the app** section on the **Your app** page generates a shareable URL that you and your teammates can use to validate the experience inside ChatGPT.
+Once deployed to staging, the **Test the app** section on the **Your app** page generates a shareable URL that you and your teamm can use to validate the experience inside ChatGPT.
 
 After staging validation is complete, repeat the deployment process and select **Production** as the target environment.
 
@@ -77,9 +77,9 @@ To test your deployed app inside ChatGPT:
 1. Open a new ChatGPT chat window.
 2. Click the **+** icon and select your app from **More**.
 3. Try prompts aligned to your configured actions — for example:
-   - *"What BMW models are available to lease right now?"*
-   - *"I'd like to schedule a test drive."*
-   - *"Build me a custom BMW."*
+   - *"What coffee types are available right now?"*
+   - *"I'd like to schedule a coffee tasting."*
+   - *"Build me a coffee blend."*
 
 ### Step 5: Control visibility after deployment
 
@@ -117,30 +117,34 @@ For deeper analysis, click **Open in CJA** to access full Customer Journey Analy
 
 Adobe provides a live demo app built for Freshcopa that you can connect to your own ChatGPT account today — no deployment required.
 
-**Step 1 — Link the Sunstar app to ChatGPT**
+**Step 1 — Link the Frescopa app to ChatGPT**
 
 1. Go to www.chatgpt.com.
 2. Login to your ChatGPT corportate account with your Adobe email address and go through the normal SSO process.
 3. Open Profile settings by clicking on the botton left side account icon.
 4. Open Settings and click on the Apps menu.
-5. Enable developer mode by clicking on Advanced settings (from within the Apps menu) and turn the switch on.
+![image](/help/assets/screenshot1.png)
+5. Enable developer mode by clicking on Advanced settings (from within the Apps menu) and toggle the switch on.
+![image](/help/assets/screenshot2.png)
 6. Go back in the Apps menu and click on Create App.
 7. In the pop-up of the model introduce the following items:
    - Name of the app: can be anything. You can name it FrescopaApp
    - CP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
    - Authentication: No authentication
-   - Check the "I understand and want to continue" and click create
-
-   You have now added your application within your account and you can test the application
+   - Check the "I understand and want to continue" and click create.
+   ![image](/help/assets/screenshot3.png)
+   You have now added your application within your account and you can test the application.
 8. Clicking on create will create an entry of the app inside your app lists. 
+![image](/help/assets/screenshot4.png)
 9. By clicking on the arrow next to the app name you can see the actions that this application has: 
    - getCofeeList
    - getCofeeDetails
    - booktesting
 
-   All of these actions and their widgets are available for ChatGPT to use within a conversation
+   All of these actions and their widgets are available for ChatGPT to use within a conversation.
+   ![image](/help/assets/screenshot5.png)
    Note: scroll to the end to show actions and widgets. Widgets are the UI consumers will interact with to finalize the action.
-10. Open a new Chatgpt windows to write prompts and test the application. Before writing a prompt chose the application that you just added by clicking the + sign and then go to More and chose FrescopaApp.
+10. Open a new Chatgpt windows to write prompts and test the application. Before writing a prompt chose the application that you just added by clicking the + sign and then go to More and chose Frescopa App.
 You can see that the app is "referenced" for every prompt. 
 11. Now, open a new conversation in ChatGPT and select the Frescopa App.
    The user begins with a natural question:
@@ -152,25 +156,26 @@ You can see that the app is "referenced" for every prompt.
       “Tell me more about House Blend - Dark Roast"
       ChatGPT now calls another action: getCoffeeDetails.
       So the conversation evolves naturally while the ChatGPT interacts with the brand’s systems behind the scenes.
-
+![image](/help/assets/screenshot6.png)
       Note: make sure that every prompt that you might have has the application added in the prompt referance.
-12. At the end of the response, ChatGPT suggests next best actions. One of them is: Book a tasting experience.
+12. At the end of the response, ChatGPT suggests next best actions. One of them is: "Book a tasting experience".
    This is where the ChatGPT moves from information to conversion.
    So the user asks:
    
       “Can you book a tasting near zipcode 12345?”
       ChatGPT now activates the booking action. Instead of sending the user to a website, a widget appears directly inside the conversation, allowing them to:
-    - choose a location
-    - select a date
+    - choose a location.
+    - select a date.
     - confirm the booking.
 The entire flow happens inside ChatGPT. No switching channels, no additional navigation.
+![image](/help/assets/screenshot7.png)
 
 ## Frescopa app live demo Summary
 
 This is powerful because it allows brands to:
 - show up at the exact moment of consumer intent — not just to answer questions, but to actually take action.
 - guide users through the right flow, activate real business outcomes, and complete the journey directly inside the conversation.
-- gaining visibility into what consumers ask and which actions they take
+- gaining visibility into what consumers ask and which actions they take.
 And brand can do this without rebuilding anything — by reusing existing APIs, content, and business logic, while maintaining full governance and control in AEM.
 
 So what we’re really seeing is a shift:

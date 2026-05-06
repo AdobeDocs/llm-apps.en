@@ -37,7 +37,7 @@ For each action, you can:
 2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the widget and opens a pull request in your repository.
 3. Once the pull request is merged, update the **LLM Widget Link** to point to the main branch URL.
 4. Under **Action details**, review or edit the action description, annotations (Destructive hint, Open world hint, Read only hint), and OpenAI metadata.
-6. Click **Mark as reviewed** when the action is ready.
+5. Click **Mark as reviewed** when the action is ready.
 
 Repeat this process for each action you want to publish. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
 

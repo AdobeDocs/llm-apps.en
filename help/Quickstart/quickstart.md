@@ -126,17 +126,17 @@ Adobe provides a live demo app built for Freshcopa that you can connect to your 
 5. Enable developer mode by clicking on Advanced settings (from within the Apps menu) and turn the switch on.
 6. Go back in the Apps menu and click on Create App.
 7. In the pop-up of the model introduce the following items:
-   * Name of the app: can be anything. You can name it FrescopaApp
-   * CP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
-   * Authentication: No authentication
-   * Check the "I understand and want to continue" and click create
+   - Name of the app: can be anything. You can name it FrescopaApp
+   - CP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
+   - Authentication: No authentication
+   - Check the "I understand and want to continue" and click create
 
    You have now added your application within your account and you can test the application
 8. Clicking on create will create an entry of the app inside your app lists. 
 9. By clicking on the arrow next to the app name you can see the actions that this application has: 
-   * getCofeeList
-   * getCofeeDetails
-   * booktesting
+   - getCofeeList
+   - getCofeeDetails
+   - booktesting
 
    All of these actions and their widgets are available for ChatGPT to use within a conversation
    Note: scroll to the end to show actions and widgets. Widgets are the UI consumers will interact with to finalize the action.
@@ -154,27 +154,27 @@ You can see that the app is "referenced" for every prompt.
       So the conversation evolves naturally while the ChatGPT interacts with the brand’s systems behind the scenes.
 
       Note: make sure that every prompt that you might have has the application added in the prompt referance.
-13. At the end of the response, ChatGPT suggests next best actions. One of them is: Book a tasting experience.
+12. At the end of the response, ChatGPT suggests next best actions. One of them is: Book a tasting experience.
    This is where the ChatGPT moves from information to conversion.
    So the user asks:
    
       “Can you book a tasting near zipcode 12345?”
       ChatGPT now activates the booking action. Instead of sending the user to a website, a widget appears directly inside the conversation, allowing them to:
-    * choose a location
-    *  select a date
-    *  confirm the booking.
+    - choose a location
+    -  select a date
+    -  confirm the booking.
 The entire flow happens inside ChatGPT. No switching channels, no additional navigation.
 
 ## Frescopa app live demo Summary
 
 This is powerful because it allows brands to:
-* show up at the exact moment of consumer intent — not just to answer questions, but to actually take action.
-* guide users through the right flow, activate real business outcomes, and complete the journey directly inside the conversation.
-* gaining visibility into what consumers ask and which actions they take
+- show up at the exact moment of consumer intent — not just to answer questions, but to actually take action.
+- guide users through the right flow, activate real business outcomes, and complete the journey directly inside the conversation.
+- gaining visibility into what consumers ask and which actions they take
 And brand can do this without rebuilding anything — by reusing existing APIs, content, and business logic, while maintaining full governance and control in AEM.
 
 So what we’re really seeing is a shift:
-* AI is no longer just a discovery channel — it becomes a place where business actually happens. 
+- AI is no longer just a discovery channel — it becomes a place where business actually happens. 
 
 If this is interesting to you, we’re currently working with a set of early customers to take these applications into production.
 You can get access to the product, start experimenting with your team, by joining our beta program. Just send us a mail at: llm-apps-beta@adobe.com

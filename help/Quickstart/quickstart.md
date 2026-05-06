@@ -11,13 +11,13 @@ Follow these steps to create your first LLM App and deploy it to a staging envir
 1. Log in to Adobe Experience Manager and navigate to **LLM Apps**.
 2. Click **Create App**.
 3. In the *Create LLM App* dialog, provide the following:
-   - **LLM App Name** — A display name for your app (for example, *Freshcopa App*).
-   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Freshcopa and request a sample with ChatGPT*).
-   - **Your website** — The URL of your brand website (for example, `www.Freshcopa.com`). LLM Apps uses this to create pre-configured actions.
+   - **LLM App Name** — A display name for your app (for example, *Frescopa App*).
+   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Frescopa and a coffee testing  through ChatGPT*).
+   - **Your website** — The URL of your brand website (for example, `www.frescopa.com`). LLM Apps uses this to create pre-configured actions.
    - **Select repository** — Choose the GitHub repository where LLM widgets will be stored and managed.
 4. Click **Create LLM App**.
 
-The system begins scanning your AEM website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
+The system begins scanning your AEM and website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
 
 > **Note:** If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
 

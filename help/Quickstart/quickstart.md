@@ -55,7 +55,7 @@ Once deployed to staging, the **Test the app** section on the **Your app** page 
 
 After staging validation is complete, repeat the deployment process and select **Production** as the target environment.
 
-> **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your Adobe account representative for guidance on this step.
+> **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your OpenAI account representative for guidance on this step.
 
 ### Step 4: Link and test inside ChatGPT
 
@@ -113,9 +113,9 @@ For deeper analysis, click **Open in CJA** to access full Customer Journey Analy
 - **Conversation tone and sentiment** — Measure the emotional tone of conversations that activated your brand experiences.
 - **Augmented existing analytics** — Combine LLM interaction data with your existing web and app analytics for a unified view of the customer journey.
 
-## Try a live demo: The Sunstar app
+## Try a live demo: The Frescopa app
 
-Adobe provides a live demo app built for Sunstar oral care that you can connect to your own ChatGPT account today — no deployment required.
+Adobe provides a live demo app built for Freshcopa that you can connect to your own ChatGPT account today — no deployment required.
 
 **Step 1 — Link the Sunstar app to ChatGPT**
 

@@ -119,23 +119,65 @@ Adobe provides a live demo app built for Freshcopa that you can connect to your 
 
 **Step 1 — Link the Sunstar app to ChatGPT**
 
-1. Log in to your ChatGPT paid account.
-2. Open **Settings → Apps → Advanced settings** and enable **Developer mode**.
-3. Go to **Apps → Create App** and enter:
-   - **Name:** `SunstarApp` (or any name)
-   - **MCP URL:** `https://publish-p169116-e1811065.adobeaemcloud.com/llma-boilerplate`
-   - **Authentication:** None
-4. Check *I understand and want to continue*, then click **Create**.
-5. Click the arrow next to the app name to view its available actions: *Get product list*, *List product details*, *Find nearby store*.
+1. Go to www.chatgpt.com.
+2. Login to your ChatGPT corportate account with your Adobe email address and go through the normal SSO process.
+3. Open Profile settings by clicking on the botton left side account icon.
+4. Open Settings and click on the Apps menu.
+5. Enable developer mode by clicking on Advanced settings (from within the Apps menu) and turn the switch on.
+6. Go back in the Apps menu and click on Create App.
+7. In the pop-up of the model introduce the following items:
+   - Name of the app: can be anything. You can name it FrescopaApp
+   - CP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
+   - Authentication: No authentication
+   - Check the "I understand and want to continue" and click create
 
-**Step 2 — Try some prompts**
+   You have now added your application within your account and you can test the application
+8. Clicking on create will create an entry of the app inside your app lists. 
+9. By clicking on the arrow next to the app name you can see the actions that this application has: 
+   - getCofeeList
+   - getCofeeDetails
+   - booktesting
 
-1. Open a new ChatGPT window.
-2. Click **+**, go to **More**, and select *SunstarApp*.
-3. Try the following prompts:
-   - *"I have sensitive gums, what do you recommend?"*
-   - Click **More details** on one of the product cards that appears.
-   - *"Find a nearby store where I can buy it."*
+   All of these actions and their widgets are available for ChatGPT to use within a conversation
+   Note: scroll to the end to show actions and widgets. Widgets are the UI consumers will interact with to finalize the action.
+10. Open a new Chatgpt windows to write prompts and test the application. Before writing a prompt chose the application that you just added by clicking the + sign and then go to More and chose FrescopaApp.
+You can see that the app is "referenced" for every prompt. 
+11. Now, open a new conversation in ChatGPT and select the Frescopa App.
+   The user begins with a natural question:
+   “I would love some exquisite coffee recommendations.”
+   ChatGPT understands the intent and automatically calls the getCoffeeList action. Instead of just returning text from it's own knowledge, ChatGPT retrieves structured live product data from the brand.
+
+      Now the user can continue refining their request.
+      For example:
+      “Tell me more about House Blend - Dark Roast"
+      ChatGPT now calls another action: getCoffeeDetails.
+      So the conversation evolves naturally while the ChatGPT interacts with the brand’s systems behind the scenes.
+
+      Note: make sure that every prompt that you might have has the application added in the prompt referance.
+12. At the end of the response, ChatGPT suggests next best actions. One of them is: Book a tasting experience.
+   This is where the ChatGPT moves from information to conversion.
+   So the user asks:
+   
+      “Can you book a tasting near zipcode 12345?”
+      ChatGPT now activates the booking action. Instead of sending the user to a website, a widget appears directly inside the conversation, allowing them to:
+    - choose a location
+    - select a date
+    - confirm the booking.
+The entire flow happens inside ChatGPT. No switching channels, no additional navigation.
+
+## Frescopa app live demo Summary
+
+This is powerful because it allows brands to:
+- show up at the exact moment of consumer intent — not just to answer questions, but to actually take action.
+- guide users through the right flow, activate real business outcomes, and complete the journey directly inside the conversation.
+- gaining visibility into what consumers ask and which actions they take
+And brand can do this without rebuilding anything — by reusing existing APIs, content, and business logic, while maintaining full governance and control in AEM.
+
+So what we’re really seeing is a shift:
+- AI is no longer just a discovery channel — it becomes a place where business actually happens. 
+
+If this is interesting to you, we’re currently working with a set of early customers to take these applications into production.
+You can get access to the product, start experimenting with your team, by joining our beta program. Just send us a mail at: llm-apps-beta@adobe.com
 
 ## Learn more
 

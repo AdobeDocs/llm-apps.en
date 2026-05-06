@@ -161,8 +161,8 @@ You can see that the app is "referenced" for every prompt.
       “Can you book a tasting near zipcode 12345?”
       ChatGPT now activates the booking action. Instead of sending the user to a website, a widget appears directly inside the conversation, allowing them to:
     - choose a location
-    -  select a date
-    -  confirm the booking.
+    - select a date
+    - confirm the booking.
 The entire flow happens inside ChatGPT. No switching channels, no additional navigation.
 
 ## Frescopa app live demo Summary

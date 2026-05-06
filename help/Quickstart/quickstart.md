@@ -11,13 +11,13 @@ Follow these steps to create your first LLM App and deploy it to a staging envir
 1. Log in to Adobe Experience Manager and navigate to **LLM Apps**.
 2. Click **Create App**.
 3. In the *Create LLM App* dialog, provide the following:
-   - **LLM App Name** — A display name for your app (for example, *BMW App*).
-   - **LLM App description** — A short description of what the app does (for example, *Helps users discover BMW models and book a test drive through ChatGPT*).
-   - **Your website** — The URL of your brand website (for example, `www.bmw.com`). LLM Apps uses this to create pre-configured actions.
+   - **LLM App Name** — A display name for your app (for example, *Freshcopa App*).
+   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Freshcopa and request a sample with ChatGPT*).
+   - **Your website** — The URL of your brand website (for example, `www.Freshcopa.com`). LLM Apps uses this to create pre-configured actions.
    - **Select repository** — Choose the GitHub repository where LLM widgets will be stored and managed.
 4. Click **Create LLM App**.
 
-The system begins scanning your AEM experience fragments and website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
+The system begins scanning your AEM website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
 
 > **Note:** If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
 
@@ -34,12 +34,12 @@ Each action card displays:
 For each action, you can:
 
 1. Click **Review** to open the action detail view.
-2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the action and opens a pull request in your repository.
+2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the widget and opens a pull request in your repository.
 3. Once the pull request is merged, update the **LLM Widget Link** to point to the main branch URL.
 4. Under **Action details**, review or edit the action description, annotations (Destructive hint, Open world hint, Read only hint), and OpenAI metadata.
 5. Click **Mark as reviewed** when the action is ready.
 
-Repeat this process for each action. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
+Repeat this process for each action you want to publish. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
 
 > **Tip:** You can also create actions manually by clicking **Create Action** at the top of the LLM Actions page.
 
@@ -55,7 +55,7 @@ Once deployed to staging, the **Test the app** section on the **Your app** page 
 
 After staging validation is complete, repeat the deployment process and select **Production** as the target environment.
 
-> **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your Adobe account representative for guidance on this step.
+> **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your OpenAI account representative for guidance on this step.
 
 ### Step 4: Link and test inside ChatGPT
 
@@ -113,9 +113,9 @@ For deeper analysis, click **Open in CJA** to access full Customer Journey Analy
 - **Conversation tone and sentiment** — Measure the emotional tone of conversations that activated your brand experiences.
 - **Augmented existing analytics** — Combine LLM interaction data with your existing web and app analytics for a unified view of the customer journey.
 
-## Try a live demo: The Sunstar app
+## Try a live demo: The Frescopa app
 
-Adobe provides a live demo app built for Sunstar oral care that you can connect to your own ChatGPT account today — no deployment required.
+Adobe provides a live demo app built for Freshcopa that you can connect to your own ChatGPT account today — no deployment required.
 
 **Step 1 — Link the Sunstar app to ChatGPT**
 

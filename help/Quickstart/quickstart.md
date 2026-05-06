@@ -11,13 +11,13 @@ Follow these steps to create your first LLM App and deploy it to a staging envir
 1. Log in to Adobe Experience Manager and navigate to **LLM Apps**.
 2. Click **Create App**.
 3. In the *Create LLM App* dialog, provide the following:
-   - **LLM App Name** — A display name for your app (for example, *BMW App*).
-   - **LLM App description** — A short description of what the app does (for example, *Helps users discover BMW models and book a test drive through ChatGPT*).
-   - **Your website** — The URL of your brand website (for example, `www.bmw.com`). LLM Apps uses this to create pre-configured actions.
+   - **LLM App Name** — A display name for your app (for example, *Frescopa App*).
+   - **LLM App description** — A short description of what the app does (for example, *Helps users discover Frescopa and a coffee testing  through ChatGPT*).
+   - **Your website** — The URL of your brand website (for example, `www.frescopa.com`). LLM Apps uses this to create pre-configured actions.
    - **Select repository** — Choose the GitHub repository where LLM widgets will be stored and managed.
 4. Click **Create LLM App**.
 
-The system begins scanning your AEM experience fragments and website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
+The system begins scanning your AEM and website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
 
 > **Note:** If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
 
@@ -34,12 +34,12 @@ Each action card displays:
 For each action, you can:
 
 1. Click **Review** to open the action detail view.
-2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the action and opens a pull request in your repository.
+2. Under **LLM Widget details**, connect your GitHub owner and repository name, then click **Generate LLM Widget**. The system creates the layout, components, and fields for the widget and opens a pull request in your repository.
 3. Once the pull request is merged, update the **LLM Widget Link** to point to the main branch URL.
 4. Under **Action details**, review or edit the action description, annotations (Destructive hint, Open world hint, Read only hint), and OpenAI metadata.
-5. Click **Mark as reviewed** when the action is ready.
+6. Click **Mark as reviewed** when the action is ready.
 
-Repeat this process for each action. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
+Repeat this process for each action you want to publish. When all actions are reviewed, a confirmation banner appears: *All actions are reviewed! Now you need to go to the deployment page to deploy your app.*
 
 > **Tip:** You can also create actions manually by clicking **Create Action** at the top of the LLM Actions page.
 

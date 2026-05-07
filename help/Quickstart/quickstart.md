@@ -1,6 +1,6 @@
 ---
 title: Quickstart Guide
-description: This is the Quickstart Guide.
+description: This is the Adove LLM Apps Quickstart Guide.
 ---
 ## Quickstart guide
 

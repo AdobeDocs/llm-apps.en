@@ -123,7 +123,7 @@ Adobe provides a live demo app built for Freshcopa that you can connect to your 
 2. Login to your ChatGPT corportate account with your Adobe email address and go through the normal SSO process.
 3. Open Profile settings by clicking on the botton left side account icon.
 4. Open Settings and click on the Apps menu.
-![image](help/assets/screenshot1.png)
+![image](/help/assets/screenshot1.png)
 5. Enable developer mode by clicking on Advanced settings (from within the Apps menu) and toggle the switch on.
 ![image](/help/assets/screenshot2.png)
 6. Go back in the Apps menu and click on Create App.

@@ -129,7 +129,7 @@ Adobe provides a live demo app built for Freshcopa that you can connect to your 
 6. Go back in the Apps menu and click on Create App.
 7. In the pop-up of the model introduce the following items:
    - Name of the app: can be anything. You can name it FrescopaApp
-   - CP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
+   - MCP url: https://publish-p169116-e1811065.adobeaemcloud.com/frescopa
    - Authentication: No authentication
    - Check the "I understand and want to continue" and click create.
    ![image](/help/assets/screenshot3.png)

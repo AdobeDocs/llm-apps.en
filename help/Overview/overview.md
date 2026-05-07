@@ -11,8 +11,6 @@ description: This is the article overview.
 
 Adobe LLM Apps is a new capability within Adobe Experience Manager (AEM) that lets brands deploy interactive, brand-controlled experiences directly inside AI assistants like ChatGPT. Instead of being passively mentioned in AI-generated answers, brands can guide customers through product discovery, availability checks, bookings, and more — all without the customer ever leaving the conversation.
 
-Adobe LLM Apps is a new capability within Adobe Experience Manager (AEM) that lets brands deploy interactive, brand-controlled experiences directly inside AI assistants like ChatGPT. Instead of being passively mentioned in AI-generated answers, brands can guide customers through product discovery, availability checks, bookings, and more — all without the customer ever leaving the conversation.
-
 ## Get started with LLM Apps
 
 **[LLM Apps overview](#what-is-adobe-llm-apps)**
@@ -21,11 +19,11 @@ Learn about how Adobe LLM Apps turns AI conversations into brand-owned, actionab
 
 **[Quickstart guide](#quickstart-guide)**
 Learn how to create your first LLM App, configure actions, and deploy to ChatGPT.
-*[Learn more](#quickstart-guide)*
+*[Learn more](/help/Quickstart/quickstart.md)*
 
 **[Analytics overview](#analytics)**
 Learn how to measure action performance, user intent, and conversion inside LLM conversations.
-*[Learn more](#analytics)*
+*[Learn more](/help/Quickstart/quickstart.md#analytics)*
 
 ## What is Adobe LLM Apps?
 

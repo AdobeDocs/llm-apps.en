@@ -6,8 +6,7 @@ description: This is the article overview for Adobe LLM Apps.
 # Overview
 
 >[!NOTE]
->
->Adboe Large Language Model (LLM) Applicationss is currently in Beta. For any questions, or to join the Beta, send an email to llm-apps-beta@adobe.com. Once you are approved, you will be able to submit your app to ChatGPT Apps Marketplace. 
+>Adobe Large Language Model (LLM) applications is currently in Beta. For any questions, or to join the Beta, send an email to llm-apps-beta@adobe.com. Once you are approved, you will be able to submit your app to ChatGPT Apps Marketplace. 
 
 Adobe LLM Apps is a new capability within Adobe Experience Manager (AEM) that lets brands deploy interactive, brand-controlled experiences directly inside AI assistants like ChatGPT. Instead of being passively mentioned in AI-generated answers, brands can guide customers through product discovery, availability checks, bookings, and more — all without the customer ever leaving the conversation.
 

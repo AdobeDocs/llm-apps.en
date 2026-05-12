@@ -19,7 +19,7 @@ Follow these steps to create your first LLM App and deploy it to a staging envir
 
 The system begins scanning your AEM and website to generate intelligent action pre-configurations. This initial setup takes approximately 10 minutes.
 
-> **Note:** If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
+> [!NOTE] If your repository does not appear in the list, go to **Manage Repos on GitHub** to add it.
 
 ### Step 2: Review and customize actions
 
@@ -55,7 +55,7 @@ Once deployed to staging, the **Test the app** section on the **Your app** page 
 
 After staging validation is complete, repeat the deployment process and select **Production** as the target environment.
 
-> **Note:** After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your OpenAI account representative for guidance on this step.
+> [!NOTE] After deployment to production, you must also connect the LLM App to the LLM surface (for example, publish it to the OpenAI marketplace). Contact your OpenAI account representative for guidance on this step.
 
 ### Step 4: Link and test inside ChatGPT
 
@@ -87,7 +87,7 @@ After deployment, you can enable or disable individual actions from the **Your a
 
 Each action card displays a **Visibility** toggle. Turning a toggle off hides that action from the live LLM surface immediately.
 
-> **Note:** If you update and re-review an action after deployment, a *Deployment needed* banner appears. Redeploy the app to apply the latest changes.
+> [!NOTE] If you update and re-review an action after deployment, a *Deployment needed* banner appears. Redeploy the app to apply the latest changes.
 
 ## Analytics
 

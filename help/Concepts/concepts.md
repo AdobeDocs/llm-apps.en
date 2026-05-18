@@ -67,9 +67,9 @@ For EDS widget setup — including EDS project setup, the block contract, and th
 Your handler code runs on **Adobe I/O Runtime**, Adobe's serverless platform. You never build or deploy manually. When you click **Deploy** in the LLM Apps UI, the pipeline:
 
 1. Fetches the latest action metadata from the API and writes `actions.json`.
-2. Clones your linked GitHub repository.
-3. Runs `npm install` and webpack to produce a single `dist/index.js` bundle.
-4. Deploys the bundle to your app's I/O Runtime namespace.
+1. Clones your linked GitHub repository.
+1. Runs `npm install` and webpack to produce a single `dist/index.js` bundle.
+1. Deploys the bundle to your app's I/O Runtime namespace.
 
 The deployed MCP server automatically handles MCP protocol communication, action discovery and registration, request routing to the correct handler, and widget resolution.
 

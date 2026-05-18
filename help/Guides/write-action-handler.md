@@ -106,8 +106,7 @@ Here is a `search-products` handler example. It accepts an optional `category` f
 
 >[!NOTE]
 >
->This example uses a hardcoded product array for simplicity. In a real application you would
-typically call your own product API or database to fetch results dynamically.
+>This example uses a hardcoded product array for simplicity. In a real application you would typically call your own product API or database to fetch results dynamically.
 
 ```javascript
 // actions/search-products/index.js

@@ -166,13 +166,13 @@ return {
 };
 ```
 
-2. **LLM platform** opens a widget surface and loads `aem-embed.js` from the Script URL.
+1. **LLM platform** opens a widget surface and loads `aem-embed.js` from the Script URL.
 
-3. **`aem-embed.js`** connects to the host via the SDK, fetches `.plain.html` from the Widget URL, runs the EDS block pipeline, and calls `decorate(block, bridge)` on your block.
+1. **`aem-embed.js`** connects to the host via the SDK, fetches `.plain.html` from the Widget URL, runs the EDS block pipeline, and calls `decorate(block, bridge)` on your block.
 
-4. **Your block** reads the data from `bridge.toolResult` and renders the UI.
+1. **Your block** reads the data from `bridge.toolResult` and renders the UI.
 
-5. **User interaction** triggers `bridge.sendMessage(...)` or `bridge.callTool(...)`, sending a follow-up into the conversation.
+1. **User interaction** triggers `bridge.sendMessage(...)` or `bridge.callTool(...)`, sending a follow-up into the conversation.
 
 ## The `decorate(block, bridge)` contract
 

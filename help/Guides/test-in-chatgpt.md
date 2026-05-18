@@ -15,7 +15,7 @@ description: Learn how to add your deployed Adobe LLM App to ChatGPT and test it
 
 After a successful deployment, your app is running on Adobe I/O Runtime and exposes an MCP server URL. This guide shows you how to add it to ChatGPT and test it in a real conversation.
 
-### Plan requirements
+## Plan requirements
 
 Adding custom developer apps to ChatGPT is governed by OpenAI's subscription tiers — this is not an LLM Apps limitation, but rather how OpenAI currently manages access to custom MCP apps.
 

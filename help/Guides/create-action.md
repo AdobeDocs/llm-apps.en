@@ -5,7 +5,7 @@ description: Learn how to define an action in the LLM Apps UI, including metadat
 
 # Create an Action
 
-This guide walks you through defining an action in the LLM Apps UI. For background on what actions are and how they work, see [Core Concepts](/help/Concepts/concepts.md#actions).
+This guide walks you through defining an action in the LLM Apps UI. For background on what actions are and how they work, see [Core Concepts](/help/concepts/concepts.md#actions).
 
 ## Open the Actions page
 
@@ -48,7 +48,7 @@ The dialog has two tabs: **Action** and **Widget Metadata**.
   | **Open world hint** | The action interacts with external systems |
   | **Read only hint** | The action only reads data, never writes |
 
-  See [Reference: Metadata Fields](/help/Reference/reference-docs.md) for details.
+  See [Reference: Metadata Fields](/help/reference/reference-docs.md) for details.
 
 ### OpenAI metadata
 
@@ -69,7 +69,7 @@ The dialog has two tabs: **Action** and **Widget Metadata**.
 
 Each parameter has a **Name**, **Type** (String, Number, Integer, Boolean), **Description**, and a **Required** checkbox. Click **+ Add** to add more parameters.
 
-For more details, see [Reference: Action Parameters](/help/Reference/reference-docs.md).
+For more details, see [Reference: Action Parameters](/help/reference/reference-docs.md).
 
 ### Analytics
 
@@ -79,7 +79,7 @@ For more details, see [Reference: Action Parameters](/help/Reference/reference-d
 
 ## Widget Metadata tab
 
-This tab configures how the action's visual response is rendered in the LLM platform. For a full explanation of how widgets work, see [Guide: Set Up the Widget (EDS)](/help/Guides/widgets.md).
+This tab configures how the action's visual response is rendered in the LLM platform. For a full explanation of how widgets work, see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
 
 ![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
@@ -135,10 +135,10 @@ Each card shows the action name, description, type badge (**EDS**), deployment s
 
 The action metadata is saved, but no code has been deployed yet. To make the action functional, you need to:
 
-1. **Set up the EDS widget** — see [Guide: Set Up the Widget (EDS)](/help/Guides/widgets.md).
-2. **Write the handler** — see [Guide: Write the Action Handler](/help/Guides/write-action-handler.md).
-3. **Deploy** — see [Guide: Deploy Your App](/help/Guides/deploy-your-app.md).
+1. **Set up the EDS widget** — see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
+2. **Write the handler** — see [Guide: Write the Action Handler](/help/guides/write-action-handler.md).
+3. **Deploy** — see [Guide: Deploy Your App](/help/guides/deploy-your-app.md).
 
 ## Next steps
 
-- [Guide: Set Up the Widget (EDS)](/help/Guides/widgets.md)
+- [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md)

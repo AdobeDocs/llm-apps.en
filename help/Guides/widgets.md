@@ -9,7 +9,7 @@ description: Learn how to set up an Edge Delivery Services widget project and im
 >
 >Adobe LLM Apps is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product.
 
-This guide explains how to build an EDS widget end-to-end: from configuring your action in the LLM Apps UI, to setting up your EDS project, to writing the block code that renders your data inside the LLM platform. For a high-level overview, see [Core Concepts](/help/Concepts/concepts.md#widgets-eds).
+This guide explains how to build an EDS widget end-to-end: from configuring your action in the LLM Apps UI, to setting up your EDS project, to writing the block code that renders your data inside the LLM platform. For a high-level overview, see [Core Concepts](/help/concepts/concepts.md#widgets-eds).
 
 ## The LLM Apps SDK
 
@@ -294,4 +294,4 @@ This opens `http://localhost:3000` where you can navigate to your widget pages a
 
 ## Next steps
 
-- [Guide: Write the Action Handler](/help/Guides/write-action-handler.md)
+- [Guide: Write the Action Handler](/help/guides/write-action-handler.md)

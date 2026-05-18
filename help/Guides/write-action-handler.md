@@ -11,7 +11,7 @@ description: Learn how to write an action handler for your Adobe LLM App, includ
 
 After creating an action in the UI, the metadata is stored in the LLM Apps API — but there is no code behind it yet. This guide walks you through writing the handler function that runs when an LLM platform (such as ChatGPT or Claude) invokes your action.
 
-For project layout, local development, and testing details, see [Development](/help/Reference/development.md).
+For project layout, local development, and testing details, see [Development](/help/reference/development.md).
 
 ## Developer contract
 

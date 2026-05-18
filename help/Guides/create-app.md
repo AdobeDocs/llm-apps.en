@@ -119,4 +119,4 @@ Below the info card you find three sections:
 
 ## Next steps
 
-- [Guide: Create an Action](/help/Guides/create-action.md) — Define an action with metadata and widget settings.
+- [Guide: Create an Action](/help/guides/create-action.md) — Define an action with metadata and widget settings.

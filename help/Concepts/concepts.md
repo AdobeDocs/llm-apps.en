@@ -60,7 +60,7 @@ The data flow:
 
 Widgets live in a **separate repository** from the handler code. This keeps the widget front-end (HTML/CSS/JS served by EDS) decoupled from the server-side handler logic (Node.js deployed to I/O Runtime).
 
-For EDS widget setup — including EDS project setup, the block contract, and the bridge API — see [Guide: Set Up the Widget (EDS)](/help/Guides/widgets.md).
+For EDS widget setup — including EDS project setup, the block contract, and the bridge API — see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
 
 ## Runtime and deployment
 
@@ -84,6 +84,6 @@ Your day-to-day workflow:
 
 ## Next steps
 
-- [Guide: Create an App](/help/Guides/create-app.md)
-- [Guide: Create an Action](/help/Guides/create-action.md)
-- [Guide: Write the Action Handler](/help/Guides/write-action-handler.md)
+- [Guide: Create an App](/help/guides/create-app.md)
+- [Guide: Create an Action](/help/guides/create-action.md)
+- [Guide: Write the Action Handler](/help/guides/write-action-handler.md)

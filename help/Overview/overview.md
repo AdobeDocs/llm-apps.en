@@ -99,13 +99,13 @@ To test your deployed app in an LLM platform, you need a supported subscription 
 
 ## Get started
 
-**[Core Concepts](/help/Concepts/concepts.md)**
+**[Core Concepts](/help/concepts/concepts.md)**
 Understand apps, actions, widgets, and the deployment model.
 
 To get started with LLM Apps, there are two ways:
 
-**[Quickstart (Beta)](/help/Quickstart/quickstart.md)**
+**[Quickstart (Beta)](/help/quickstart/quickstart.md)**
 A condensed guide for customers who are part of the LLM Apps Beta program.
 
-**[Create an App](/help/Guides/create-app.md)**
+**[Create an App](/help/guides/create-app.md)**
 The step-by-step guide for creating an app, linking your GitHub repository, and going live. This is the recommended path for all customers.

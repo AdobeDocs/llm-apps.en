@@ -9,7 +9,7 @@ description: Project structure, local development workflow, and testing setup fo
 >
 >**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
-This section covers the handler project structure, local development workflow, and testing setup. For the handler contract and example code, see [Write the Action Handler](/help/Guides/write-action-handler.md).
+This section covers the handler project structure, local development workflow, and testing setup. For the handler contract and example code, see [Write the Action Handler](/help/guides/write-action-handler.md).
 
 ## Project structure
 
@@ -129,7 +129,7 @@ npx jest test/actions/search-products        # one action only
 
 ## Deployment
 
-You do not build or deploy manually. For a full walkthrough of the deployment pipeline, see [Deploy Your App](/help/Guides/deploy-your-app.md).
+You do not build or deploy manually. For a full walkthrough of the deployment pipeline, see [Deploy Your App](/help/guides/deploy-your-app.md).
 
 Your day-to-day workflow is:
 

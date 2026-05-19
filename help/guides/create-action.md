@@ -5,7 +5,7 @@ description: Learn how to define an action in the LLM Apps UI, including metadat
 
 # Create an Action
 
-This guide walks you through defining an action in the LLM Apps UI. For background on what actions are and how they work, see [Core Concepts](/help/concepts/concepts.md#actions).
+This guide walks you through defining an action in the LLM Apps UI. For background on what actions are and how they work, see [Core Concepts](/help/overview/overview.md#actions).
 
 ## Open the Actions page
 

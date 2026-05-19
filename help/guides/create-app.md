@@ -5,6 +5,10 @@ description: Learn how to create your first LLM App and link it to your GitHub r
 
 # Create an App
 
+>[!NOTE]
+>
+>If you are a **Beta program participant**, use the [Beta Onboarding guide](/help/beta-onboarding/beta-onboarding.md) instead — it covers the full setup end-to-end for your specific app.
+
 >[!IMPORTANT]
 >
 >Adobe LLM Apps is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product.

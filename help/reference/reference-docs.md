@@ -64,7 +64,7 @@ Optional hints that describe the action's behavior:
 
 | Field | Description |
 |-------|-------------|
-| **Type** | Widget technology — currently **EDS** |
+| **Type** | Widget technology — currently **[!UICONTROL EDS]** |
 | **Widget domain (sandbox origin)** | Origin where the widget is hosted; must be unique per app |
 | **Prefers border** | If checked, the widget renders inside a bordered card in the LLM platform |
 
@@ -72,7 +72,7 @@ Optional hints that describe the action's behavior:
 
 | Field | Description |
 |-------|-------------|
-| **Script URL** | Entry point script — `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`. Shared across all actions |
+| **[!UICONTROL Script URL]** | Entry point script — `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`. Shared across all actions |
 | **Widget embed URL** | EDS page for this action — `https://main--<repo>--<owner>.aem.live/eds-widgets/<action-name>`. Unique per action |
 
 ## CSP configuration

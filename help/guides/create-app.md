@@ -21,7 +21,7 @@ Navigate to [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-app
 
 ![Apps page — no apps created yet](/help/assets/guide-create-app/first-load.png)
 
-The left sidebar lets you navigate between **Apps** and **Actions**. Click **Create App** to start.
+The left sidebar lets you navigate between **[!UICONTROL Apps]** and **[!UICONTROL Actions]**. Click **[!UICONTROL Create App]** to start.
 
 ## Fill in app details
 
@@ -31,9 +31,9 @@ The Create App dialog opens fullscreen.
 
 Enter the following:
 
-- **LLM App Name** (required) — the display name for your app. Only letters, numbers, and spaces are allowed.
-- **LLM App description** — a short description of what your app does. For example, *Helps users discover products and book services through an LLM platform*.
-- **Your website** (required) — the URL of your brand website. [!DNL LLM Apps] uses this to create pre-configured actions automatically.
+- **[!UICONTROL LLM App Name]** (required) — the display name for your app. Only letters, numbers, and spaces are allowed.
+- **[!UICONTROL LLM App description]** — a short description of what your app does. For example, *Helps users discover products and book services through an LLM platform*.
+- **[!UICONTROL Your website]** (required) — the URL of your brand website. [!DNL LLM Apps] uses this to create pre-configured actions automatically.
 
 ## Select an analytics data region
 
@@ -58,12 +58,12 @@ If this is your first time, no repositories appear in the list. You need to inst
 
    ![Adobe LLM Apps Link — GitHub App install page](/help/assets/guide-create-app/github-app-install.png)
 
-3. Click **Install** and select your [!DNL GitHub] organization.
-4. Under **Repository access**, choose **Only select repositories** and select the repository that will host the app code.
+3. Click **[!UICONTROL Install]** and select your [!DNL GitHub] organization.
+4. Under **[!UICONTROL Repository access]**, choose **Only select repositories** and select the repository that will host the app code.
 
    ![Adobe LLM Apps Link — repository access](/help/assets/guide-create-app/github-repo-access.png)
 
-5. Click **Save**. Return to the Create App dialog — your repository now appears in the **Select repository** dropdown.
+5. Click **[!UICONTROL Save]**. Return to the Create App dialog — your repository now appears in the **Select repository** dropdown.
 6. Pick the repository you want to use.
 
 ![Create App dialog — repository linked](/help/assets/guide-create-app/app-details-repo-linked.png)
@@ -74,7 +74,7 @@ If this is your first time, no repositories appear in the list. You need to inst
 
 ## Create the app
 
-Click **Create App**. A loading screen appears while the project is being created in Developer Console.
+Click **[!UICONTROL Create App]**. A loading screen appears while the project is being created in Developer Console.
 
 ![Creating app — loading screen](/help/assets/guide-create-app/app-loading.png)
 
@@ -99,8 +99,8 @@ The colored banner at the top shows the currently selected app — including the
 Below the banner you see the app name as a heading, with the following action buttons:
 
 - **...** (more actions) — create a new app or delete the current one.
-- **Settings** — configure the linked repository and other options.
-- **Deploy** — deploy your app to [!DNL Adobe I/O Runtime] (disabled until a repository is linked).
+- **[!UICONTROL Settings]** — configure the linked repository and other options.
+- **[!UICONTROL Deploy]** — deploy your app to [!DNL Adobe I/O Runtime] (disabled until a repository is linked).
 
 ### App info card
 
@@ -117,8 +117,8 @@ This card summarizes your app's key metadata: name, description, status badge (*
 
 Below the info card you find three sections:
 
-- **Actions** — lists the action handlers defined for your app. Click **Go to Actions** to navigate to the Actions page.
-- **Test the app** — after deployment, displays the MCP server URLs for Staging and Production environments.
+- **[!UICONTROL Actions]** — lists the action handlers defined for your app. Click **Go to Actions** to navigate to the Actions page.
+- **[!UICONTROL Test the app]** — after deployment, displays the MCP server URLs for Staging and Production environments.
 - **Deployment history** — tracks every deployment across environments with status and date.
 
 ## Next steps

@@ -13,7 +13,7 @@ Once you have written your handler code and pushed it to your linked repository,
 
 ## Start the deployment
 
-Navigate to the App Detail page. Click the **Deploy** button in the top-right corner:
+Navigate to the App Detail page. Click the **[!UICONTROL Deploy]** button in the top-right corner:
 
 ![App Detail — ready to deploy](/help/assets/guide-deploy/app-detail-deploy-ready.png)
 
@@ -21,7 +21,7 @@ This opens the deployment dialog. Select the target environment from the dropdow
 
 ![Deploy dialog — select target environment](/help/assets/guide-deploy/deploy-pipeline-dropdown.png)
 
-Click **Deploy** to start the pipeline. The four steps are:
+Click **[!UICONTROL Deploy]** to start the pipeline. The four steps are:
 
 1. **Gather credentials** — reads app metadata, generates a [!DNL GitHub] token, and fetches Runtime credentials from Console API.
 2. **Trigger build pipeline** — sends all parameters to the build pipeline.
@@ -42,7 +42,7 @@ When all steps complete, the dialog shows a **Deploy successful** confirmation w
 
 ![Deploy successful](/help/assets/guide-deploy/app-detail-deploy-finish.png)
 
-Click **Close** to dismiss the dialog. Scroll down to the **Test the app** section on the App Detail page:
+Click **Close** to dismiss the dialog. Scroll down to the **[!UICONTROL Test the app]** section on the App Detail page:
 
 ![Test the app — deployed URLs](/help/assets/guide-deploy/test-app-deployed.png)
 

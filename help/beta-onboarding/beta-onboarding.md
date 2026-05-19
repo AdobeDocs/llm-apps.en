@@ -70,31 +70,31 @@ git push -u origin main
 
 Install the **[!DNL Adobe LLM Apps Link]** [!DNL GitHub] App to allow [!DNL LLM Apps] to access your application code repository.
 
-1. Go to [github.com/apps/adobe-llm-apps-link](https://github.com/apps/adobe-llm-apps-link) and click **Install**.
-2. Select the [!DNL GitHub] account or organization where you pushed the two repositories and click **Install**.
+1. Go to [github.com/apps/adobe-llm-apps-link](https://github.com/apps/adobe-llm-apps-link) and click **[!UICONTROL Install]**.
+2. Select the [!DNL GitHub] account or organization where you pushed the two repositories and click **[!UICONTROL Install]**.
 
    ![Adobe LLM Apps Link — GitHub App install page](/help/assets/guide-create-app/github-app-install.png)
 
-3. Under **Repository access**, select **only the application code repository** (not the EDS one) and click **Save**.
+3. Under **[!UICONTROL Repository access]**, select **only the application code repository** (not the EDS one) and click **[!UICONTROL Save]**.
 
    ![Adobe LLM Apps Link — repository access](/help/assets/guide-create-app/github-repo-access.png)
 
 
 ## Step 3: Create an LLM App
 
-Navigate to [experience.adobe.com/#/@llmapps/llm-apps/](https://experience.adobe.com/#/@llmapps/llm-apps/) and click **Create LLM App**.
+Navigate to [experience.adobe.com/#/@llmapps/llm-apps/](https://experience.adobe.com/#/@llmapps/llm-apps/) and click **[!UICONTROL Create LLM App]**.
 
 ![Apps page — no apps created yet](/help/assets/guide-create-app/first-load.png)
 
-Fill in the **App details** using the values from the **App details** section in your app configuration reference:
+Fill in the **[!UICONTROL App details]** using the values from the **[!UICONTROL App details]** section in your app configuration reference:
 
-- **LLM App Name**
-- **LLM App Description**
-- **Your website**
+- **[!UICONTROL LLM App Name]**
+- **[!UICONTROL LLM App Description]**
+- **[!UICONTROL Your website]**
 
 ![Create App dialog](/help/assets/guide-create-app/app-details-1.png)
 
-Under **Analytics data region**, select the region where analytics data will be stored. This **cannot be changed** after the app is created.
+Under **[!UICONTROL Analytics data region]**, select the region where analytics data will be stored. This **cannot be changed** after the app is created.
 
 >[!IMPORTANT]
 >
@@ -106,9 +106,9 @@ Under **Repository**, select the [!DNL GitHub] organization and the **applicatio
 
 ![Create App dialog — repository linked](/help/assets/guide-create-app/app-details-repo-linked.png)
 
-Leave **Automatically suggest actions based on your website** unchecked — you will configure actions manually.
+Leave **[!UICONTROL Automatically suggest actions based on your website]** unchecked — you will configure actions manually.
 
-Accept the **Adobe Developer Terms**, then click **Create App**.
+Accept the **[!UICONTROL Adobe Developer Terms]**, then click **[!UICONTROL Create App]**.
 
 ![Creating app — loading screen](/help/assets/guide-create-app/app-loading.png)
 
@@ -121,7 +121,7 @@ In this step you set up the EDS project Adobe provided and publish it through [!
 
 ### Step 4.1: Connect the EDS repo to [!DNL DA.live]
 
-1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **Install**. If it is already installed, click **Configure** and add `<your-eds-repo>` to the list of repositories it can access.
+1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **[!UICONTROL Install]**. If it is already installed, click **[!UICONTROL Configure]** and add `<your-eds-repo>` to the list of repositories it can access.
 2. After installation, you land on an **[!DNL AEM Code Sync] registered** confirmation page. Under **What's next → Create your content**, click the [!DNL DA.live] link.
 3. On the **Demo content** screen, select **None** and click **Make something wonderful**.
 4. You are taken to the [!DNL DA.live] Author view for your site.
@@ -133,11 +133,11 @@ In [!DNL DA.live] you need to create **one document per action**. Once published
 For each action:
 
 1. In [!DNL DA.live], create a new document at the root of your site and name it as specified in your app configuration reference (see **[!DNL DA.live] documents** section).
-2. In the document, use the left sidebar and click **Block** to insert a new block.
+2. In the document, use the left sidebar and click **[!UICONTROL Block]** to insert a new block.
 3. Set the block header to the block name specified in your app configuration reference (see **[!DNL DA.live] documents** section).
-4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
+4. Publish the document using the **[!UICONTROL Publish]** button (the paper plane icon in the top toolbar).
 
-Once published, each document is accessible at `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`. This URL is what you will enter in the **Widget URL** field when configuring each action in Step 5.
+Once published, each document is accessible at `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`. This URL is what you will enter in the **[!UICONTROL Widget URL]** field when configuring each action in Step 5.
 
 
 ### Step 4.3: Configure CORS headers for the EDS site
@@ -146,10 +146,10 @@ To allow LLM platforms to load your widgets cross-origin, you need to add an `Ac
 
 Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.html](https://tools.aem.live/tools/headers-edit/index.html).
 
-1. Enter your **Organization** (`<your-github-org>`) and **Site** (your EDS repository name) and click **Fetch**. You will be prompted to authenticate and authorize access to your site.
-2. Under path `/**`, click **Add Header**.
+1. Enter your **Organization** (`<your-github-org>`) and **Site** (your EDS repository name) and click **[!UICONTROL Fetch]**. You will be prompted to authenticate and authorize access to your site.
+2. Under path `/**`, click **[!UICONTROL Add Header]**.
 3. Set the header name to `Access-Control-Allow-Origin` and the value to `*`.
-4. Click **Save**.
+4. Click **[!UICONTROL Save]**.
 
 For full documentation on custom HTTP headers in [!DNL AEM Edge Delivery Services], see [aem.live/docs/custom-headers](https://www.aem.live/docs/custom-headers).
 
@@ -162,7 +162,7 @@ curl -X POST "https://admin.hlx.page/code/<your-github-org>/<your-eds-repo>/main
 
 ## Step 5: Add Actions
 
-In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open your app and navigate to **Actions** in the left sidebar. Click **+** to create a new action. Repeat for every action described in your app configuration reference (see **Action 1**, **Action 2**, **Action 3** sections).
+In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open your app and navigate to **[!UICONTROL Actions]** in the left sidebar. Click **+** to create a new action. Repeat for every action described in your app configuration reference (see **Action 1**, **Action 2**, **Action 3** sections).
 
 ![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
 
@@ -175,12 +175,12 @@ In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open yo
 
 ### Widget Metadata tab
 
-- **Type** — select **EDS**.
+- **Type** — select **[!UICONTROL EDS]**.
 
-Expand **CSP Configuration** and fill in:
+Expand **[!UICONTROL CSP Configuration]** and fill in:
 
-- **CSP — Connect domains** — use the values from the **Widget Metadata tab** section in your app configuration reference.
-- **CSP — Resource domains** — use the values from the **Widget Metadata tab** section in your app configuration reference.
+- **[!UICONTROL CSP — Connect domains]** — use the values from the **Widget Metadata tab** section in your app configuration reference.
+- **[!UICONTROL CSP — Resource domains]** — use the values from the **Widget Metadata tab** section in your app configuration reference.
 
 ![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
@@ -188,27 +188,27 @@ Expand **CSP Configuration** and fill in:
 
 ### Widget Builder tab
 
-Under **Widget source**, select **Use an existing widget**, then fill in:
+Under **[!UICONTROL Widget source]**, select **[!UICONTROL Use an existing widget]**, then fill in:
 
-- **Script URL** — use the value from the **Widget Metadata tab** section in your app configuration reference.
-- **Widget URL** — use the value from the **Widget Metadata tab** section in your app configuration reference.
+- **[!UICONTROL Script URL]** — use the value from the **Widget Metadata tab** section in your app configuration reference.
+- **[!UICONTROL Widget URL]** — use the value from the **Widget Metadata tab** section in your app configuration reference.
 
-Click **Create action**. The action appears as a card on the Actions page with an **EDS** badge and parameter count.
+Click **[!UICONTROL Create action]**. The action appears as a card on the Actions page with an **[!UICONTROL EDS]** badge and parameter count.
 
 ![Actions page — action created](/help/assets/guide-create-action/actions-with-action.png)
 
 
 ## Step 6: Deploy
 
-Once all actions are configured, go to the App Detail page and click **Deploy** in the top-right corner.
+Once all actions are configured, go to the App Detail page and click **[!UICONTROL Deploy]** in the top-right corner.
 
 ![App Detail — ready to deploy](/help/assets/guide-deploy/app-detail-deploy-ready.png)
 
-Select the target environment and click **Deploy**. The pipeline runs through four steps: preparing credentials, starting deployment, building your app from the repository, and publishing to [!DNL Adobe I/O Runtime].
+Select the target environment and click **[!UICONTROL Deploy]**. The pipeline runs through four steps: preparing credentials, starting deployment, building your app from the repository, and publishing to [!DNL Adobe I/O Runtime].
 
 ![Deploy pipeline running](/help/assets/guide-deploy/deploy-pipeline-deploying.png)
 
-When complete, scroll to the **Test the app** section on the App Detail page and copy the **MCP server URL** — you will need it to register your app in [!DNL ChatGPT].
+When complete, scroll to the **[!UICONTROL Test the app]** section on the App Detail page and copy the **[!UICONTROL MCP server URL]** — you will need it to register your app in [!DNL ChatGPT].
 
 ![Deploy successful](/help/assets/guide-deploy/app-detail-deploy-finish.png)
 
@@ -219,21 +219,21 @@ When complete, scroll to the **Test the app** section on the App Detail page and
 
 Adding custom apps to [!DNL ChatGPT] requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
 
-1. In [!DNL ChatGPT], click your profile avatar and go to **Settings**.
+1. In [!DNL ChatGPT], click your profile avatar and go to **[!UICONTROL Settings]**.
 
    ![ChatGPT — Settings menu](/help/assets/guide-test-chatgpt/chatgpt-settings-menu.png)
 
-2. Select **Apps** in the sidebar, click **Advanced settings**, and enable **Developer mode**.
+2. Select **[!UICONTROL Apps]** in the sidebar, click **[!UICONTROL Advanced settings]**, and enable **[!UICONTROL Developer mode]**.
 
    ![ChatGPT — Developer mode enabled](/help/assets/guide-test-chatgpt/chatgpt-developer-mode.png)
 
-3. Go to **Settings → Apps** and click **Create app**.
+3. Go to **[!UICONTROL Settings] → [!UICONTROL Apps]** and click **[!UICONTROL Create app]**.
 
    ![ChatGPT — Create app dialog](/help/assets/guide-test-chatgpt/chatgpt-create-app.png)
 
-4. Paste the **MCP server URL** copied from [!DNL LLM Apps], set **Authentication** to *No Auth*, check the acknowledgement checkbox, and click **Create**.
+4. Paste the **[!UICONTROL MCP server URL]** copied from [!DNL LLM Apps], set **[!UICONTROL Authentication]** to *No Auth*, check the acknowledgement checkbox, and click **Create**.
 
-Your app appears under **Enabled apps** with a **DEV** badge.
+Your app appears under **[!UICONTROL Enabled apps]** with a **[!UICONTROL DEV]** badge.
 
 ![ChatGPT — app enabled](/help/assets/guide-test-chatgpt/chatgpt-app-enabled.png)
 
@@ -249,6 +249,6 @@ The sample app you deployed uses hardcoded data. To turn it into a production-re
 
 - **Connect your APIs** — Update the action handlers in your application code repository to call your real APIs, databases, or services. Each handler lives at `actions/<action-name>/index.js`.
 - **Review and refine your widgets** — Open your EDS project, adjust the block styles and layout to match your brand, and verify the widget renders correctly with live data.
-- **Redeploy** — Once your handlers and widgets are updated, push your changes to [!DNL GitHub] and click **Deploy** in the [!DNL LLM Apps] UI to publish the new version.
+- **Redeploy** — Once your handlers and widgets are updated, push your changes to [!DNL GitHub] and click **[!UICONTROL Deploy]** in the [!DNL LLM Apps] UI to publish the new version.
 - **Submit for publishing** — When you are satisfied with the experience, submit your app for review through the [!DNL ChatGPT] plugin or connector publishing process. Adobe does not control this process — refer to the LLM platform's documentation for submission requirements and timelines.
 

@@ -41,7 +41,7 @@ const { structuredContent } = await app.toolResult;
 
 When the AI calls your action and the handler returns `structuredContent`, the LLM platform renders an interactive widget in the conversation. Three things make this work together:
 
-**The [!DNL LLM Apps] UI** — when you create an action, you enter a **Script URL** and a **Widget URL** in the Widget Metadata tab. The Script URL points to `aem-embed.js` — the file that ships with the SDK and lives in your EDS repository at `scripts/llm-apps/aem-embed.js`. This tells the LLM platform which script to load when the action is invoked.
+**The [!DNL LLM Apps] UI** — when you create an action, you enter a **[!UICONTROL Script URL]** and a **[!UICONTROL Widget URL]** in the Widget Metadata tab. The Script URL points to `aem-embed.js` — the file that ships with the SDK and lives in your EDS repository at `scripts/llm-apps/aem-embed.js`. This tells the LLM platform which script to load when the action is invoked.
 
 **`aem-embed.js`** — the LLM platform loads this script into a sandboxed widget surface. `aem-embed.js` is a custom HTML element (`<aem-embed>`) that acts as the EDS-aware entry point for your widget. It performs the handshake with the LLM host using the SDK, suppresses the normal EDS page pipeline (no header/footer), fetches your EDS page content from the Widget URL, runs the EDS block pipeline, and delivers a live `bridge` object to each block's `decorate()` function.
 
@@ -124,7 +124,7 @@ Headers are configured via the AEM admin panel at `admin.hlx.page` using the [Co
 
 ### Create the widget page
 
-Create a page in your EDS authoring tool and add your block to it. The page URL becomes the **Widget URL** you configure in the action — that is the only connection between the action and the block. There is no naming requirement between your block and the action name.
+Create a page in your EDS authoring tool and add your block to it. The page URL becomes the **[!UICONTROL Widget URL]** you configure in the action — that is the only connection between the action and the block. There is no naming requirement between your block and the action name.
 
 ![EDS authoring — block added to widget page](/help/assets/guide-widget/aem-author.png)
 
@@ -132,13 +132,13 @@ Create a page in your EDS authoring tool and add your block to it. The page URL 
 
 After setting up your EDS repository, go to **Widget Metadata → Template URLs** when creating your action:
 
-**Script URL** — points to `aem-embed.js` in your EDS repo. This is the same value for every action in the same EDS project:
+**[!UICONTROL Script URL]** — points to `aem-embed.js` in your EDS repo. This is the same value for every action in the same EDS project:
 
 ```
 https://main--<repo>--<owner>.aem.live/scripts/llm-apps/aem-embed.js
 ```
 
-**Widget URL** — the URL of the EDS page you created for this widget. Unique per action:
+**[!UICONTROL Widget URL]** — the URL of the EDS page you created for this widget. Unique per action:
 
 ```
 https://main--<repo>--<owner>.aem.live/<path-to-your-widget-page>

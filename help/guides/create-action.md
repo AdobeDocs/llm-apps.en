@@ -9,7 +9,7 @@ This guide walks you through defining an action in the [!DNL LLM Apps] UI. For b
 
 ## Open the Actions page
 
-Navigate to **Actions** in the left sidebar, or click **Go to Actions** on the App Detail page. If no actions exist yet, the page shows an empty state.
+Navigate to **[!UICONTROL Actions]** in the left sidebar, or click **Go to Actions** on the App Detail page. If no actions exist yet, the page shows an empty state.
 
 ![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
 
@@ -21,7 +21,7 @@ Each action appears as a card that shows:
 
 - The action **name** and **description**
 - A **widget preview image** — auto-generated from the widget, showing what the action output looks like inside the LLM platform
-- **Badges**: widget type (**EDS**), deployment status (**Not deployed**, **Deployed to staging**, **Deployed to production**), **Changes not deployed** when the action has been modified since the last deploy, and parameter count
+- **Badges**: widget type (**[!UICONTROL EDS]**), deployment status (**Not deployed**, **Deployed to staging**, **Deployed to production**), **Changes not deployed** when the action has been modified since the last deploy, and parameter count
 - A **Visibility** toggle — enables or disables the action on the live endpoint without redeploying
 - A **Review** link in the top-right corner to open the action editor
 
@@ -31,7 +31,7 @@ When one or more actions have been modified since the last deployment, a **Deplo
 
 ## Action tab
 
-The dialog has two tabs: **Action** and **Widget Metadata**.
+The dialog has two tabs: **Action** and **[!UICONTROL Widget Metadata]**.
 
 ### Basic information
 
@@ -85,13 +85,13 @@ This tab configures how the action's visual response is rendered in the LLM plat
 
 ### Widget information
 
-- **Type** — the widget technology (currently **EDS**).
+- **Type** — the widget technology (currently **[!UICONTROL EDS]**).
 - **Widget domain (sandbox origin)** — the origin where your widget is hosted. Required for app submission to OpenAI; must be unique per app.
 - **Prefers border** — renders the widget inside a bordered card.
 
 ### Template URLs
 
-- **Script URL** — the entry point that bootstraps the widget, shared across all actions:
+- **[!UICONTROL Script URL]** — the entry point that bootstraps the widget, shared across all actions:
   `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`
 - **Widget embed URL** — the EDS page for this specific action:
   `https://main--<repo>--<owner>.aem.live/eds-widgets/<action-name>`
@@ -129,7 +129,7 @@ Your action appears as a card on the Actions page:
 
 ![Actions page — action created](/help/assets/guide-create-action/actions-with-action.png)
 
-Each card shows the action name, description, type badge (**EDS**), deployment status (**Not deployed**), and parameter count. You can click **...** to edit or delete, or click **Review** to inspect the configuration.
+Each card shows the action name, description, type badge (**[!UICONTROL EDS]**), deployment status (**Not deployed**), and parameter count. You can click **...** to edit or delete, or click **Review** to inspect the configuration.
 
 ![App Detail — not deployed](/help/assets/guide-create-action/app-detail-not-deployed.png)
 
@@ -137,7 +137,7 @@ The action metadata is saved, but no code has been deployed yet. To make the act
 
 1. **Set up the EDS widget** — see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
 2. **Write the handler** — see [Guide: Write the Action Handler](/help/guides/write-action-handler.md).
-3. **Deploy** — see [Guide: Deploy Your App](/help/guides/deploy-your-app.md).
+3. **[!UICONTROL Deploy]** — see [Guide: Deploy Your App](/help/guides/deploy-your-app.md).
 
 ## Next steps
 

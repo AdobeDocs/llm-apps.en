@@ -39,19 +39,19 @@ the steps below to verify and enable it.
 
 ### Open Settings
 
-Click your profile avatar in the bottom-left corner, then click **Settings**.
+Click your profile avatar in the bottom-left corner, then click **[!UICONTROL Settings]**.
 
 ![ChatGPT — Settings menu](/help/assets/guide-test-chatgpt/chatgpt-settings-menu.png)
 
 ### Navigate to Apps
 
-In the Settings dialog, select **Apps** in the left sidebar. Click **Advanced settings** at the bottom.
+In the Settings dialog, select **[!UICONTROL Apps]** in the left sidebar. Click **[!UICONTROL Advanced settings]** at the bottom.
 
 ![ChatGPT — Apps settings](/help/assets/guide-test-chatgpt/chatgpt-apps-settings.png)
 
 ### Turn on Developer mode
 
-Make sure the **Developer mode** toggle is on (blue). This allows you to register custom, unverified MCP server URLs.
+Make sure the **[!UICONTROL Developer mode]** toggle is on (blue). This allows you to register custom, unverified MCP server URLs.
 
 >[!NOTE]
 >
@@ -63,7 +63,7 @@ Make sure the **Developer mode** toggle is on (blue). This allows you to registe
 
 ### Copy the MCP server URL
 
-Go to the **App Detail** page in [!DNL LLM Apps] and locate the **Test the app** section. Copy either the **Staging** or **Production** URL — it looks like:
+Go to the **App Detail** page in [!DNL LLM Apps] and locate the **[!UICONTROL Test the app]** section. Copy either the **Staging** or **Production** URL — it looks like:
 
 ```
 https://<namespace>.adobeioruntime.net/api/v1/web/llm-apps/mcp
@@ -71,13 +71,13 @@ https://<namespace>.adobeioruntime.net/api/v1/web/llm-apps/mcp
 
 ### Open the Apps page
 
-In [!DNL ChatGPT], go to **Settings → Apps**.
+In [!DNL ChatGPT], go to **[!UICONTROL Settings] → [!UICONTROL Apps]**.
 
 ![ChatGPT — Apps page](/help/assets/guide-test-chatgpt/chatgpt-apps-page.png)
 
 ### Create a new app
 
-Click **Create app** in the Advanced settings row.
+Click **[!UICONTROL Create app]** in the Advanced settings row.
 
 ![ChatGPT — Create app dialog](/help/assets/guide-test-chatgpt/chatgpt-create-app.png)
 
@@ -89,14 +89,14 @@ Fill in the following:
 | **Name** | A display name for your app (for example, *My Brand App*) |
 | **Description** | A short description of what the app does |
 | **MCP Server URL** | Paste the URL from [!DNL LLM Apps] |
-| **Authentication** | Select *No Auth* |
+| **[!UICONTROL Authentication]** | Select *No Auth* |
 
 Check **I understand and want to continue** checkbox — this acknowledges that the MCP server
 has not been reviewed by OpenAI — and click **Create**.
 
 ### Verify the app is enabled
 
-After creation, your app appears under **Enabled apps** with a **DEV** badge, confirming it is active.
+After creation, your app appears under **[!UICONTROL Enabled apps]** with a **[!UICONTROL DEV]** badge, confirming it is active.
 
 >[!NOTE]
 >

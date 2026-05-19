@@ -139,4 +139,4 @@ Your day-to-day workflow is:
 | 2. Download metadata | Actions page → **Download actions.json** |
 | 3. Test locally | `npm run dev:local` |
 | 4. Push code | `git push` |
-| 5. Deploy | App Detail page → **Deploy** |
+| 5. Deploy | App Detail page → **[!UICONTROL Deploy]** |

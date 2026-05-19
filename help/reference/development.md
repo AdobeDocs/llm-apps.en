@@ -7,7 +7,7 @@ description: Project structure, local development workflow, and testing setup fo
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
 This section covers the handler project structure, local development workflow, and testing setup. For the handler contract and example code, see [Write the Action Handler](/help/guides/write-action-handler.md).
 
@@ -45,7 +45,7 @@ Key points:
 
 - **`entry.js`** is the webpack entry point. At build time it discovers every `actions/*/index.js` file and bundles them into a single `dist/index.js`. Do not modify.
 - **`actions.json`** is gitignored. Download it from the Actions page in the UI for local development. For deployments, the pipeline writes it automatically from the API.
-- **Tests** live under `test/actions/`, **not** inside `actions/`. Webpack bundles everything under `actions/` into the deployed artifact — co-locating tests would ship them to Adobe I/O Runtime.
+- **Tests** live under `test/actions/`, **not** inside `actions/`. Webpack bundles everything under `actions/` into the deployed artifact — co-locating tests would ship them to [!DNL Adobe I/O Runtime].
 
 ## Local development
 
@@ -60,7 +60,7 @@ This builds the project with webpack and starts a plain Node.js HTTP server on `
 
 ### Download `actions.json`
 
-For the local server to know about your action metadata (name, description, input schema), download `actions.json` from the Actions page in the LLM Apps UI and place it at the repository root. Without it, the server discovers your handlers but registers them with minimal metadata.
+For the local server to know about your action metadata (name, description, input schema), download `actions.json` from the Actions page in the [!DNL LLM Apps] UI and place it at the repository root. Without it, the server discovers your handlers but registers them with minimal metadata.
 
 You can also copy `actions.example.json` to `actions.json` as a starting point.
 
@@ -139,4 +139,4 @@ Your day-to-day workflow is:
 | 2. Download metadata | Actions page → **Download actions.json** |
 | 3. Test locally | `npm run dev:local` |
 | 4. Push code | `git push` |
-| 5. Deploy | App Detail page → **Deploy** |
+| 5. Deploy | App Detail page → **[!UICONTROL Deploy]** |

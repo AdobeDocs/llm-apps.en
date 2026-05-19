@@ -11,17 +11,17 @@ description: Learn how to create your first LLM App and link it to your GitHub r
 
 >[!IMPORTANT]
 >
->Adobe LLM Apps is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product.
 
-This guide walks you through creating your first LLM App — from the empty state to a fully configured project linked to your GitHub repository.
+This guide walks you through creating your first LLM App — from the empty state to a fully configured project linked to your [!DNL GitHub] repository.
 
-## Open LLM Apps
+## Open [!DNL LLM Apps]
 
 Navigate to [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps). If no app has been created yet, you see the first-load page with a prompt to create your first app.
 
 ![Apps page — no apps created yet](/help/assets/guide-create-app/first-load.png)
 
-The left sidebar lets you navigate between **Apps** and **Actions**. Click **Create App** to start.
+The left sidebar lets you navigate between **[!UICONTROL Apps]** and **[!UICONTROL Actions]**. Click **[!UICONTROL Create App]** to start.
 
 ## Fill in app details
 
@@ -31,9 +31,9 @@ The Create App dialog opens fullscreen.
 
 Enter the following:
 
-- **LLM App Name** (required) — the display name for your app. Only letters, numbers, and spaces are allowed.
-- **LLM App description** — a short description of what your app does. For example, *Helps users discover products and book services through an LLM platform*.
-- **Your website** (required) — the URL of your brand website. LLM Apps uses this to create pre-configured actions automatically.
+- **[!UICONTROL LLM App Name]** (required) — the display name for your app. Only letters, numbers, and spaces are allowed.
+- **[!UICONTROL LLM App description]** — a short description of what your app does. For example, *Helps users discover products and book services through an LLM platform*.
+- **[!UICONTROL Your website]** (required) — the URL of your brand website. [!DNL LLM Apps] uses this to create pre-configured actions automatically.
 
 ## Select an analytics data region
 
@@ -47,23 +47,23 @@ Choose the region where analytics data for this app will be stored.
 
 The **Analytics region** dropdown defaults to **United States (US)**. The available options are **United States (US)** and **Europe (EU)**. Select the region that best matches your data residency requirements before proceeding.
 
-## Link a GitHub repository
+## Link a [!DNL GitHub] repository
 
-Below the app details, you can link a GitHub repository. This repository is where your action handler code lives — JavaScript functions under an `actions/` folder that run on Adobe I/O Runtime when the LLM platform invokes your app.
+Below the app details, you can link a [!DNL GitHub] repository. This repository is where your action handler code lives — JavaScript functions under an `actions/` folder that run on [!DNL Adobe I/O Runtime] when the LLM platform invokes your app.
 
-If this is your first time, no repositories appear in the list. You need to install the **Adobe LLM Apps Link** GitHub App on your organization:
+If this is your first time, no repositories appear in the list. You need to install the **[!DNL Adobe LLM Apps Link]** [!DNL GitHub] App on your organization:
 
 1. Click **Manage Repos on Github** at the bottom of the dialog.
-2. This opens the Adobe LLM Apps Link GitHub App page in a new tab.
+2. This opens the [!DNL Adobe LLM Apps Link] [!DNL GitHub] App page in a new tab.
 
    ![Adobe LLM Apps Link — GitHub App install page](/help/assets/guide-create-app/github-app-install.png)
 
-3. Click **Install** and select your GitHub organization.
-4. Under **Repository access**, choose **Only select repositories** and select the repository that will host the app code.
+3. Click **[!UICONTROL Install]** and select your [!DNL GitHub] organization.
+4. Under **[!UICONTROL Repository access]**, choose **Only select repositories** and select the repository that will host the app code.
 
    ![Adobe LLM Apps Link — repository access](/help/assets/guide-create-app/github-repo-access.png)
 
-5. Click **Save**. Return to the Create App dialog — your repository now appears in the **Select repository** dropdown.
+5. Click **[!UICONTROL Save]**. Return to the Create App dialog — your repository now appears in the **Select repository** dropdown.
 6. Pick the repository you want to use.
 
 ![Create App dialog — repository linked](/help/assets/guide-create-app/app-details-repo-linked.png)
@@ -74,7 +74,7 @@ If this is your first time, no repositories appear in the list. You need to inst
 
 ## Create the app
 
-Click **Create App**. A loading screen appears while the project is being created in Developer Console.
+Click **[!UICONTROL Create App]**. A loading screen appears while the project is being created in Developer Console.
 
 ![Creating app — loading screen](/help/assets/guide-create-app/app-loading.png)
 
@@ -99,8 +99,8 @@ The colored banner at the top shows the currently selected app — including the
 Below the banner you see the app name as a heading, with the following action buttons:
 
 - **...** (more actions) — create a new app or delete the current one.
-- **Settings** — configure the linked repository and other options.
-- **Deploy** — deploy your app to Adobe I/O Runtime (disabled until a repository is linked).
+- **[!UICONTROL Settings]** — configure the linked repository and other options.
+- **[!UICONTROL Deploy]** — deploy your app to [!DNL Adobe I/O Runtime] (disabled until a repository is linked).
 
 ### App info card
 
@@ -108,8 +108,8 @@ Below the banner you see the app name as a heading, with the following action bu
 
 This card summarizes your app's key metadata: name, description, status badge (**Not deployed** or **Deployed**), App ID, and creation date. It also shows the two linked repositories:
 
-- **Handler repo** — where the action handler code lives (JavaScript functions on Adobe I/O Runtime).
-- **EDS repo** — where the widget UI lives (blocks and styles served by Edge Delivery Services).
+- **Handler repo** — where the action handler code lives (JavaScript functions on [!DNL Adobe I/O Runtime]).
+- **EDS repo** — where the widget UI lives (blocks and styles served by [!DNL Edge Delivery Services]).
 
 ### Actions, Test the app, and Deployment history
 
@@ -117,8 +117,8 @@ This card summarizes your app's key metadata: name, description, status badge (*
 
 Below the info card you find three sections:
 
-- **Actions** — lists the action handlers defined for your app. Click **Go to Actions** to navigate to the Actions page.
-- **Test the app** — after deployment, displays the MCP server URLs for Staging and Production environments.
+- **[!UICONTROL Actions]** — lists the action handlers defined for your app. Click **Go to Actions** to navigate to the Actions page.
+- **[!UICONTROL Test the app]** — after deployment, displays the MCP server URLs for Staging and Production environments.
 - **Deployment history** — tracks every deployment across environments with status and date.
 
 ## Next steps

@@ -5,36 +5,36 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 
 >[!NOTE]
 >
->Adobe LLM Apps is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>[!DNL Adobe LLM Apps] is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-## What is Adobe LLM Apps?
+## What is [!DNL Adobe LLM Apps]?
 
-Adobe LLM Apps lets your brand expose key actions — like product discovery, availability checks, or service bookings — directly inside AI assistants like ChatGPT or Claude. Instead of being passively mentioned in AI-generated answers, your brand can guide customers through real business flows without them ever leaving the conversation.
+[!DNL Adobe LLM Apps] lets your brand expose key actions — like product discovery, availability checks, or service bookings — directly inside AI assistants like [!DNL ChatGPT] or Claude. Instead of being passively mentioned in AI-generated answers, your brand can guide customers through real business flows without them ever leaving the conversation.
 
-LLM Apps is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
+[!DNL LLM Apps] is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
-## What you can do with LLM Apps
+## What you can do with [!DNL LLM Apps]
 
 - **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
-- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your GitHub repository.
+- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your [!DNL GitHub] repository.
 - **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
 - **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
 - **Control visibility at the action level** — After deployment, individual actions can be toggled on or off without redeploying the entire app.
 - **Measure what drives decisions** — Built-in analytics (powered by Adobe Customer Journey Analytics) surface action trigger counts, success rates, abandonment rates, top user prompts, and visibility scores.
 
-## Why LLM Apps matter
+## Why [!DNL LLM Apps] matter
 
-LLM interactions are fundamentally different from traditional search. The average ChatGPT session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without LLM Apps, you might win the mention but lose the customer. LLM Apps ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
+LLM interactions are fundamentally different from traditional search. The average [!DNL ChatGPT] session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without [!DNL LLM Apps], you might win the mention but lose the customer. [!DNL LLM Apps] ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
 
 ## Key concepts
 
-**LLM App** — your branded assistant that users interact with inside ChatGPT or other LLM platforms. It groups together all your actions and deploys as a single unit.
+**LLM App** — your branded assistant that users interact with inside [!DNL ChatGPT] or other LLM platforms. It groups together all your actions and deploys as a single unit.
 
-**Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question. Every action has two parts: metadata (name, description, parameters) managed in the LLM Apps UI, and a handler (your code) in GitHub.
+**Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question. Every action has two parts: metadata (name, description, parameters) managed in the [!DNL LLM Apps] UI, and a handler (your code) in [!DNL GitHub].
 
-**Action handler** — the code that runs when an action is invoked. It can call your APIs, fetch live data, or return static data. Handlers live in your GitHub repository at `actions/<name>/index.js`.
+**Action handler** — the code that runs when an action is invoked. It can call your APIs, fetch live data, or return static data. Handlers live in your [!DNL GitHub] repository at `actions/<name>/index.js`.
 
-**Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply. Widgets are HTML pages hosted on an Edge Delivery Services (EDS) site.
+**Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply. Widgets are HTML pages hosted on an [!DNL Edge Delivery Services] (EDS) site.
 
 ## How it works
 
@@ -75,17 +75,17 @@ The diagram below shows how the pieces fit together — from defining an app in 
 
 You need access to the [Adobe Developer Console](https://developer.adobe.com/console) with the **Developer** role (or **System Admin** role) in your Adobe IMS organization. Your organization must have a purchased **App Builder** license.
 
-### AEM Sites with Edge Delivery Services
+### AEM Sites with [!DNL Edge Delivery Services]
 
-Action widgets are hosted on **Adobe Experience Manager Edge Delivery Services (EDS)**. Your organization needs an AEM Sites license that includes Edge Delivery Services.
+Action widgets are hosted on **Adobe Experience Manager [!DNL Edge Delivery Services] (EDS)**. Your organization needs an AEM Sites license that includes [!DNL Edge Delivery Services].
 
-### GitHub
+### [!DNL GitHub]
 
-You need a GitHub account or organization with at least two repositories — one for the action handler code and one for the EDS widget site.
+You need a [!DNL GitHub] account or organization with at least two repositories — one for the action handler code and one for the EDS widget site.
 
 ### LLM Platform (for testing)
 
-To test your deployed app, you need a supported subscription tier that allows custom MCP apps and **Developer Mode** enabled. For example, ChatGPT requires a **Pro**, **Business**, or **Enterprise / Edu** subscription.
+To test your deployed app, you need a supported subscription tier that allows custom MCP apps and **Developer Mode** enabled. For example, [!DNL ChatGPT] requires a **Pro**, **Business**, or **Enterprise / Edu** subscription.
 
 ## Get started
 

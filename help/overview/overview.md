@@ -3,15 +3,13 @@ title: Overview
 description: Learn what Adobe LLM Apps is, how it works, and what you need to get started.
 ---
 
-# Overview
-
 >[!NOTE]
 >
 >Adobe LLM Apps is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
 ## What is Adobe LLM Apps?
 
-Adobe LLM Apps lets your brand expose key actions — like product discovery, availability checks, or service bookings — directly inside AI assistants like LLM platforms (ChatGPT, Claude). Instead of being passively mentioned in AI-generated answers, your brand can guide customers through real business flows without them ever leaving the conversation.
+Adobe LLM Apps lets your brand expose key actions — like product discovery, availability checks, or service bookings — directly inside AI assistants like ChatGPT or Claude. Instead of being passively mentioned in AI-generated answers, your brand can guide customers through real business flows without them ever leaving the conversation.
 
 LLM Apps is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
@@ -48,22 +46,6 @@ The diagram below shows how the pieces fit together — from defining an app in 
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Key ideas:
-
-- An **app** is a container that groups related actions together and maps to a project in Adobe Developer Console.
-- An **action** has two halves: **metadata** (name, description, input schema, widget settings) managed in the LLM Apps UI; and a **handler** (a JavaScript function) that lives in your GitHub repository.
-- At deploy time, the pipeline merges metadata with your handler code, bundles everything with webpack, and deploys a single MCP server to Adobe I/O Runtime.
-- **Widgets** are visual responses rendered inside the LLM platform — product carousels, store locator maps, detail cards. They are hosted on a separate Edge Delivery Services (EDS) repository.
-
-The platform manages two repositories per app:
-
-| Repository | Purpose |
-|-----------|---------|
-| **Handler repo** | Action handler code — `actions/<name>/index.js`, server, webpack config |
-| **EDS repo** | Widget UI — blocks, styles, `aem-embed.js` entry script |
-
-You own the handler code and widget blocks. Everything else — MCP protocol handling, action discovery, metadata delivery, deployment pipeline — is managed by the platform.
-
 ## What you can do with LLM Apps
 
 - **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
@@ -77,35 +59,39 @@ You own the handler code and widget blocks. Everything else — MCP protocol han
 
 LLM interactions are fundamentally different from traditional search. The average ChatGPT session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without LLM Apps, you might win the mention but lose the customer. LLM Apps ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
 
+## Key concepts
+
+**LLM App** — your branded assistant that users interact with inside ChatGPT or other LLM platforms. It groups together all your actions and deploys as a single unit.
+
+**Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question. Every action has two parts: metadata (name, description, parameters) managed in the LLM Apps UI, and a handler (your code) in GitHub.
+
+**Action handler** — the code that runs when an action is invoked. It can call your APIs, fetch live data, or return static data. Handlers live in your GitHub repository at `actions/<name>/index.js`.
+
+**Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply. Widgets are HTML pages hosted on an Edge Delivery Services (EDS) site.
+
 ## Prerequisites
 
 ### Adobe Developer Console
 
 You need access to the [Adobe Developer Console](https://developer.adobe.com/console) with the **Developer** role (or **System Admin** role) in your Adobe IMS organization. Your organization must have a purchased **App Builder** license.
 
-If you do not have Developer access, contact your organization's system administrator to assign the Developer role through the [Admin Console](https://adminconsole.adobe.com/).
-
 ### AEM Sites with Edge Delivery Services
 
-Action widgets are hosted on **Adobe Experience Manager Edge Delivery Services (EDS)**. Your organization needs an AEM Sites license that includes Edge Delivery Services. For more information, see the [AEM Sites and Edge Delivery Services](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/sites-and-edge) documentation.
+Action widgets are hosted on **Adobe Experience Manager Edge Delivery Services (EDS)**. Your organization needs an AEM Sites license that includes Edge Delivery Services.
 
 ### GitHub
 
-You need a GitHub organization with at least one repository for action handler code and a second repository for the EDS widget site.
+You need a GitHub account or organization with at least two repositories — one for the action handler code and one for the EDS widget site.
 
 ### LLM Platform (for testing)
 
-To test your deployed app in an LLM platform, you need a supported subscription tier that allows custom MCP apps, plus **Developer Mode** enabled in the LLM platform settings. For example, ChatGPT requires a **Pro**, **Business**, or **Enterprise / Edu** subscription.
+To test your deployed app, you need a supported subscription tier that allows custom MCP apps and **Developer Mode** enabled. For example, ChatGPT requires a **Pro**, **Business**, or **Enterprise / Edu** subscription.
 
 ## Get started
 
-**[Core Concepts](/help/concepts/concepts.md)**
-Understand apps, actions, widgets, and the deployment model.
+Choose the path that matches your situation:
 
-To get started with LLM Apps, there are two ways:
-
-**[Quickstart (Beta)](/help/quickstart/quickstart.md)**
-A condensed guide for customers who are part of the LLM Apps Beta program.
-
-**[Create an App](/help/guides/create-app.md)**
-The step-by-step guide for creating an app, linking your GitHub repository, and going live. This is the recommended path for all customers.
+| | **Beta participant** | **General availability** |
+|---|---|---|
+| **You have** | Application code, EDS project, and Instruction file provided by Adobe | A use case in mind — Adobe guides you through building and deploying your app |
+| **Start here** | [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md) | [Create an App](/help/guides/create-app.md) |

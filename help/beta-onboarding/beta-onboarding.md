@@ -168,7 +168,7 @@ curl -X POST "https://admin.hlx.page/code/<your-github-org>/<your-eds-repo>/main
 
 ## Step: Add Actions
 
-Navigate to **Actions** in the left sidebar and click **+** to create a new action. Repeat for every action described in your instruction file (see **Action 1**, **Action 2**, **Action 3** sections).
+In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open your app and navigate to **Actions** in the left sidebar. Click **+** to create a new action. Repeat for every action described in your instruction file (see **Action 1**, **Action 2**, **Action 3** sections).
 
 ![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
 

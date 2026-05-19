@@ -137,9 +137,7 @@ For each action:
 3. Set the block header to the block name specified in your app configuration reference (see **DA.live documents** section).
 4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
 
-> Once published, each document is accessible at:
-> `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`
-> This URL is what you will reference in the **Widget URL** field when configuring each action in the LLM Apps UI.
+Once published, each document is accessible at `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`. This URL is what you will enter in the **Widget URL** field when configuring each action in Step 5.
 
 
 ### Step 4.3: Configure CORS headers for the EDS site

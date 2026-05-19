@@ -115,9 +115,9 @@ Accept the **Adobe Developer Terms**, then click **Create App**.
 ![App Detail page](/help/assets/guide-create-app/app-detail-top.png)
 
 
-## Step 4: Publish the EDS project so your widgets have a URL
+## Step 4: Get your widgets live
 
-In this step you set up the EDS project Adobe provided and publish it through DA.live — Adobe's authoring and CDN layer. Each published document becomes the widget shown to the user when an action is invoked, so this step is what makes your widgets live and reachable.
+In this step you set up the EDS project Adobe provided and publish it through DA.live — Adobe's authoring and CDN layer. Each published document becomes the widget shown to the user when an action is invoked.
 
 ### Step 4.1: Connect the EDS repo to DA.live
 

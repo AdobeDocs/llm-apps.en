@@ -217,9 +217,7 @@ When complete, scroll to the **Test the app** section on the App Detail page and
 
 ## Step 7: Add the app to ChatGPT
 
->[!NOTE]
->
->Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
+Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
 
 1. In ChatGPT, click your profile avatar and go to **Settings**.
 

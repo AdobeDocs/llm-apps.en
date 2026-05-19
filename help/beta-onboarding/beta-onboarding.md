@@ -86,11 +86,11 @@ Navigate to [experience.adobe.com/#/@llmapps/llm-apps/](https://experience.adobe
 
 ![Apps page — no apps created yet](/help/assets/guide-create-app/first-load.png)
 
-Fill in the **App details**:
+Fill in the **App details** using the values from the **App details** section in your instruction file:
 
-- **LLM App Name** — a name for your app.
-- **LLM App Description** — a short description.
-- **Your website** — your website URL.
+- **LLM App Name**
+- **LLM App Description**
+- **Your website**
 
 ![Create App dialog](/help/assets/guide-create-app/app-details-1.png)
 
@@ -132,9 +132,9 @@ In DA.live you need to create **one document per action**. Each document renders
 
 For each action:
 
-1. In DA.live, create a new document at the root of your site and name it as specified in your instruction file.
+1. In DA.live, create a new document at the root of your site and name it as specified in your instruction file (see **DA.live documents** section).
 2. In the document, use the left sidebar and click **Block** to insert a new block.
-3. Set the block header to the block name specified in your instruction file.
+3. Set the block header to the block name specified in your instruction file (see **DA.live documents** section).
 4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
 
 > Once published, each document is accessible at:
@@ -164,28 +164,28 @@ curl -X POST "https://admin.hlx.page/code/<your-username>/<your-eds-repo>/main/*
 
 ## Step: Add Actions
 
-Navigate to **Actions** in the left sidebar and click **+** to create a new action. Repeat for every action described in your instruction file.
+Navigate to **Actions** in the left sidebar and click **+** to create a new action. Repeat for every action described in your instruction file (see **Action 1**, **Action 2**, **Action 3** sections).
 
 ![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
 
 ### Action tab
 
-- **Action name** and **Description** — used by LLM platforms to decide when to invoke the action. Use the exact values from your instruction file.
-- **Input parameters** — name, type, and description for each parameter. Use the values from your instruction file.
+- **Action name** and **Description** — used by LLM platforms to decide when to invoke the action. Use the exact values from the **Action tab** section in your instruction file.
+- **Input parameters** — name, type, and description for each parameter. Use the values from the **Action tab** section in your instruction file.
 
 ![Create Action — basic information](/help/assets/guide-create-action/action-basic-info.png)
 
 ### Widget Metadata tab
 
 - **Widget type** — select **EDS**.
-- **Widget domain** — the root URL of your EDS site (e.g. `https://main--<your-eds-repo>--<your-username>.aem.live`).
+- **Widget domain** — use the value from the **EDS site** section in your instruction file.
 
 ![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
 Expand **CSP Configuration** and fill in:
 
-- **CSP — Connect domains** — domains your action fetches data from. Use the values from your instruction file.
-- **CSP — Resource domains** — domains serving static assets like images or scripts. Use the values from your instruction file.
+- **CSP — Connect domains** — domains your action fetches data from. Use the values from the **Widget Metadata tab** section in your instruction file.
+- **CSP — Resource domains** — domains serving static assets like images or scripts. Use the values from the **Widget Metadata tab** section in your instruction file.
 
 ![Create Action — permissions and CSP](/help/assets/guide-create-action/widget-permissions-csp.png)
 

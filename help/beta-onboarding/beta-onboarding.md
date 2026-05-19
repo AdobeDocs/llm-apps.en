@@ -35,7 +35,11 @@ Adobe provides two zip archives by email:
 - **Application code** (`<project-name>.zip`) — the action handlers deployed to Adobe I/O Runtime.
 - **EDS project** (`<project-name>-eds.zip`) — the Edge Delivery Services frontend code.
 
-Create **two new empty repositories** on GitHub (one per archive), then unzip each archive and push it:
+Create **two new empty repositories** on GitHub (one per archive), then unzip each archive and push it. We recommend naming each repository after the corresponding zip file — `<project-name>` for the application code and `<project-name>-eds` for the EDS project.
+
+> `<your-github-org>` refers to either your personal GitHub username or a GitHub organization — whichever account will own the repositories.
+
+**Application code repository** — unzip the archive, initialize a local git repository, and push it to GitHub:
 
 ```bash
 # Unzip and enter the folder
@@ -47,11 +51,11 @@ git init
 git add .
 git commit -m "first commit"
 git branch -M main
-git remote add origin git@github.com:<your-username>/<your-repo>.git
+git remote add origin git@github.com:<your-github-org>/<your-repo>.git
 git push -u origin main
 ```
 
-Repeat for the EDS archive, pointing to the second repository:
+**EDS repository** — repeat the same steps for the EDS archive, pointing to the second repository:
 
 ```bash
 unzip <project-name>-eds.zip
@@ -61,14 +65,14 @@ git init
 git add .
 git commit -m "first commit"
 git branch -M main
-git remote add origin git@github.com:<your-username>/<your-eds-repo>.git
+git remote add origin git@github.com:<your-github-org>/<your-eds-repo>.git
 git push -u origin main
 ```
 
 
 ## Step: Install the Adobe LLM Apps Link GitHub App
 
-Install the **Adobe LLM Apps Link** GitHub App to allow LLM Apps to access your server code repository.
+Install the **Adobe LLM Apps Link** GitHub App to allow LLM Apps to access your application code repository.
 
 1. Go to [github.com/apps/adobe-llm-apps-link](https://github.com/apps/adobe-llm-apps-link) and click **Install**.
 2. Select the GitHub account or organization where you pushed the two repositories and click **Install**.
@@ -117,11 +121,11 @@ Accept the **Adobe Developer Terms**, then click **Create App**.
 
 ## Step: Set up the EDS site in DA.live
 
-The EDS repository needs to be wired up to Adobe's authoring and CDN layer.
+The EDS project needs to be wired up to Adobe's authoring and CDN layer.
 
 ### Connect the EDS repo to DA.live
 
-1. Install the **AEM Code Sync** GitHub App at [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync) and grant access to the EDS repository.
+1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **Install**. If it is already installed, click **Configure** and add the EDS repository to the list of repositories it can access.
 2. After installation, you land on an **AEM Code Sync registered** confirmation page. Under **What's next → Create your content**, click the DA.live link.
 3. On the **Demo content** screen, select **None** and click **Make something wonderful**.
 4. You are taken to the DA.live Author view for your site.
@@ -138,7 +142,7 @@ For each action:
 4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
 
 > Once published, each document is accessible at:
-> `https://main--<your-eds-repo>--<your-username>.aem.live/<document-name>`
+> `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`
 > This URL is what you will reference in the **Widget URL** field when configuring each action in the LLM Apps UI.
 
 
@@ -148,7 +152,7 @@ To allow LLM platforms to load your EDS widgets cross-origin, you need to add an
 
 Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.html](https://tools.aem.live/tools/headers-edit/index.html).
 
-1. Enter your **Organization** (your GitHub username or org) and **Site** (your EDS repository name) and click **Fetch**. You will be prompted to authenticate and authorize access to your site.
+1. Enter your **Organization** (`<your-github-org>`) and **Site** (your EDS repository name) and click **Fetch**. You will be prompted to authenticate and authorize access to your site.
 2. Under path `/**`, click **Add Header**.
 3. Set the header name to `Access-Control-Allow-Origin` and the value to `*`.
 4. Click **Save**.
@@ -158,7 +162,7 @@ Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.ht
 After saving the headers, trigger a code sync to propagate the changes to all files:
 
 ```bash
-curl -X POST "https://admin.hlx.page/code/<your-username>/<your-eds-repo>/main/*"
+curl -X POST "https://admin.hlx.page/code/<your-github-org>/<your-eds-repo>/main/*"
 ```
 
 
@@ -177,17 +181,23 @@ Navigate to **Actions** in the left sidebar and click **+** to create a new acti
 
 ### Widget Metadata tab
 
-- **Widget type** — select **EDS**.
-- **Widget domain** — use the value from the **EDS site** section in your instruction file.
-
-![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
+- **Type** — select **EDS**.
 
 Expand **CSP Configuration** and fill in:
 
-- **CSP — Connect domains** — domains your action fetches data from. Use the values from the **Widget Metadata tab** section in your instruction file.
-- **CSP — Resource domains** — domains serving static assets like images or scripts. Use the values from the **Widget Metadata tab** section in your instruction file.
+- **CSP — Connect domains** — use the values from the **Widget Metadata tab** section in your instruction file.
+- **CSP — Resource domains** — use the values from the **Widget Metadata tab** section in your instruction file.
+
+![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
 ![Create Action — permissions and CSP](/help/assets/guide-create-action/widget-permissions-csp.png)
+
+### Widget Builder tab
+
+Under **Widget source**, select **Use an existing widget**, then fill in:
+
+- **Script URL** — use the value from the **Widget Metadata tab** section in your instruction file.
+- **Widget URL** — use the value from the **Widget Metadata tab** section in your instruction file.
 
 Click **Create action**. The action appears as a card on the Actions page with an **EDS** badge and parameter count.
 

@@ -3,23 +3,23 @@ title: Test in ChatGPT
 description: Learn how to add your deployed Adobe LLM App to ChatGPT and test it in a real conversation.
 ---
 
-# Test in ChatGPT
+# Test in [!DNL ChatGPT]
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
 >[!NOTE]
 >
->This guide uses ChatGPT as an example. The general steps — registering an MCP server URL and testing in a conversation — apply to other LLM platforms as well, though the setup flow and UI will vary.
+>This guide uses [!DNL ChatGPT] as an example. The general steps — registering an MCP server URL and testing in a conversation — apply to other LLM platforms as well, though the setup flow and UI will vary.
 
-After a successful deployment, your app is running on Adobe I/O Runtime and exposes an MCP server URL. This guide shows you how to add it to ChatGPT and test it in a real conversation.
+After a successful deployment, your app is running on [!DNL Adobe I/O Runtime] and exposes an MCP server URL. This guide shows you how to add it to [!DNL ChatGPT] and test it in a real conversation.
 
 ## Plan requirements
 
-Adding custom developer apps to ChatGPT is governed by OpenAI's subscription tiers — this is not an LLM Apps limitation, but rather how OpenAI currently manages access to custom MCP apps.
+Adding custom developer apps to [!DNL ChatGPT] is governed by OpenAI's subscription tiers — this is not an [!DNL LLM Apps] limitation, but rather how OpenAI currently manages access to custom MCP apps.
 
-| ChatGPT Plan | Custom MCP apps |
+| [!DNL ChatGPT] Plan | Custom MCP apps |
 |--------------|-----------------|
 | Free | Not available |
 | Go | Not available |
@@ -30,11 +30,11 @@ Adding custom developer apps to ChatGPT is governed by OpenAI's subscription tie
 
 >[!NOTE]
 >
->If you are on a Free, Go, or Plus plan, you **will not be able to add your deployed app** to ChatGPT. Upgrade to **Pro** or ask your organization's admin to enable it on a **Business** or **Enterprise** workspace.
+>If you are on a Free, Go, or Plus plan, you **will not be able to add your deployed app** to [!DNL ChatGPT]. Upgrade to **Pro** or ask your organization's admin to enable it on a **Business** or **Enterprise** workspace.
 
 ## Enable developer mode
 
-To add a custom MCP app, you must have **developer mode** enabled in your ChatGPT account. Follow
+To add a custom MCP app, you must have **developer mode** enabled in your [!DNL ChatGPT] account. Follow
 the steps below to verify and enable it.
 
 ### Open Settings
@@ -55,15 +55,15 @@ Make sure the **Developer mode** toggle is on (blue). This allows you to registe
 
 >[!NOTE]
 >
->Developer mode is labeled *Elevated Risk* because it permits apps that have not been reviewed by OpenAI. ChatGPT automatically disables Memory for conversations that use developer mode apps.
+>Developer mode is labeled *Elevated Risk* because it permits apps that have not been reviewed by OpenAI. [!DNL ChatGPT] automatically disables Memory for conversations that use developer mode apps.
 
 ![ChatGPT — Developer mode enabled](/help/assets/guide-test-chatgpt/chatgpt-developer-mode.png)
 
-## Add your app to ChatGPT
+## Add your app to [!DNL ChatGPT]
 
 ### Copy the MCP server URL
 
-Go to the **App Detail** page in LLM Apps and locate the **Test the app** section. Copy either the **Staging** or **Production** URL — it looks like:
+Go to the **App Detail** page in [!DNL LLM Apps] and locate the **Test the app** section. Copy either the **Staging** or **Production** URL — it looks like:
 
 ```
 https://<namespace>.adobeioruntime.net/api/v1/web/llm-apps/mcp
@@ -71,7 +71,7 @@ https://<namespace>.adobeioruntime.net/api/v1/web/llm-apps/mcp
 
 ### Open the Apps page
 
-In ChatGPT, go to **Settings → Apps**.
+In [!DNL ChatGPT], go to **Settings → Apps**.
 
 ![ChatGPT — Apps page](/help/assets/guide-test-chatgpt/chatgpt-apps-page.png)
 
@@ -88,7 +88,7 @@ Fill in the following:
 | **Icon** | Optional — upload a 128x128 PNG (max 10 KB) |
 | **Name** | A display name for your app (for example, *My Brand App*) |
 | **Description** | A short description of what the app does |
-| **MCP Server URL** | Paste the URL from LLM Apps |
+| **MCP Server URL** | Paste the URL from [!DNL LLM Apps] |
 | **Authentication** | Select *No Auth* |
 
 Check **I understand and want to continue** checkbox — this acknowledges that the MCP server
@@ -102,13 +102,13 @@ After creation, your app appears under **Enabled apps** with a **DEV** badge, co
 >
 >Your app also appears under **Drafts** — these are private apps you have created in developer mode that are only visible to your account.
 
-Your app is now ready to use in ChatGPT conversations.
+Your app is now ready to use in [!DNL ChatGPT] conversations.
 
 ![ChatGPT — app enabled](/help/assets/guide-test-chatgpt/chatgpt-app-enabled.png)
 
 ## Test in a conversation
 
-Once the app is enabled, start a new conversation in ChatGPT. Before asking a question, attach your app using one of two methods.
+Once the app is enabled, start a new conversation in [!DNL ChatGPT]. Before asking a question, attach your app using one of two methods.
 
 ### Option 1 — Select from the menu
 
@@ -132,14 +132,14 @@ Once selected, the app is attached inline and you can type your question in the 
 
 ### See the result
 
-Once the app is attached, type a question aligned to one of your configured actions — for example, *"Show me your products."* ChatGPT matches it to the relevant action, extracts the input parameters, calls your handler on Adobe I/O Runtime, and renders the result:
+Once the app is attached, type a question aligned to one of your configured actions — for example, *"Show me your products."* [!DNL ChatGPT] matches it to the relevant action, extracts the input parameters, calls your handler on [!DNL Adobe I/O Runtime], and renders the result:
 
 ![ChatGPT — action result](/help/assets/guide-test-chatgpt/chatgpt-response.png)
 
 The response includes:
 
 - **The EDS widget** — a rich UI component with images, ratings, and action buttons.
-- **The text response** — below the widget, ChatGPT uses the `content` returned by your handler
+- **The text response** — below the widget, [!DNL ChatGPT] uses the `content` returned by your handler
 to formulate a natural language summary of the results.
 - **Status indicator** — the *Invoked status text* you configured in the Create Action dialog.
 

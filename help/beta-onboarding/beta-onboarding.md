@@ -5,7 +5,7 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
 As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 
@@ -13,7 +13,7 @@ As a Beta program participant, you will receive an email with two zip archives a
 
 Before diving into the steps, get familiar with the key concepts used throughout this guide. It will save you time and help everything click into place.
 
-**LLM App** — your branded assistant that users interact with inside ChatGPT or other LLM platforms.
+**LLM App** — your branded assistant that users interact with inside [!DNL ChatGPT] or other LLM platforms.
 
 **Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question.
 
@@ -24,18 +24,18 @@ Before diving into the steps, get familiar with the key concepts used throughout
 **App configuration reference** — a file Adobe provides that tells you exactly what to enter for each action when setting up your app.
 
 
-## Step 1: Push the provided archives to GitHub
+## Step 1: Push the provided archives to [!DNL GitHub]
 
 Adobe provides two zip archives by email:
 
-- **Application code** (`<project-name>.zip`) — the action handlers that run on Adobe I/O Runtime and power your app's logic. You will deploy these as-is to get the app working end-to-end, then update them later to connect your real backend.
+- **Application code** (`<project-name>.zip`) — the action handlers that run on [!DNL Adobe I/O Runtime] and power your app's logic. You will deploy these as-is to get the app working end-to-end, then update them later to connect your real backend.
 - **EDS project** (`<project-name>-eds.zip`) — the frontend code for your widgets. Adobe pre-built these for you; this is your codebase to own, customize, and style to match your brand.
 
-Create **two new empty repositories** on GitHub (one per archive), then unzip each archive and push it. We recommend naming each repository after the corresponding zip file — `<project-name>` for the application code and `<project-name>-eds` for the EDS project.
+Create **two new empty repositories** on [!DNL GitHub] (one per archive), then unzip each archive and push it. We recommend naming each repository after the corresponding zip file — `<project-name>` for the application code and `<project-name>-eds` for the EDS project.
 
-`<your-github-org>` refers to either your personal GitHub username or a GitHub organization — whichever account will own the repositories.
+`<your-github-org>` refers to either your personal [!DNL GitHub] username or a [!DNL GitHub] organization — whichever account will own the repositories.
 
-**Application code repository** — unzip the archive, initialize a local git repository, and push it to GitHub:
+**Application code repository** — unzip the archive, initialize a local git repository, and push it to [!DNL GitHub]:
 
 ```bash
 # Unzip and enter the folder
@@ -66,12 +66,12 @@ git push -u origin main
 ```
 
 
-## Step 2: Install the Adobe LLM Apps Link GitHub App
+## Step 2: Install the [!DNL Adobe LLM Apps Link] [!DNL GitHub] App
 
-Install the **Adobe LLM Apps Link** GitHub App to allow LLM Apps to access your application code repository.
+Install the **[!DNL Adobe LLM Apps Link]** [!DNL GitHub] App to allow [!DNL LLM Apps] to access your application code repository.
 
 1. Go to [github.com/apps/adobe-llm-apps-link](https://github.com/apps/adobe-llm-apps-link) and click **Install**.
-2. Select the GitHub account or organization where you pushed the two repositories and click **Install**.
+2. Select the [!DNL GitHub] account or organization where you pushed the two repositories and click **Install**.
 
    ![Adobe LLM Apps Link — GitHub App install page](/help/assets/guide-create-app/github-app-install.png)
 
@@ -102,7 +102,7 @@ Under **Analytics data region**, select the region where analytics data will be 
 
 ![Analytics data region dropdown](/help/assets/guide-create-app/app-details-analytics-dropdown.png)
 
-Under **Repository**, select the GitHub organization and the **application code repository** you pushed earlier.
+Under **Repository**, select the [!DNL GitHub] organization and the **application code repository** you pushed earlier.
 
 ![Create App dialog — repository linked](/help/assets/guide-create-app/app-details-repo-linked.png)
 
@@ -117,24 +117,24 @@ Accept the **Adobe Developer Terms**, then click **Create App**.
 
 ## Step 4: Get your widgets live
 
-In this step you set up the EDS project Adobe provided and publish it through DA.live — Adobe's authoring and CDN layer. Each published document becomes the widget shown to the user when an action is invoked.
+In this step you set up the EDS project Adobe provided and publish it through [!DNL DA.live] — Adobe's authoring and CDN layer. Each published document becomes the widget shown to the user when an action is invoked.
 
-### Step 4.1: Connect the EDS repo to DA.live
+### Step 4.1: Connect the EDS repo to [!DNL DA.live]
 
 1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **Install**. If it is already installed, click **Configure** and add `<your-eds-repo>` to the list of repositories it can access.
-2. After installation, you land on an **AEM Code Sync registered** confirmation page. Under **What's next → Create your content**, click the DA.live link.
+2. After installation, you land on an **[!DNL AEM Code Sync] registered** confirmation page. Under **What's next → Create your content**, click the [!DNL DA.live] link.
 3. On the **Demo content** screen, select **None** and click **Make something wonderful**.
-4. You are taken to the DA.live Author view for your site.
+4. You are taken to the [!DNL DA.live] Author view for your site.
 
-### Step 4.2: Create a DA.live document for each action
+### Step 4.2: Create a [!DNL DA.live] document for each action
 
-In DA.live you need to create **one document per action**. Once published, each document becomes the widget shown to the user when that action is invoked.
+In [!DNL DA.live] you need to create **one document per action**. Once published, each document becomes the widget shown to the user when that action is invoked.
 
 For each action:
 
-1. In DA.live, create a new document at the root of your site and name it as specified in your app configuration reference (see **DA.live documents** section).
+1. In [!DNL DA.live], create a new document at the root of your site and name it as specified in your app configuration reference (see **[!DNL DA.live] documents** section).
 2. In the document, use the left sidebar and click **Block** to insert a new block.
-3. Set the block header to the block name specified in your app configuration reference (see **DA.live documents** section).
+3. Set the block header to the block name specified in your app configuration reference (see **[!DNL DA.live] documents** section).
 4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
 
 Once published, each document is accessible at `https://main--<your-eds-repo>--<your-github-org>.aem.live/<document-name>`. This URL is what you will enter in the **Widget URL** field when configuring each action in Step 5.
@@ -151,7 +151,7 @@ Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.ht
 3. Set the header name to `Access-Control-Allow-Origin` and the value to `*`.
 4. Click **Save**.
 
-For full documentation on custom HTTP headers in AEM Edge Delivery Services, see [aem.live/docs/custom-headers](https://www.aem.live/docs/custom-headers).
+For full documentation on custom HTTP headers in [!DNL AEM Edge Delivery Services], see [aem.live/docs/custom-headers](https://www.aem.live/docs/custom-headers).
 
 After saving the headers, trigger a code sync to propagate the changes to all files:
 
@@ -204,22 +204,22 @@ Once all actions are configured, go to the App Detail page and click **Deploy** 
 
 ![App Detail — ready to deploy](/help/assets/guide-deploy/app-detail-deploy-ready.png)
 
-Select the target environment and click **Deploy**. The pipeline runs through four steps: preparing credentials, starting deployment, building your app from the repository, and publishing to Adobe I/O Runtime.
+Select the target environment and click **Deploy**. The pipeline runs through four steps: preparing credentials, starting deployment, building your app from the repository, and publishing to [!DNL Adobe I/O Runtime].
 
 ![Deploy pipeline running](/help/assets/guide-deploy/deploy-pipeline-deploying.png)
 
-When complete, scroll to the **Test the app** section on the App Detail page and copy the **MCP server URL** — you will need it to register your app in ChatGPT.
+When complete, scroll to the **Test the app** section on the App Detail page and copy the **MCP server URL** — you will need it to register your app in [!DNL ChatGPT].
 
 ![Deploy successful](/help/assets/guide-deploy/app-detail-deploy-finish.png)
 
 ![Test the app — deployed URLs](/help/assets/guide-deploy/test-app-deployed.png)
 
 
-## Step 7: Add the app to ChatGPT
+## Step 7: Add the app to [!DNL ChatGPT]
 
-Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
+Adding custom apps to [!DNL ChatGPT] requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
 
-1. In ChatGPT, click your profile avatar and go to **Settings**.
+1. In [!DNL ChatGPT], click your profile avatar and go to **Settings**.
 
    ![ChatGPT — Settings menu](/help/assets/guide-test-chatgpt/chatgpt-settings-menu.png)
 
@@ -231,7 +231,7 @@ Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise*
 
    ![ChatGPT — Create app dialog](/help/assets/guide-test-chatgpt/chatgpt-create-app.png)
 
-4. Paste the **MCP server URL** copied from LLM Apps, set **Authentication** to *No Auth*, check the acknowledgement checkbox, and click **Create**.
+4. Paste the **MCP server URL** copied from [!DNL LLM Apps], set **Authentication** to *No Auth*, check the acknowledgement checkbox, and click **Create**.
 
 Your app appears under **Enabled apps** with a **DEV** badge.
 
@@ -249,6 +249,6 @@ The sample app you deployed uses hardcoded data. To turn it into a production-re
 
 - **Connect your APIs** — Update the action handlers in your application code repository to call your real APIs, databases, or services. Each handler lives at `actions/<action-name>/index.js`.
 - **Review and refine your widgets** — Open your EDS project, adjust the block styles and layout to match your brand, and verify the widget renders correctly with live data.
-- **Redeploy** — Once your handlers and widgets are updated, push your changes to GitHub and click **Deploy** in the LLM Apps UI to publish the new version.
-- **Submit for publishing** — When you are satisfied with the experience, submit your app for review through the ChatGPT plugin or connector publishing process. Adobe does not control this process — refer to the LLM platform's documentation for submission requirements and timelines.
+- **Redeploy** — Once your handlers and widgets are updated, push your changes to [!DNL GitHub] and click **Deploy** in the [!DNL LLM Apps] UI to publish the new version.
+- **Submit for publishing** — When you are satisfied with the experience, submit your app for review through the [!DNL ChatGPT] plugin or connector publishing process. Adobe does not control this process — refer to the LLM platform's documentation for submission requirements and timelines.
 

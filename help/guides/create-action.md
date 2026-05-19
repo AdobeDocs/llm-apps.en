@@ -5,7 +5,7 @@ description: Learn how to define an action in the LLM Apps UI, including metadat
 
 # Create an Action
 
-This guide walks you through defining an action in the LLM Apps UI. For background on what actions are and how they work, see [Core Concepts](/help/overview/overview.md#actions).
+This guide walks you through defining an action in the [!DNL LLM Apps] UI. For background on what actions are and how they work, see [Core Concepts](/help/overview/overview.md#actions).
 
 ## Open the Actions page
 
@@ -75,7 +75,7 @@ For more details, see [Reference: Action Parameters](/help/reference/reference-d
 
 ![Create Action — analytics user intent](/help/assets/guide-create-action/action-analytics-user-intent.png)
 
-- **User intent** — when enabled, ChatGPT is asked to summarize the conversation that led to calling this action. That summary is collected and surfaced in analytics, giving you insight into what users were trying to accomplish when the action was triggered.
+- **User intent** — when enabled, [!DNL ChatGPT] is asked to summarize the conversation that led to calling this action. That summary is collected and surfaced in analytics, giving you insight into what users were trying to accomplish when the action was triggered.
 
 ## Widget Metadata tab
 
@@ -118,8 +118,8 @@ Controls which external domains the widget iframe may contact. Every external do
 | **Resource domains** | Domains for static assets — images, fonts, scripts, styles |
 | **Connect domains** | Domains the widget may contact via `fetch`, `XHR`, or `WebSocket` |
 | **Frame domains** | Origins allowed for nested iframes; adding entries triggers stricter app review from OpenAI |
-| **Redirect domains** | Trusted targets for `openExternal` redirect links (ChatGPT-specific) |
-| **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not supported by ChatGPT) |
+| **Redirect domains** | Trusted targets for `openExternal` redirect links ([!DNL ChatGPT]-specific) |
+| **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not supported by [!DNL ChatGPT]) |
 
 Click **Create new action** to save.
 

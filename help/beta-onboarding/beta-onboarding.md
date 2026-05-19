@@ -7,11 +7,7 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 >
 >**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
-As a Beta program participant, you will receive an email with three files:
-
-- **Application code** — contains the action handlers you will deploy to Adobe I/O Runtime.
-- **EDS project** — contains the Edge Delivery Services code associated with your actions.
-- **Instruction file** — explains how to configure each action in the LLM Apps UI, including names, descriptions, parameters, and widget URLs.
+As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 
 ## Before you begin
 
@@ -25,15 +21,15 @@ Before diving into the steps, get familiar with the key concepts used throughout
 
 **Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply.
 
-**Instruction file** — a file Adobe provides that tells you exactly what to enter for each action when setting up your app.
+**App configuration reference** — a file Adobe provides that tells you exactly what to enter for each action when setting up your app.
 
 
-## Step: Push the provided archives to GitHub
+## Step 1: Push the provided archives to GitHub
 
 Adobe provides two zip archives by email:
 
-- **Application code** (`<project-name>.zip`) — the action handlers deployed to Adobe I/O Runtime.
-- **EDS project** (`<project-name>-eds.zip`) — the Edge Delivery Services frontend code.
+- **Application code** (`<project-name>.zip`) — the action handlers that run on Adobe I/O Runtime and power your app's logic. You will deploy these as-is to get the app working end-to-end, then update them later to connect your real backend.
+- **EDS project** (`<project-name>-eds.zip`) — the frontend code for your widgets. Adobe pre-built these for you; this is your codebase to own, customize, and style to match your brand.
 
 Create **two new empty repositories** on GitHub (one per archive), then unzip each archive and push it. We recommend naming each repository after the corresponding zip file — `<project-name>` for the application code and `<project-name>-eds` for the EDS project.
 
@@ -70,7 +66,7 @@ git push -u origin main
 ```
 
 
-## Step: Install the Adobe LLM Apps Link GitHub App
+## Step 2: Install the Adobe LLM Apps Link GitHub App
 
 Install the **Adobe LLM Apps Link** GitHub App to allow LLM Apps to access your application code repository.
 
@@ -84,13 +80,13 @@ Install the **Adobe LLM Apps Link** GitHub App to allow LLM Apps to access your 
    ![Adobe LLM Apps Link — repository access](/help/assets/guide-create-app/github-repo-access.png)
 
 
-## Step: Create an LLM App
+## Step 3: Create an LLM App
 
 Navigate to [experience.adobe.com/#/@llmapps/llm-apps/](https://experience.adobe.com/#/@llmapps/llm-apps/) and click **Create LLM App**.
 
 ![Apps page — no apps created yet](/help/assets/guide-create-app/first-load.png)
 
-Fill in the **App details** using the values from the **App details** section in your instruction file:
+Fill in the **App details** using the values from the **App details** section in your app configuration reference:
 
 - **LLM App Name**
 - **LLM App Description**
@@ -119,26 +115,26 @@ Accept the **Adobe Developer Terms**, then click **Create App**.
 ![App Detail page](/help/assets/guide-create-app/app-detail-top.png)
 
 
-## Step: Set up the EDS site in DA.live
+## Step 4: Get your widgets live
 
-The EDS project needs to be wired up to Adobe's authoring and CDN layer.
+In this step you set up the EDS project Adobe provided and publish it through DA.live — Adobe's authoring and CDN layer. Each published document becomes the widget shown to the user when an action is invoked.
 
-### Connect the EDS repo to DA.live
+### Step 4.1: Connect the EDS repo to DA.live
 
-1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **Install**. If it is already installed, click **Configure** and add the EDS repository to the list of repositories it can access.
+1. Go to [github.com/apps/aem-code-sync](https://github.com/apps/aem-code-sync). If the app is not yet installed, click **Install**. If it is already installed, click **Configure** and add `<your-eds-repo>` to the list of repositories it can access.
 2. After installation, you land on an **AEM Code Sync registered** confirmation page. Under **What's next → Create your content**, click the DA.live link.
 3. On the **Demo content** screen, select **None** and click **Make something wonderful**.
 4. You are taken to the DA.live Author view for your site.
 
-### Create a widget document for each action
+### Step 4.2: Create a DA.live document for each action
 
-In DA.live you need to create **one document per action**. Each document renders the corresponding EDS block widget when the action is invoked by an LLM.
+In DA.live you need to create **one document per action**. Once published, each document becomes the widget shown to the user when that action is invoked.
 
 For each action:
 
-1. In DA.live, create a new document at the root of your site and name it as specified in your instruction file (see **DA.live documents** section).
+1. In DA.live, create a new document at the root of your site and name it as specified in your app configuration reference (see **DA.live documents** section).
 2. In the document, use the left sidebar and click **Block** to insert a new block.
-3. Set the block header to the block name specified in your instruction file (see **DA.live documents** section).
+3. Set the block header to the block name specified in your app configuration reference (see **DA.live documents** section).
 4. Publish the document using the **Publish** button (the paper plane icon in the top toolbar).
 
 > Once published, each document is accessible at:
@@ -146,9 +142,9 @@ For each action:
 > This URL is what you will reference in the **Widget URL** field when configuring each action in the LLM Apps UI.
 
 
-## Step: Configure CORS headers for the EDS site
+### Step 4.3: Configure CORS headers for the EDS site
 
-To allow LLM platforms to load your EDS widgets cross-origin, you need to add an `Access-Control-Allow-Origin` header to your EDS site.
+To allow LLM platforms to load your widgets cross-origin, you need to add an `Access-Control-Allow-Origin` header to your EDS site.
 
 Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.html](https://tools.aem.live/tools/headers-edit/index.html).
 
@@ -166,16 +162,16 @@ curl -X POST "https://admin.hlx.page/code/<your-github-org>/<your-eds-repo>/main
 ```
 
 
-## Step: Add Actions
+## Step 5: Add Actions
 
-In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open your app and navigate to **Actions** in the left sidebar. Click **+** to create a new action. Repeat for every action described in your instruction file (see **Action 1**, **Action 2**, **Action 3** sections).
+In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open your app and navigate to **Actions** in the left sidebar. Click **+** to create a new action. Repeat for every action described in your app configuration reference (see **Action 1**, **Action 2**, **Action 3** sections).
 
 ![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
 
 ### Action tab
 
-- **Action name** and **Description** — used by LLM platforms to decide when to invoke the action. Use the exact values from the **Action tab** section in your instruction file.
-- **Input parameters** — name, type, and description for each parameter. Use the values from the **Action tab** section in your instruction file.
+- **Action name** and **Description** — used by LLM platforms to decide when to invoke the action. Use the exact values from the **Action tab** section in your app configuration reference.
+- **Input parameters** — name, type, and description for each parameter. Use the values from the **Action tab** section in your app configuration reference.
 
 ![Create Action — basic information](/help/assets/guide-create-action/action-basic-info.png)
 
@@ -185,8 +181,8 @@ In the [LLM Apps UI](https://experience.adobe.com/#/@llmapps/llm-apps/), open yo
 
 Expand **CSP Configuration** and fill in:
 
-- **CSP — Connect domains** — use the values from the **Widget Metadata tab** section in your instruction file.
-- **CSP — Resource domains** — use the values from the **Widget Metadata tab** section in your instruction file.
+- **CSP — Connect domains** — use the values from the **Widget Metadata tab** section in your app configuration reference.
+- **CSP — Resource domains** — use the values from the **Widget Metadata tab** section in your app configuration reference.
 
 ![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
@@ -196,15 +192,15 @@ Expand **CSP Configuration** and fill in:
 
 Under **Widget source**, select **Use an existing widget**, then fill in:
 
-- **Script URL** — use the value from the **Widget Metadata tab** section in your instruction file.
-- **Widget URL** — use the value from the **Widget Metadata tab** section in your instruction file.
+- **Script URL** — use the value from the **Widget Metadata tab** section in your app configuration reference.
+- **Widget URL** — use the value from the **Widget Metadata tab** section in your app configuration reference.
 
 Click **Create action**. The action appears as a card on the Actions page with an **EDS** badge and parameter count.
 
 ![Actions page — action created](/help/assets/guide-create-action/actions-with-action.png)
 
 
-## Step: Deploy
+## Step 6: Deploy
 
 Once all actions are configured, go to the App Detail page and click **Deploy** in the top-right corner.
 
@@ -221,7 +217,7 @@ When complete, scroll to the **Test the app** section on the App Detail page and
 ![Test the app — deployed URLs](/help/assets/guide-deploy/test-app-deployed.png)
 
 
-## Step: Add the app to ChatGPT
+## Step 7: Add the app to ChatGPT
 
 > Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
 

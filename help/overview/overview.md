@@ -13,6 +13,29 @@ Adobe LLM Apps lets your brand expose key actions — like product discovery, av
 
 LLM Apps is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
+## What you can do with LLM Apps
+
+- **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
+- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your GitHub repository.
+- **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
+- **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
+- **Control visibility at the action level** — After deployment, individual actions can be toggled on or off without redeploying the entire app.
+- **Measure what drives decisions** — Built-in analytics (powered by Adobe Customer Journey Analytics) surface action trigger counts, success rates, abandonment rates, top user prompts, and visibility scores.
+
+## Why LLM Apps matter
+
+LLM interactions are fundamentally different from traditional search. The average ChatGPT session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without LLM Apps, you might win the mention but lose the customer. LLM Apps ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
+
+## Key concepts
+
+**LLM App** — your branded assistant that users interact with inside ChatGPT or other LLM platforms. It groups together all your actions and deploys as a single unit.
+
+**Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question. Every action has two parts: metadata (name, description, parameters) managed in the LLM Apps UI, and a handler (your code) in GitHub.
+
+**Action handler** — the code that runs when an action is invoked. It can call your APIs, fetch live data, or return static data. Handlers live in your GitHub repository at `actions/<name>/index.js`.
+
+**Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply. Widgets are HTML pages hosted on an Edge Delivery Services (EDS) site.
+
 ## How it works
 
 The diagram below shows how the pieces fit together — from defining an app in the UI to seeing results live in the LLM platform.
@@ -46,29 +69,6 @@ The diagram below shows how the pieces fit together — from defining an app in 
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## What you can do with LLM Apps
-
-- **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
-- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your GitHub repository.
-- **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
-- **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
-- **Control visibility at the action level** — After deployment, individual actions can be toggled on or off without redeploying the entire app.
-- **Measure what drives decisions** — Built-in analytics (powered by Adobe Customer Journey Analytics) surface action trigger counts, success rates, abandonment rates, top user prompts, and visibility scores.
-
-## Why LLM Apps matter
-
-LLM interactions are fundamentally different from traditional search. The average ChatGPT session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without LLM Apps, you might win the mention but lose the customer. LLM Apps ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
-
-## Key concepts
-
-**LLM App** — your branded assistant that users interact with inside ChatGPT or other LLM platforms. It groups together all your actions and deploys as a single unit.
-
-**Action** — a capability your app offers. For example, "Find a distributor" or "Browse products". Each action is invoked by the LLM when the user asks a relevant question. Every action has two parts: metadata (name, description, parameters) managed in the LLM Apps UI, and a handler (your code) in GitHub.
-
-**Action handler** — the code that runs when an action is invoked. It can call your APIs, fetch live data, or return static data. Handlers live in your GitHub repository at `actions/<name>/index.js`.
-
-**Widget** — the visual response shown to the user — a card, carousel, table, or any custom UI rendered alongside the LLM's text reply. Widgets are HTML pages hosted on an Edge Delivery Services (EDS) site.
-
 ## Prerequisites
 
 ### Adobe Developer Console
@@ -93,5 +93,5 @@ Choose the path that matches your situation:
 
 | | **Beta participant** | **General availability** |
 |---|---|---|
-| **You have** | Application code, EDS project, and Instruction file provided by Adobe | A use case in mind — Adobe guides you through building and deploying your app |
+| **You have** | You participate in the Beta program and have received an application code archive, an EDS project archive, and an app configuration reference from Adobe | A use case in mind — Adobe guides you through building and deploying your app |
 | **Start here** | [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md) | [Create an App](/help/guides/create-app.md) |

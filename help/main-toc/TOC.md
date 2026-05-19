@@ -7,8 +7,9 @@ user-guide-description: Build, deploy, and measure interactive brand experiences
 # LLM Apps Guide {#using}
 
 + [Overview](/help/overview/overview.md)
-+ [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md)
-+ Guides {#guides}
++ Beta program {#beta}
+  + [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md)
++ How-to guides {#guides}
   + [Create an App](/help/guides/create-app.md)
   + [Create an Action](/help/guides/create-action.md)
   + [Set Up the Widget (EDS)](/help/guides/widgets.md)

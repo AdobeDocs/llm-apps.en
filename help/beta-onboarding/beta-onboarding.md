@@ -33,7 +33,7 @@ Adobe provides two zip archives by email:
 
 Create **two new empty repositories** on GitHub (one per archive), then unzip each archive and push it. We recommend naming each repository after the corresponding zip file — `<project-name>` for the application code and `<project-name>-eds` for the EDS project.
 
-> `<your-github-org>` refers to either your personal GitHub username or a GitHub organization — whichever account will own the repositories.
+`<your-github-org>` refers to either your personal GitHub username or a GitHub organization — whichever account will own the repositories.
 
 **Application code repository** — unzip the archive, initialize a local git repository, and push it to GitHub:
 
@@ -151,7 +151,7 @@ Go to the **HTTP Headers Editor** at [tools.aem.live/tools/headers-edit/index.ht
 3. Set the header name to `Access-Control-Allow-Origin` and the value to `*`.
 4. Click **Save**.
 
-> For full documentation on custom HTTP headers in AEM Edge Delivery Services, see [aem.live/docs/custom-headers](https://www.aem.live/docs/custom-headers).
+For full documentation on custom HTTP headers in AEM Edge Delivery Services, see [aem.live/docs/custom-headers](https://www.aem.live/docs/custom-headers).
 
 After saving the headers, trigger a code sync to propagate the changes to all files:
 
@@ -217,7 +217,9 @@ When complete, scroll to the **Test the app** section on the App Detail page and
 
 ## Step 7: Add the app to ChatGPT
 
-> Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
+>[!NOTE]
+>
+>Adding custom apps to ChatGPT requires a **Pro**, **Business**, or **Enterprise** subscription. Free and Plus plans do not support custom MCP apps.
 
 1. In ChatGPT, click your profile avatar and go to **Settings**.
 

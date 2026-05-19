@@ -7,11 +7,7 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 >
 >**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
-As a Beta program participant, you will receive an email with three files:
-
-- **Application code** — contains the action handlers you will deploy to Adobe I/O Runtime.
-- **EDS project** — contains the Edge Delivery Services code associated with your actions.
-- **App configuration reference** — your app-specific document with all the values to enter in the LLM Apps UI: action names, descriptions, parameters, and widget URLs.
+As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 
 ## Before you begin
 

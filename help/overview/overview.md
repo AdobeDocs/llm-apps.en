@@ -94,4 +94,4 @@ Choose the path that matches your situation:
 | | **Beta participant** | **General availability** |
 |---|---|---|
 | **You have** | Application code, EDS project, and Instruction file provided by Adobe | A use case in mind — Adobe guides you through building and deploying your app |
-| **Start here** | [Beta Onboarding](/help/beta-onboarding/quickstart.md) | [Create an App](/help/guides/create-app.md) |
+| **Start here** | [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md) | [Create an App](/help/guides/create-app.md) |

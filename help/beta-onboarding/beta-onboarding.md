@@ -239,3 +239,12 @@ Start a new conversation, attach your app using the **+** button or by typing **
 
 ![ChatGPT — action result](/help/assets/guide-test-chatgpt/chatgpt-response.png)
 
+## What's next
+
+The sample app you deployed uses hardcoded data. To turn it into a production-ready experience:
+
+- **Connect your APIs** — Update the action handlers in your application code repository to call your real APIs, databases, or services. Each handler lives at `actions/<action-name>/index.js`.
+- **Review and refine your widgets** — Open your EDS project, adjust the block styles and layout to match your brand, and verify the widget renders correctly with live data.
+- **Redeploy** — Once your handlers and widgets are updated, push your changes to GitHub and click **Deploy** in the LLM Apps UI to publish the new version.
+- **Submit for publishing** — When you are satisfied with the experience, submit your app for review through the ChatGPT plugin or connector publishing process. Adobe does not control this process — refer to the LLM platform's documentation for submission requirements and timelines.
+

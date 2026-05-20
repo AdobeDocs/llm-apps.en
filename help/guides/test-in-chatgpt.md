@@ -148,3 +148,4 @@ to formulate a natural language summary of the results.
 - **Add more actions** — define additional actions in the UI, write their handlers, and redeploy.
 - **Deploy to Production** — if you tested on Stage, deploy to Production for the live experience.
 - **Share with your team** — use **Copy URL** on the App Detail page to share the MCP server URL with teammates.
+

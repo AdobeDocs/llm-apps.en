@@ -188,3 +188,4 @@ module.exports = async ({ category = '', query = '' } = {}) => {
 ## What if the handler is missing?
 
 If you defined an action in the UI but have not yet created the handler file, the action is still registered at deploy time. Invocations will use a default stub handler that returns empty content until you add the real code. This means you can define all your actions in the UI first and implement them incrementally.
+

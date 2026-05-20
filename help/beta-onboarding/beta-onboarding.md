@@ -251,4 +251,3 @@ The sample app you deployed uses hardcoded data. To turn it into a production-re
 - **Review and refine your widgets** — Open your EDS project, adjust the block styles and layout to match your brand, and verify the widget renders correctly with live data.
 - **Redeploy** — Once your handlers and widgets are updated, push your changes to [!DNL GitHub] and click **[!UICONTROL Deploy]** in the [!DNL LLM Apps] UI to publish the new version.
 - **Submit for publishing** — When you are satisfied with the experience, submit your app for review through the [!DNL ChatGPT] plugin or connector publishing process. Adobe does not control this process — refer to the LLM platform's documentation for submission requirements and timelines.
-

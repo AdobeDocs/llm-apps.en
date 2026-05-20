@@ -54,3 +54,4 @@ The **Deployment history** section below keeps a full log of every deployment ac
 
 Each row shows the target **Environment** (Stage or Production), **Status** (Success or Failed), and the **Deployed at** date. You can use this table to track when deployments happened and verify that the
 latest deployment succeeded.
+

@@ -97,3 +97,4 @@ Hardware and browser APIs the widget is allowed to access. These map to the ifra
 | **Microphone** | Access the device microphone |
 | **Geolocation** | Access the user's location |
 | **Clipboard** | Read from or write to the clipboard |
+

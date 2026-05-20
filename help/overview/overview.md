@@ -95,3 +95,4 @@ Choose the path that matches your situation:
 |---|---|---|
 | **You have** | You participate in the Beta program and have received an application code archive, an EDS project archive, and an app configuration reference from Adobe | A use case in mind — Adobe guides you through building and deploying your app |
 | **Start here** | [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md) | [Create an App](/help/guides/create-app.md) |
+

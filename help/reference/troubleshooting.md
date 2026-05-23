@@ -7,7 +7,7 @@ description: Solutions for common issues when building, deploying, and testing A
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
 ## Common issues
 
@@ -23,3 +23,4 @@ description: Solutions for common issues when building, deploying, and testing A
 | Deployment fails at "Gather credentials" | Repository not linked or Developer Console project misconfigured | Verify the repository is linked on the App Detail settings page |
 | CORS error when loading widget | EDS site is missing `access-control-allow-origin` headers | Configure CORS headers via `admin.hlx.page` |
 | Widget renders in preview but not in the LLM platform | The block falls back to sample data in preview mode but fails with live data | Test with real `structuredContent` by using the MCP Inspector or curl |
+

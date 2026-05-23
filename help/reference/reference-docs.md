@@ -7,13 +7,13 @@ description: Field-level reference for action configuration in the Adobe LLM App
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
-This section provides field-level reference for action configuration in the LLM Apps UI.
+This section provides field-level reference for action configuration in the [!DNL LLM Apps] UI.
 
 ## Action parameters
 
-Input parameters are the values the LLM platform (ChatGPT, Claude) sends to your action handler. The model extracts them from the user's message and maps them to these fields automatically.
+Input parameters are the values the LLM platform ([!DNL ChatGPT], Claude) sends to your action handler. The model extracts them from the user's message and maps them to these fields automatically.
 
 | Property | Description |
 |----------|-------------|
@@ -64,7 +64,7 @@ Optional hints that describe the action's behavior:
 
 | Field | Description |
 |-------|-------------|
-| **Type** | Widget technology — currently **EDS** |
+| **Type** | Widget technology — currently **[!UICONTROL EDS]** |
 | **Widget domain (sandbox origin)** | Origin where the widget is hosted; must be unique per app |
 | **Prefers border** | If checked, the widget renders inside a bordered card in the LLM platform |
 
@@ -72,7 +72,7 @@ Optional hints that describe the action's behavior:
 
 | Field | Description |
 |-------|-------------|
-| **Script URL** | Entry point script — `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`. Shared across all actions |
+| **[!UICONTROL Script URL]** | Entry point script — `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`. Shared across all actions |
 | **Widget embed URL** | EDS page for this action — `https://main--<repo>--<owner>.aem.live/eds-widgets/<action-name>`. Unique per action |
 
 ## CSP configuration
@@ -84,8 +84,8 @@ Content Security Policy controls which external domains the widget iframe may co
 | **Resource domains** | Domains for static assets — images, fonts, scripts, styles |
 | **Connect domains** | Domains the widget may contact via `fetch`, `XHR`, or `WebSocket` |
 | **Frame domains** | Origins allowed for nested iframes; triggers stricter app review |
-| **Redirect domains** | Trusted targets for `openExternal` redirect links (ChatGPT-specific) |
-| **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not ChatGPT) |
+| **Redirect domains** | Trusted targets for `openExternal` redirect links ([!DNL ChatGPT]-specific) |
+| **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not [!DNL ChatGPT]) |
 
 ## Permissions
 
@@ -97,3 +97,4 @@ Hardware and browser APIs the widget is allowed to access. These map to the ifra
 | **Microphone** | Access the device microphone |
 | **Geolocation** | Access the user's location |
 | **Clipboard** | Read from or write to the clipboard |
+

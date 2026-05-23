@@ -7,20 +7,20 @@ description: Learn how to write an action handler for your Adobe LLM App, includ
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of LLM Apps. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
-After creating an action in the UI, the metadata is stored in the LLM Apps API — but there is no code behind it yet. This guide walks you through writing the handler function that runs when an LLM platform (such as ChatGPT or Claude) invokes your action.
+After creating an action in the UI, the metadata is stored in the [!DNL LLM Apps] API — but there is no code behind it yet. This guide walks you through writing the handler function that runs when an LLM platform (such as [!DNL ChatGPT] or Claude) invokes your action.
 
 For project layout, local development, and testing details, see [Development](/help/reference/development.md).
 
 ## Developer contract
 
-You write handlers only. Everything else — action name, description, input schema, annotations, widget visibility, permissions, CSP — lives in the LLM Apps UI and is delivered to the runtime automatically at deploy time. You never hand-edit metadata in your repository and you never register a tool in code.
+You write handlers only. Everything else — action name, description, input schema, annotations, widget visibility, permissions, CSP — lives in the [!DNL LLM Apps] UI and is delivered to the runtime automatically at deploy time. You never hand-edit metadata in your repository and you never register a tool in code.
 
 | Concern | Where it lives |
 |---------|----------------|
-| Metadata (name, description, schema, widget settings) | LLM Apps UI — saved in the API |
-| Handler code (the function that runs) | Your GitHub repository — `actions/<name>/index.js` |
+| Metadata (name, description, schema, widget settings) | [!DNL LLM Apps] UI — saved in the API |
+| Handler code (the function that runs) | Your [!DNL GitHub] repository — `actions/<name>/index.js` |
 | `actions.json` (metadata snapshot) | Written by the deploy pipeline; downloaded from the UI for local development |
 
 ## Getting started
@@ -188,3 +188,4 @@ module.exports = async ({ category = '', query = '' } = {}) => {
 ## What if the handler is missing?
 
 If you defined an action in the UI but have not yet created the handler file, the action is still registered at deploy time. Invocations will use a default stub handler that returns empty content until you add the real code. This means you can define all your actions in the UI first and implement them incrementally.
+

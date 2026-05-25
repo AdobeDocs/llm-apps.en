@@ -77,11 +77,14 @@ You need access to the [Adobe Developer Console](https://developer.adobe.com/con
 
 ### AEM Sites with [!DNL Edge Delivery Services]
 
-Action widgets are hosted on **Adobe Experience Manager [!DNL Edge Delivery Services] (EDS)**. Your organization needs an AEM Sites license that includes [!DNL Edge Delivery Services].
+Action widgets are hosted on **Adobe Experience Manager [!DNL Edge Delivery Services] (EDS)**. Your organization needs an AEM Sites license that includes [!DNL Edge Delivery Services]. You must have the **Admin** role in the EDS organization.
 
 ### [!DNL GitHub]
 
-You need a [!DNL GitHub] account or organization with at least two repositories — one for the action handler code and one for the EDS widget site.
+You need a [!DNL GitHub] account with the following permissions in your organization:
+
+- **Create repositories** — you need to create two repositories in your organization: one for action handler code and one for the EDS widget site.
+- **Install [!DNL GitHub] Apps**
 
 ### LLM Platform (for testing)
 

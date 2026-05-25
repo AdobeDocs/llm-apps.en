@@ -7,6 +7,10 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 >
 >**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
 
+>[!NOTE]
+>
+>Before you begin, make sure all [prerequisites](/help/overview/overview.md#prerequisites) are met.
+
 As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 
 ## Before you begin

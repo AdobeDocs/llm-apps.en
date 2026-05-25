@@ -73,7 +73,7 @@ The diagram below shows how the pieces fit together — from defining an app in 
 
 ### Adobe Developer Console
 
-You need access to the [Adobe Developer Console](https://developer.adobe.com/console) with the **Developer** role (or **System Admin** role) in your Adobe IMS organization. Your organization must have a purchased **App Builder** license.
+You need access to the [Adobe Developer Console](https://developer.adobe.com/console) with the **Developer** role (or **System Admin** role) in your Adobe IMS organization. Ensure your organization has access to **App Builder**.
 
 ### AEM Sites with [!DNL Edge Delivery Services]
 

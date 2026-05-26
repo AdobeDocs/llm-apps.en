@@ -83,14 +83,6 @@ If you see a **Restricted access** message instead, you do not have the Develope
 
 ![Adobe Developer Console — Restricted access message](/help/assets/overview/dev-console-access-denied.png)
 
-### AEM Sites with [!DNL Edge Delivery Services]
-
-Action widgets are hosted on **Adobe Experience Manager [!DNL Edge Delivery Services] (EDS)**. Your organization needs an AEM Sites license that includes [!DNL Edge Delivery Services]. You must have the **Admin** role in your EDS organization.
-
-To verify, go to the [EDS User Admin tool](https://tools.aem.live/tools/user-admin/index.html), enter your organization name, leave **Site** blank, and click **Fetch Users**. Find your account in the list and confirm it shows the **admin** badge.
-
-![EDS User Admin tool showing a user with the admin role](/help/assets/overview/eds-user-admin.png)
-
 ### [!DNL GitHub]
 
 You need a [!DNL GitHub] account with the following permissions in your organization:
@@ -114,6 +106,14 @@ Run this quick check before meeting with Adobe. The result tells you who needs t
 | Step 2 shows **Request** instead of **Install** | You do not have permission to install [!DNL GitHub] Apps | Invite your [!DNL GitHub] organization admin to the onboarding meeting |
 
 Once done, delete the `llm-apps-test` repository and uninstall the permission checker app from your organization settings.
+
+### AEM Sites with [!DNL Edge Delivery Services]
+
+Action widgets are hosted on **Adobe Experience Manager [!DNL Edge Delivery Services] (EDS)**. Your organization needs an AEM Sites license that includes [!DNL Edge Delivery Services]. You must have the **Admin** role in your EDS organization.
+
+To verify, go to the [EDS User Admin tool](https://tools.aem.live/tools/user-admin/index.html), enter your organization name, leave **Site** blank, and click **Fetch Users**. Find your account in the list and confirm it shows the **admin** badge.
+
+![EDS User Admin tool showing a user with the admin role](/help/assets/overview/eds-user-admin.png)
 
 ### LLM Platform (for testing)
 

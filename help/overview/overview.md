@@ -87,25 +87,11 @@ If you see a **Restricted access** message instead, you do not have the Develope
 
 You need a [!DNL GitHub] account with the following permissions in your organization:
 
-- **Create repositories** — you need to create two repositories in your organization: one for action handler code and one for the EDS widget site. To verify, go to [github.com/new](https://github.com/new) — if you can select your organization from the **Owner** dropdown, you have the permission.
+- **Create repositories** — you need to create two repositories in your organization: one for the application code and one for the EDS project. To verify, go to [github.com/new](https://github.com/new) — if you can select your organization from the **Owner** dropdown, you have the permission.
 
   ![GitHub new repository Owner dropdown showing organization selection](/help/assets/overview/github-repo-owner-dropdown.png)
 
 - **Install [!DNL GitHub] Apps** — you need the appropriate permissions to install a [!DNL GitHub] App on your organization. See [Requirements to install a GitHub App](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party#requirements-to-install-a-github-app).
-
-**Verify your permissions before your onboarding session**
-
-Run this quick check before meeting with Adobe. The result tells you who needs to be in the room — not whether you can proceed.
-
-1. Go to [github.com/new](https://github.com/new), select your organization as the owner, and create a repository named `llm-apps-test`.
-2. Go to the [Adobe LLM Apps Permission Checker](https://github.com/apps/adobe-llm-apps-permission-checker/installations/new) installation page and install the app for the `llm-apps-test` repository only.
-
-| Result | What it means | Action |
-|---|---|---|
-| Both steps succeed | You have the required permissions | You are ready for the onboarding session |
-| Step 2 shows **Request** instead of **Install** | You do not have permission to install [!DNL GitHub] Apps | Invite your [!DNL GitHub] organization admin to the onboarding meeting |
-
-Once done, delete the `llm-apps-test` repository and uninstall the permission checker app from your organization settings.
 
 ### AEM Sites with [!DNL Edge Delivery Services]
 

@@ -9,7 +9,7 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 
 >[!NOTE]
 >
->Before you begin, make sure all [prerequisites](/help/overview/overview.md#prerequisites) are met.
+>Before you begin, make sure all [prerequisites](/help/beta-onboarding/prerequisites.md) are met.
 
 As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 

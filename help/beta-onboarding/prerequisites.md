@@ -21,7 +21,7 @@ If you see a **Restricted access** message instead, you do not have the Develope
 
 You need a [!DNL GitHub] account with the following permissions in your organization:
 
-- **Create repositories** — you need to create two repositories in your organization: one for action handler code and one for the EDS widget site. To verify, go to [github.com/new](https://github.com/new) — if you can select your organization from the **Owner** dropdown, you have the permission.
+- **Create repositories** — you need to create two repositories in your organization:  one for the application code and one for the EDS project. To verify, go to [github.com/new](https://github.com/new) — if you can select your organization from the **Owner** dropdown, you have the permission.
 
   ![GitHub new repository Owner dropdown showing organization selection](/help/assets/overview/github-repo-owner-dropdown.png)
 

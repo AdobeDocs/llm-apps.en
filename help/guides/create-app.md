@@ -13,6 +13,10 @@ description: Learn how to create your first LLM App and link it to your GitHub r
 >
 >[!DNL Adobe LLM Apps] is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product.
 
+>[!NOTE]
+>
+>Before you begin, make sure all [prerequisites](/help/overview/overview.md#prerequisites) are met.
+
 This guide walks you through creating your first LLM App — from the empty state to a fully configured project linked to your [!DNL GitHub] repository.
 
 ## Open [!DNL LLM Apps]

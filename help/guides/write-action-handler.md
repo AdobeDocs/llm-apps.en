@@ -7,9 +7,11 @@ description: Learn how to write an action handler for your Adobe LLM App, includ
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-After creating an action in the UI, the metadata is stored in the [!DNL LLM Apps] API — but there is no code behind it yet. This guide walks you through writing the handler function that runs when an LLM platform (such as [!DNL ChatGPT] or Claude) invokes your action.
+After creating an action in the [!DNL Adobe LLM Apps] UI, the metadata is stored in the [!DNL LLM Apps] API — but there is no code behind it yet. This guide walks you through writing the handler function that runs when an LLM platform (such as [!DNL ChatGPT] or Claude) invokes your action.
 
 For project layout, local development, and testing details, see [Development](/help/reference/development.md).
 

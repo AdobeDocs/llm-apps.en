@@ -3,13 +3,15 @@ title: Reference documentation for Adobe LLM Apps
 description: Field-level reference for action configuration in the Adobe LLM Apps UI.
 ---
 
-# Reference {#reference}
+# Reference Material {#reference-material}
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This section provides field-level reference for action configuration in the [!DNL LLM Apps] UI.
+This section provides field-level reference for action configuration in the [!DNL Adobe LLM Apps] UI.
 
 ## Action parameters
 

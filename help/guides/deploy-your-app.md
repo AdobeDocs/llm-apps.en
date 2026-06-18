@@ -7,7 +7,9 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
 Once you have written your handler code and pushed it to your linked repository, you can deploy the app from the [!DNL LLM Apps] UI.
 

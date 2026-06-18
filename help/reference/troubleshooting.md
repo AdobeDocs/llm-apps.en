@@ -7,7 +7,11 @@ description: Solutions for common issues when building, deploying, and testing A
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+
+This provides troubleshooting information when working with [!DNL Adobe LLM Apps].
 
 ## Common issues
 

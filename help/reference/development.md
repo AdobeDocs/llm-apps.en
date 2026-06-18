@@ -7,9 +7,11 @@ description: Project structure, local development workflow, and testing setup fo
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This section covers the handler project structure, local development workflow, and testing setup. For the handler contract and example code, see [Write the Action Handler](/help/guides/write-action-handler.md).
+This section covers the handler project structure, local development workflow, and testing setup for [!DNL Adobe LLM Apps]. For the handler contract and example code, see [Write the Action Handler](/help/guides/write-action-handler.md).
 
 ## Project structure
 

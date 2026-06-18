@@ -7,13 +7,15 @@ description: Get started with Adobe LLM Apps as a Beta program participant.
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
 >[!NOTE]
 >
 >Before you begin, make sure all [prerequisites](/help/beta-onboarding/prerequisites.md) are met.
 
-As a Beta program participant, you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
+As a Beta program participant for [!DNL Adobe LLM Apps], you will receive an email with two zip archives and an app configuration reference. Follow the steps below to get your app live.
 
 ## Before you begin
 

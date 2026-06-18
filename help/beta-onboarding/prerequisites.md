@@ -5,7 +5,13 @@ description: What you need to set up before your Adobe LLM Apps Beta onboarding 
 
 # Prerequisites for Adobe LLM Apps {#prerequisites-for-adobe-llm-apps}
 
-Before your onboarding session with Adobe, confirm you have the following in place. Where possible, run the verification steps below — the results tell you who needs to be in the room, not whether you can proceed.
+>[!IMPORTANT]
+>
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+
+Before your [!DNL Adobe LLM Apps] onboarding session with Adobe, confirm you have the following in place. Where possible, run the verification steps below — the results tell you who needs to be in the room, not whether you can proceed.
 
 ## Adobe Developer Console
 

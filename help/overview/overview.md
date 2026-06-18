@@ -5,9 +5,11 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 
 # Adobe LLM Apps - An Overview {#adobe-llm-apps-an-overview}
 
->[!NOTE]
+>[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
 ## What is [!DNL Adobe LLM Apps]?
 

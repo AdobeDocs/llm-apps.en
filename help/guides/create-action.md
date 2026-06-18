@@ -5,6 +5,12 @@ description: Learn how to define an action in the LLM Apps UI, including metadat
 
 # Create an Action
 
+>[!IMPORTANT]
+>
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+
 This guide walks you through defining an action in the [!DNL LLM Apps] UI. For background on what actions are and how they work, see [Core Concepts](/help/overview/overview.md#actions).
 
 ## Open the Actions page

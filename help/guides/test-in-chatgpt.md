@@ -7,13 +7,15 @@ description: Learn how to add your deployed Adobe LLM App to ChatGPT and test it
 
 >[!IMPORTANT]
 >
->**Disclaimer:** This is a beta release of [!DNL LLM Apps]. The features, workflows, and UI shown here do not necessarily represent the final state of the application or the product.
+>[!DNL Adobe LLM Apps] is currently in Beta. 
+>
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
 >[!NOTE]
 >
 >This guide uses [!DNL ChatGPT] as an example. The general steps — registering an MCP server URL and testing in a conversation — apply to other LLM platforms as well, though the setup flow and UI will vary.
 
-After a successful deployment, your app is running on [!DNL Adobe I/O Runtime] and exposes an MCP server URL. This guide shows you how to add it to [!DNL ChatGPT] and test it in a real conversation.
+After a successful deployment with [!DNL Adobe LLM Apps], your app is running on [!DNL Adobe I/O Runtime] and exposes an MCP server URL. This guide shows you how to add it to [!DNL ChatGPT] and test it in a real conversation.
 
 ## Plan requirements
 

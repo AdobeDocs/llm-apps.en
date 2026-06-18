@@ -1,9 +1,9 @@
 ---
-title: Troubleshooting
+title: Troubleshooting for Adobe LLM Apps
 description: Solutions for common issues when building, deploying, and testing Adobe LLM Apps.
 ---
 
-# Troubleshooting
+# Troubleshooting {#troubleshooting}
 
 >[!IMPORTANT]
 >

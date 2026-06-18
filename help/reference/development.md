@@ -1,9 +1,9 @@
 ---
-title: Development
+title: Development for Adobe LLM Apps
 description: Project structure, local development workflow, and testing setup for Adobe LLM Apps handler code.
 ---
 
-# Development
+# Development {#development}
 
 >[!IMPORTANT]
 >

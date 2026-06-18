@@ -1,9 +1,9 @@
 ---
-title: Reference
+title: Reference documentation for Adobe LLM Apps
 description: Field-level reference for action configuration in the Adobe LLM Apps UI.
 ---
 
-# Reference
+# Reference {#reference}
 
 >[!IMPORTANT]
 >

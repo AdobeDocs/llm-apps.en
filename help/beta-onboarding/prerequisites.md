@@ -1,7 +1,9 @@
 ---
-title: Prerequisites
+title: Prerequisites for Adobe LLM Apps
 description: What you need to set up before your Adobe LLM Apps Beta onboarding session.
 ---
+
+# Prerequisites for Adobe LLM Apps {#prerequisites-for-adobe-llm-apps}
 
 Before your onboarding session with Adobe, confirm you have the following in place. Where possible, run the verification steps below — the results tell you who needs to be in the room, not whether you can proceed.
 

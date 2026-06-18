@@ -1,7 +1,9 @@
 ---
-title: Beta Onboarding
+title: Beta Onboarding for Adobe LLM Apps
 description: Get started with Adobe LLM Apps as a Beta program participant.
 ---
+
+# Beta Onboarding {#beta-onboarding}
 
 >[!IMPORTANT]
 >

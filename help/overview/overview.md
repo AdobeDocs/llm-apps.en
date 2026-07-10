@@ -111,10 +111,5 @@ To test your deployed app, you need a supported subscription tier that allows cu
 
 ## Get started
 
-Choose the path that matches your situation:
-
-| | **Beta participant** | **General availability** |
-|---|---|---|
-| **You have** | You participate in the Beta program and have received an application code archive, an EDS project archive, and an app configuration reference from Adobe | A use case in mind — Adobe guides you through building and deploying your app |
-| **Start here** | [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md) | [Create an App](/help/guides/create-app.md) |
+With a use case in mind, [create an app](/help/guides/create-app.md) to start building and deploying your [!DNL LLM Apps] experience.
 

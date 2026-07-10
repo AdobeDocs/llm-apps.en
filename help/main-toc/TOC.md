@@ -7,9 +7,6 @@ user-guide-description: Build, deploy, and measure interactive brand experiences
 # [!DNL LLM Apps] Guide {#using}
 
 + [Overview](/help/overview/overview.md)
-+ Beta program {#beta}
-  + [Prerequisites](/help/beta-onboarding/prerequisites.md)
-  + [Beta Onboarding](/help/beta-onboarding/beta-onboarding.md)
 + How-to guides {#guides}
   + [Create an App](/help/guides/create-app.md)
   + [Create an Action](/help/guides/create-action.md)

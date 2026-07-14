@@ -44,6 +44,18 @@ If Production conflicts with source or plans, document Production and report the
 - Use sentence case for titles and headings unless a product label requires otherwise.
 - Use descriptive image alt text that explains the screen and state.
 
+## Protected PM-approved narrative
+
+In `help/overview/overview.md`, these sections are PM-approved:
+
+- **What you can do with LLM Apps**
+- **Why LLM Apps matter**
+
+Preserve their headings, bullet points, wording, order, and claims verbatim.
+Do not shorten, rewrite, reorganize, or remove them during general documentation
+updates. Change either section only when the user explicitly requests it and
+confirms that the new copy is PM-approved.
+
 ## Security requirements
 
 - Never include credentials, tokens, private URLs, personal data, internal hostnames, or customer identifiers.
@@ -78,6 +90,19 @@ When asked to “update docs from screenshots”:
 - Never commit raw capture folders.
 - Never delete or modify source captures without explicit approval.
 - If sensitive information cannot be removed without obscuring the task, request a safe recapture.
+
+## Build a review archive
+
+Generate a shareable offline HTML site and ZIP archive:
+
+```bash
+node .cursor/skills/llm-apps-docs/scripts/build_review_bundle.mjs
+```
+
+The build is written beside the repository, not inside it. It includes only
+published articles and sanitized assets, converts Experience League directives
+for offline review, and notes that its styling is not the final Experience
+League rendering.
 
 ## Validate
 

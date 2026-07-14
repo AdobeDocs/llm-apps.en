@@ -19,11 +19,16 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 
 ## What you can do with [!DNL LLM Apps]
 
-- **Start from your website** — The Onboarding Agent analyzes your site and proposes useful actions.
-- **Generate a working scaffold** — It writes action handlers, tests, and EDS widgets to repositories that you own.
-- **Review before deployment** — You remain in control of the generated actions and code.
-- **Connect your systems** — Replace sample data with calls to your APIs and data sources.
-- **Deploy and test** — Deploy to staging or production and connect the MCP server to a supported LLM platform.
+- **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
+- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your [!DNL GitHub] repository.
+- **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
+- **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
+- **Control visibility at the action level** — After deployment, individual actions can be toggled on or off without redeploying the entire app.
+- **Measure what drives decisions** — Built-in analytics (powered by Adobe Customer Journey Analytics) surface action trigger counts, success rates, abandonment rates, top user prompts, and visibility scores.
+
+## Why [!DNL LLM Apps] matter
+
+LLM interactions are fundamentally different from traditional search. The average [!DNL ChatGPT] session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without [!DNL LLM Apps], you might win the mention but lose the customer. [!DNL LLM Apps] ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
 
 ## Key concepts {#key-concepts}
 

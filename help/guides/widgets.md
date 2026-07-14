@@ -1,300 +1,189 @@
 ---
-title: Set Up the Widget (EDS)
-description: Learn how to set up an Edge Delivery Services widget project and implement the block contract for rendering visual responses inside LLM platforms.
+title: Customize a generated EDS widget
+description: Understand and customize the Edge Delivery Services widget created by the Adobe LLM Apps Onboarding Agent.
 ---
 
-# Set Up the Widget (EDS)
+# Customize a Generated Widget {#customize-generated-widget}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
+>[!DNL Adobe LLM Apps] is currently in Beta.
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This guide explains how to build an EDS widget end-to-end: from configuring your action in the [!DNL LLM Apps] UI, to setting up your EDS project, to writing the block code that renders your data inside the LLM platform. For a high-level overview, see [Core Concepts](/help/overview/overview.md#widgets-eds).
+The Onboarding Agent creates an EDS widget for every generated action. The widget already receives the action result, renders sample data, applies host styling, and is linked to the action in [!DNL LLM Apps].
 
-## The [!DNL LLM Apps] SDK
+Start by testing the generated widget. Then customize its data contract, interaction, and visual design.
 
-Everything starts with the [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk) npm package. The SDK is the JavaScript library that powers the two-way communication channel between the widget and the LLM host. 
+**Journey:** Find the generated block → align its data contract → customize safely → preview locally → deploy and test.
 
-The SDK also ships `aem-embed.js` — the EDS-specific entry point that plugs the SDK into the standard EDS block pipeline. When you `npm install @adobe/llmapps-sdk`, a post-install script automatically copies two files into your project:
+## Find the generated widget
 
+Open the EDS repository selected when you created the app. Each generated widget is an EDS block:
+
+```text
+blocks/
+└── <action-name>/
+    ├── <action-name>.js
+    └── <action-name>.css
 ```
+
+- The JavaScript file reads the action result and builds the interface.
+- The CSS file controls layout, responsive behavior, and visual design.
+- The generated pull request shows the exact files created for the action.
+
+The Onboarding Agent also configures the widget URLs and supporting SDK files. You do not need to create a second EDS project or re-enter those values to customize a generated widget.
+
+## How the LLM Apps SDK connects the widget
+
+The `@adobe/llmapps-sdk` package connects the EDS widget to the LLM host. The generated EDS repository includes:
+
+```text
 scripts/
-└── llm-apps/
-    ├── aem-embed.js     ← EDS widget entry point, ships with the SDK
-    └── llmapps-sdk.js   ← core SDK, loaded internally by aem-embed.js
+├── aem-embed.js
+└── llmapps-sdk.js
 ```
 
-In EDS projects, **you never use the SDK directly in your block code.** `aem-embed.js` creates and manages the SDK connection and passes a fully connected `LLMApp` instance to your block as the `bridge` argument in `decorate(block, bridge)`. The full SDK API is available on `bridge` — no import needed.
-
-If you are building a widget **without EDS** (a standard bundler or TypeScript project), you can use the SDK directly:
+`aem-embed.js` establishes the host connection, loads the EDS page, and calls your block:
 
 ```javascript
-import { LLMApp } from '@adobe/llmapps-sdk';
-
-const app = new LLMApp({ appInfo: { name: 'MyWidget', version: '1.0.0' } });
-await app.connect();
-
-const { structuredContent } = await app.toolResult;
-```
-
-## How it all fits together
-
-When the AI calls your action and the handler returns `structuredContent`, the LLM platform renders an interactive widget in the conversation. Three things make this work together:
-
-**The [!DNL LLM Apps] UI** — when you create an action, you enter a **[!UICONTROL Script URL]** and a **[!UICONTROL Widget URL]** in the Widget Metadata tab. The Script URL points to `aem-embed.js` — the file that ships with the SDK and lives in your EDS repository at `scripts/llm-apps/aem-embed.js`. This tells the LLM platform which script to load when the action is invoked.
-
-**`aem-embed.js`** — the LLM platform loads this script into a sandboxed widget surface. `aem-embed.js` is a custom HTML element (`<aem-embed>`) that acts as the EDS-aware entry point for your widget. It performs the handshake with the LLM host using the SDK, suppresses the normal EDS page pipeline (no header/footer), fetches your EDS page content from the Widget URL, runs the EDS block pipeline, and delivers a live `bridge` object to each block's `decorate()` function.
-
-**Your block code** — you write a standard EDS block that exports a `decorate(block, bridge)` function. The `bridge` is the connected SDK instance — it gives you the action's structured result and lets you send messages back into the conversation.
-
-## Add to an existing EDS project
-
-If you already have an EDS project, there are only two steps before you can start writing blocks.
-
-1. Install `@adobe/llmapps-sdk`. The post-install script copies `aem-embed.js` and `llmapps-sdk.js` into `scripts/llm-apps/`:
-
-   ```bash
-   npm install @adobe/llmapps-sdk
-   ```
-
-2. Configure CORS headers so the LLM platform can load your widget pages and scripts cross-origin — see [Configure CORS headers](#configure-cors-headers) below.
-
-Then create your block following the [`decorate(block, bridge)` contract](#the-decorateblock-bridge-contract), author the widget page, and enter the URLs in the Create Action dialog.
-
-## Set up a new EDS project
-
-### Create the repository
-
-1. Create a new [!DNL GitHub] repository based on the [AEM boilerplate](https://github.com/adobe/aem-boilerplate) template.
-2. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository.
-3. Install the AEM CLI for local development: `npm install -g @adobe/aem-cli`.
-4. Install `@adobe/llmapps-sdk`. The post-install script copies `aem-embed.js` and `llmapps-sdk.js` into `scripts/llm-apps/`:
-
-   ```bash
-   npm install @adobe/llmapps-sdk
-   ```
-
-For a complete guide on EDS projects, see the [AEM developer tutorial](https://www.aem.live/developer/tutorial) and [project anatomy](https://www.aem.live/developer/anatomy-of-a-project).
-
-Once set up, your EDS site is available at:
-
-- **Preview:** `https://main--<repo>--<owner>.aem.page/`
-- **Live:** `https://main--<repo>--<owner>.aem.live/`
-
-### Repository structure
-
-```
-my-brand-eds/
-├── scripts/
-│   ├── llm-apps/
-│   │   ├── aem-embed.js           # Widget entry point — copied by post-install
-│   │   └── llmapps-sdk.js         # Core SDK — copied by post-install
-│   ├── aem.js                     # AEM core library
-│   └── scripts.js                 # Site-level decoration and loading
-├── blocks/
-│   └── search-products/           # One folder per widget block
-│       ├── search-products.js
-│       └── search-products.css
-├── styles/
-│   └── styles.css
-├── head.html
-└── package.json
-```
-
-### Configure CORS headers
-
-Your EDS widget pages are loaded inside a sandboxed widget surface by the LLM platform. The EDS site must return correct `access-control-allow-origin` headers so the host can fetch your widget content cross-origin.
-
-Headers are configured via the AEM admin panel at `admin.hlx.page` using the [Configuration Service](https://aem.live/docs/config-service-setup). Add custom response headers for the paths where your widget pages and SDK scripts live:
-
-```json
-{
-  "/<your-widget-pages-path>/**": [
-    { "key": "access-control-allow-origin", "value": "*" }
-  ],
-  "/scripts/**": [
-    { "key": "access-control-allow-origin", "value": "*" }
-  ]
+export default async function decorate(block, bridge) {
+  // Customize the widget here.
 }
 ```
 
->[!NOTE]
->
->Using `*` as the origin value is acceptable for public widget content on the `.aem.live` domain. If your site contains protected content, restrict the origin to specific domains.
+You do not import the SDK in the block. The connected `bridge` is provided automatically. It lets the widget:
 
-### Create the widget page
+- Read the handler result with `bridge.toolResult`.
+- Apply host styling with `bridge.applyHostStyles()`.
+- Continue the conversation with `bridge.sendMessage()`.
+- Invoke another action with `bridge.callTool()`.
+- Keep its size synchronized with `bridge.autoResize()`.
 
-Create a page in your EDS authoring tool and add your block to it. The page URL becomes the **[!UICONTROL Widget URL]** you configure in the action — that is the only connection between the action and the block. There is no naming requirement between your block and the action name.
+This guide covers the common bridge methods. See the [`@adobe/llmapps-sdk` package](https://www.npmjs.com/package/@adobe/llmapps-sdk) for the complete API.
 
-![EDS authoring — block added to widget page](/help/assets/guide-widget/aem-author.png)
+## Understand the data contract
 
-### Enter the URLs in the Create Action dialog
-
-After setting up your EDS repository, go to **Widget Metadata → Template URLs** when creating your action:
-
-**[!UICONTROL Script URL]** — points to `aem-embed.js` in your EDS repo. This is the same value for every action in the same EDS project:
-
-```
-https://main--<repo>--<owner>.aem.live/scripts/llm-apps/aem-embed.js
-```
-
-**[!UICONTROL Widget URL]** — the URL of the EDS page you created for this widget. Unique per action:
-
-```
-https://main--<repo>--<owner>.aem.live/<path-to-your-widget-page>
-```
-
-The LLM platform loads `aem-embed.js` from the Script URL. `aem-embed.js` then fetches the `.plain.html` from the Widget URL to get your block content.
-
-## Data flow
-
-The complete path from your handler to a rendered widget:
-
-1. **Action handler** returns `structuredContent`:
+The action handler returns `structuredContent`, and the block reads it from `bridge.toolResult`.
 
 ```javascript
-// actions/search-products/index.js
+// Handler result
 return {
-  structuredContent: {
-    products: [
-      { id: 'COF-001', name: 'Single Origin Ethiopian Coffee', price: '$18', rating: 4.7 },
-      { id: 'COF-002', name: 'Colombia Huila Natural', price: '$22', rating: 4.5 },
-    ],
-    total: 2,
-    category: 'coffee'
-  }
+  content: [{ type: 'text', text: `Found ${products.length} products.` }],
+  structuredContent: { products, total: products.length }
 };
 ```
 
-1. **LLM platform** opens a widget surface and loads `aem-embed.js` from the Script URL.
-
-1. **`aem-embed.js`** connects to the host via the SDK, fetches `.plain.html` from the Widget URL, runs the EDS block pipeline, and calls `decorate(block, bridge)` on your block.
-
-1. **Your block** reads the data from `bridge.toolResult` and renders the UI.
-
-1. **User interaction** triggers `bridge.sendMessage(...)` or `bridge.callTool(...)`, sending a follow-up into the conversation.
-
-## The `decorate(block, bridge)` contract
-
-Every EDS widget block should export a default `decorate` function. This is the standard EDS block signature, extended with a second argument — the connected `bridge`, which is an [`LLMApp`](https://www.npmjs.com/package/@adobe/llmapps-sdk) SDK instance with the full API available:
-
 ```javascript
+// EDS block
 export default async function decorate(block, bridge) {
-  // ...
+  const result = bridge ? await bridge.toolResult : null;
+  const products = result?.structuredContent?.products ?? [];
+  // Render products.
 }
 ```
 
-`bridge` is only present when running inside the LLM platform widget surface. Always guard your bridge calls so your block also renders when previewed directly in a browser or your local dev server.
+When you change `structuredContent`, update the handler and widget together. See [Customize a generated handler](/help/guides/customize-handler.md) for the complete return contract.
 
-### Rendering data from the action result
+## Render external data safely
 
-`bridge.toolResult` is a Promise that resolves with the full result your handler returned, including `structuredContent`.
+Treat handler output as untrusted data. Prefer DOM APIs such as `textContent` instead of inserting response values into `innerHTML`.
 
 ```javascript
-const SAMPLE_PRODUCTS = [
-  { id: 'COF-001', name: 'Single Origin Ethiopian Coffee', price: '$18', rating: 4.7 },
-];
+function createProductCard(product, bridge) {
+  const card = document.createElement('article');
+  card.className = 'product-card';
 
-export default async function decorate(block, bridge) {
-  let products = SAMPLE_PRODUCTS;
+  const title = document.createElement('h3');
+  title.textContent = String(product.name ?? 'Product');
 
-  if (bridge) {
-    const result = await bridge.toolResult;
-    products = result?.structuredContent?.products ?? [];
-  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Tell me more';
+  button.addEventListener('click', () => {
+    if (bridge && product.id) {
+      bridge.sendMessage(`Show me details for product ${String(product.id)}`);
+    }
+  });
 
-  block.innerHTML = products.map(p => `
-    <div class="product-card">
-      <h3>${p.name}</h3>
-      <p class="price">${p.price}</p>
-      <button data-id="${p.id}">Tell me more</button>
-    </div>
-  `).join('');
+  card.append(title, button);
+  return card;
 }
 ```
 
-### Applying the host theme
+Validate URLs before assigning them to `href` or `src`, and allow only the protocols required by the experience.
 
-Call `bridge.applyHostStyles()` early in `decorate` to inject the host's CSS variables and fonts (light/dark theme, typography) into the widget. This keeps your widget visually consistent with the surrounding LLM platform UI.
+## Use the host bridge
 
-```javascript
-export default async function decorate(block, bridge) {
-  if (bridge) {
-    bridge.applyHostStyles();
-  }
-  // ...
-}
-```
+EDS passes a connected bridge to `decorate(block, bridge)`. Guard bridge calls so the block also renders during direct EDS preview.
 
-To react to theme changes at runtime (for example, when the user switches between light and dark mode):
+### Apply host styles
 
 ```javascript
 if (bridge) {
-  bridge.onContextChange(ctx => {
-    block.dataset.theme = ctx.theme; // 'light' | 'dark'
-  });
+  bridge.applyHostStyles();
 }
 ```
 
-### Sending a follow-up message
+This applies host typography and theme variables. Your widget CSS should support both light and dark host themes.
 
-`bridge.sendMessage(text)` injects a user message into the conversation. This is the primary way a widget triggers further AI interaction — for example, when a user clicks a product card to ask for details.
+### Send a follow-up message
 
 ```javascript
-block.querySelectorAll('button[data-id]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    bridge.sendMessage(`Show me details for product ${btn.dataset.id}`);
-  });
+await bridge.sendMessage('Show me similar products.');
+```
+
+Use `sendMessage` when an interaction should continue the conversation.
+
+### Call another action
+
+```javascript
+const result = await bridge.callTool('get-product-details', {
+  id: product.id
 });
 ```
 
-### Calling another action directly
+Use `callTool` for an explicit interaction that needs another action result. Pass only validated values and handle failures without exposing internal details.
 
-`bridge.callTool(name, args)` invokes another action from within the widget without going through a user message. Useful for loading related data on demand.
-
-```javascript
-btn.addEventListener('click', async () => {
-  const result = await bridge.callTool('get-product-details', { id: product.id });
-  renderDetails(result.structuredContent);
-});
-```
-
-### Auto-resizing the widget
-
-The LLM platform sizes the widget based on what you report. Use `bridge.autoResize(element)` to keep the widget height in sync as your content changes — it uses a `ResizeObserver` internally. Call it after your initial render:
+### Keep the widget size synchronized
 
 ```javascript
-export default async function decorate(block, bridge) {
-  // ... render content ...
-
-  if (bridge) {
-    bridge.autoResize(block);
-  }
+if (bridge) {
+  bridge.autoResize(block);
 }
 ```
 
-Or report a fixed size manually:
+Call `autoResize` after the initial render so the host can respond to content changes.
 
-```javascript
-bridge.reportSize(block.offsetWidth, block.offsetHeight);
-```
+## Preview your changes
 
-### Preview mode and local development
+Generated blocks should include sample data for direct preview when `bridge` is unavailable.
 
-When previewing an EDS page directly in a browser or on the local dev server, `bridge` is `undefined`. Use the sample data fallback pattern shown above so your block renders immediately without a live handler.
-
-To start a local dev server:
+To preview the EDS project locally:
 
 ```bash
 npm install -g @adobe/aem-cli
 aem up
 ```
 
-This opens `http://localhost:3000` where you can navigate to your widget pages and see blocks render with sample data. Changes to block JS and CSS are reflected immediately.
+Open the generated widget page at `http://localhost:3000`. Verify:
 
-## Next steps
+- Empty, loading, success, and error states.
+- Long text and missing optional fields.
+- Keyboard navigation and visible focus.
+- Light and dark themes.
+- Narrow and wide layouts.
 
-- [Guide: Write the Action Handler](/help/guides/write-action-handler.md)
+Then deploy the app to staging and test with live `structuredContent` in the LLM platform.
 
+## Publish the customization
+
+1. Commit and push the EDS changes.
+2. If you changed the data shape, commit and push the matching handler changes.
+3. Deploy the app to staging.
+4. Test the action and widget in [!DNL ChatGPT].
+5. Promote the verified version to production.
+
+## Other EDS setups
+
+If you did not use the Onboarding Agent or want to integrate an existing EDS site, see [Bring your own EDS project](/help/guides/bring-your-own-eds.md).

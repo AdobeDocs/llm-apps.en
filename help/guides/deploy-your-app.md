@@ -1,9 +1,9 @@
 ---
-title: Deploy Your App
+title: Deploy your app
 description: Learn how to deploy your Adobe LLM App to staging and production using the LLM Apps UI.
 ---
 
-# Deploy Your App
+# Deploy Your App {#deploy-your-app}
 
 >[!IMPORTANT]
 >
@@ -13,26 +13,24 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 
 Once you have written your handler code and pushed it to your linked repository, you can deploy the app from the [!DNL LLM Apps] UI.
 
+This is a shared step for every journey. After deployment, continue to [test the ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+
 ## Start the deployment
 
-Navigate to the App Detail page. Click the **[!UICONTROL Deploy]** button in the top-right corner:
+Open the App Detail page and select **[!UICONTROL Deploy]**.
 
-![App Detail — ready to deploy](/help/assets/guide-deploy/app-detail-deploy-ready.png)
+Select the target environment, then select **[!UICONTROL Deploy]**.
 
-This opens the deployment dialog. Select the target environment from the dropdown:
+![Deploy — select the target environment](/help/assets/guide-onboarding-agent/deploy-stage.png)
 
-![Deploy dialog — select target environment](/help/assets/guide-deploy/deploy-pipeline-dropdown.png)
+The deployment runs four steps:
 
-Click **[!UICONTROL Deploy]** to start the pipeline. The four steps are:
+1. **Preparing** — retrieves the configuration required to deploy the app.
+2. **Start deployment** — starts the background deployment process.
+3. **Build app** — installs dependencies and builds the latest repository code.
+4. **Publish** — publishes the app to [!DNL Adobe I/O Runtime].
 
-1. **Gather credentials** — reads app metadata, generates a [!DNL GitHub] token, and fetches Runtime credentials from Console API.
-2. **Trigger build pipeline** — sends all parameters to the build pipeline.
-3. **Clone and build** — the pipeline clones your repository, generates `actions.json` from the UI metadata, runs `npm install` and webpack to produce `dist/index.js`.
-4. **Deploy to Runtime** — deploys the bundle to your app's [!DNL Adobe I/O Runtime] namespace.
-
-Once started, the pipeline runs automatically and shows real-time progress:
-
-![Deploy pipeline running](/help/assets/guide-deploy/deploy-pipeline-deploying.png)
+![Deploy — deployment pipeline running](/help/assets/guide-onboarding-agent/deploy-running.png)
 
 >[!NOTE]
 >
@@ -40,20 +38,24 @@ Once started, the pipeline runs automatically and shows real-time progress:
 
 ## After a successful deployment
 
-When all steps complete, the dialog shows a **Deploy successful** confirmation with the deployed URL and artifact details:
+When all steps complete, the dialog shows **Deploy successful**.
 
-![Deploy successful](/help/assets/guide-deploy/app-detail-deploy-finish.png)
+![Deploy — successful deployment](/help/assets/guide-onboarding-agent/deploy-successful.png)
 
 Click **Close** to dismiss the dialog. Scroll down to the **[!UICONTROL Test the app]** section on the App Detail page:
 
-![Test the app — deployed URLs](/help/assets/guide-deploy/test-app-deployed.png)
+![App Detail — copy the MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Each environment (**Staging** and **Production**) shows the MCP server URL on [!DNL Adobe I/O Runtime]. This is the URL you provide to the LLM platform when registering your app. Click **Copy URL** to copy it to your clipboard.
+Each deployed environment shows an MCP server URL. Select **[!UICONTROL Copy URL]** and use it to create a plugin in the target LLM platform.
 
-The **Deployment history** section below keeps a full log of every deployment across environments:
+The **Deployment history** section shows the last 10 deployments:
 
 ![Deployment history](/help/assets/guide-deploy/deployment-history.png)
 
 Each row shows the target **Environment** (Stage or Production), **Status** (Success or Failed), and the **Deployed at** date. You can use this table to track when deployments happened and verify that the
 latest deployment succeeded.
+
+## Next step
+
+[Test the deployed app as a ChatGPT plugin](/help/guides/test-in-chatgpt.md).
 

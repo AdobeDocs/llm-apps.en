@@ -7,11 +7,9 @@ product_v2:
 usetq: true
 type: Documentation
 mini-toc-levels: 2
-git-repo: https://github.com/AdobeDocs/smoke-test.en
+git-repo: https://github.com/Adobe-Enterprise-Docs/llm-apps.en
 hide: true
 index: false
 ---
 
-# Metadata for internal use
-
-Add repo metadata above.
+# Metadata for Adobe LLM Apps documentation

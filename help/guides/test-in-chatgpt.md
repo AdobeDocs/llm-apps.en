@@ -41,7 +41,7 @@ In [!DNL LLM Apps]:
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
 2. On the **[!UICONTROL Plugins]** tab, select **+** beside the search field.
 
-![ChatGPT — Plugins page](/help/assets/guide-onboarding-agent/chatgpt-plugins-page.png)
+    ![ChatGPT — Plugins page](/help/assets/guide-onboarding-agent/chatgpt-plugins-page.png)
 
 3. In **[!UICONTROL New Plugin]**, enter:
    - **[!UICONTROL Name]** — the plugin name.
@@ -51,11 +51,11 @@ In [!DNL LLM Apps]:
 4. Select **[!UICONTROL I understand and want to continue]**.
 5. Select **[!UICONTROL Create]**.
 
-![ChatGPT — create a plugin with the MCP server URL](/help/assets/guide-onboarding-agent/chatgpt-new-plugin.png)
+    ![ChatGPT — create a plugin with the MCP server URL](/help/assets/guide-onboarding-agent/chatgpt-new-plugin.png)
 
 6. In the confirmation dialog, select **[!UICONTROL Connect]**.
 
-![ChatGPT — connect the new plugin](/help/assets/guide-onboarding-agent/chatgpt-plugin-connect.png)
+    ![ChatGPT — connect the new plugin](/help/assets/guide-onboarding-agent/chatgpt-plugin-connect.png)
 
 ## Test the plugin
 

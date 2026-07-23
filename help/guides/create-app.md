@@ -25,9 +25,9 @@ This tutorial creates an LLM App for [Frescopa Coffee](https://frescopa.coffee/)
 
 ## Create two empty repositories
 
-The Onboarding Agent needs two empty repositories. Create both under the same [!DNL GitHub] account or organization:
+The Onboarding Agent needs two repositories. Create both under the same [!DNL GitHub] account or organization. You can use the default settings for `Configuration`:
 
-- **Handler repository** — stores action handlers and tests. For example, `my-brand-llm-app`.
+- **Handler repository** — stores action handlers and tests. You need to use this repository as boilerplate [llm-apps-boilerplate](https://github.com/adobe-rnd/llm-apps-boilerplate). You can press on **[!UICONTROL Use this template]** on top right and give it a name. For example, `my-brand-llm-app`.
 - **EDS repository** — stores generated widget blocks and styles. For example, `my-brand-llm-app-eds`.
 
 Go to [github.com/new](https://github.com/new) for each repository.
@@ -37,6 +37,34 @@ Do not initialize either repository with a README, `.gitignore`, or license. The
 >[!TIP]
 >
 >Use repository names that identify the app and the purpose of each repository. This makes them easier to recognize in the app-creation dialog.
+
+### Handler repository
+
+Create the handler repository from the boilerplate template:
+
+1. Open the boilerplate:
+
+   ```
+   https://github.com/adobe-rnd/llm-apps-boilerplate
+   ```
+
+2. Click **[!UICONTROL Use this template]** in the top right.
+3. Give the new repository a name (for example, `my-brand-llm-app`).
+4. Keep the default settings and create the repository.
+
+### EDS repository
+
+Create the EDS repository from the AEM boilerplate template:
+
+1. Open the boilerplate:
+
+   ```
+   https://github.com/adobe/aem-boilerplate
+   ```
+
+2. Click **[!UICONTROL Use this template]** in the top right.
+3. Give the new repository a name (for example, `my-brand-llm-app-eds`).
+4. Keep the default settings and create the repository.
 
 ## Start the app
 
@@ -49,7 +77,7 @@ Do not initialize either repository with a README, `.gitignore`, or license. The
    >The analytics region cannot be changed after the app is created.
 
 4. In **[!UICONTROL Build My App]**, select **[!UICONTROL Build my app automatically]**.
-5. Enter **[!UICONTROL Your website]**. The Onboarding Agent analyzes this site to determine useful actions and representative sample results.
+5. In **[!UICONTROL your website]**, enter your website URL including the `https://` protocol. The Onboarding Agent analyzes this site to determine useful actions and representative sample results.
 
 ![Create LLM App — app details and Build My App enabled](/help/assets/guide-onboarding-agent/app-details-onboarding.png)
 
@@ -83,10 +111,15 @@ If you cannot install or update the [!DNL GitHub] App, ask an organization admin
 
 ## Select the repositories
 
+![Build My App — select the GitHub organization, Boilerplate Repository, and EDS Repository](/help/assets/guide-onboarding-agent/build-my-app.png)
+
+>[!NOTE]
+>
+>If you don't see your repositories, click **[!UICONTROL Connect another GitHub org]**, add your repositories, then click the refresh icon.
+
 1. Under **[!UICONTROL Boilerplate Repository]**, select the organization and the empty handler repository.
 2. Under **[!UICONTROL EDS Repository]**, select the organization and the empty EDS repository.
-
-3. Accept the Adobe Developer Terms.
+3. Under **[!UICONTROL Terms & Conditions]**, check **[!UICONTROL I accept the Adobe Developer Terms]**.
 4. Select **[!UICONTROL Create App]**.
 
 ## Complete the EDS setup
@@ -109,9 +142,9 @@ You must be an administrator for the EDS site. If the dialog reports that you ar
 
 After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts the Onboarding Agent.
 
-## Wait for generation
+## Wait for Actions generation
 
-The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
+Go to **[!UICONTROL Actions]** page, from the left. The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
 
 ![Actions — Onboarding Agent generating recommendations](/help/assets/guide-onboarding-agent/actions-generating.png)
 

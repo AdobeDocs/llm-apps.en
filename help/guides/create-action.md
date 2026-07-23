@@ -384,3 +384,4 @@ See [Bring your own EDS project](/help/guides/bring-your-own-eds.md).
 5. After Stage succeeds, deploy to Production.
 
 If metadata exists without a matching handler, deployment registers the action with a default stub. Add the handler before making the action available to users.
+- [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md)

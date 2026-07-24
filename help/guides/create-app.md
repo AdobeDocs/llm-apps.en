@@ -49,7 +49,7 @@ Do not initialize either repository with a README, `.gitignore`, or license. The
    >The analytics region cannot be changed after the app is created.
 
 4. In **[!UICONTROL Build My App]**, select **[!UICONTROL Build my app automatically]**.
-5. Enter **[!UICONTROL Your website]**. The Onboarding Agent analyzes this site to determine useful actions and representative sample results.
+5. In **[!UICONTROL your website]**, enter your website URL including the `https://` protocol. The Onboarding Agent analyzes this site to determine useful actions and representative sample results.
 
 ![Create LLM App — app details and Build My App enabled](/help/assets/guide-onboarding-agent/app-details-onboarding.png)
 
@@ -86,7 +86,9 @@ If you cannot install or update the [!DNL GitHub] App, ask an organization admin
 1. Under **[!UICONTROL Boilerplate Repository]**, select the organization and the empty handler repository.
 2. Under **[!UICONTROL EDS Repository]**, select the organization and the empty EDS repository.
 
-3. Accept the Adobe Developer Terms.
+![Build My App — select the GitHub organization, Boilerplate Repository, and EDS Repository](/help/assets/guide-onboarding-agent/repos-selected.png)
+
+3. Under **[!UICONTROL Terms & Conditions]**, check **[!UICONTROL I accept the Adobe Developer Terms]**.
 4. Select **[!UICONTROL Create App]**.
 
 ## Complete the EDS setup
@@ -103,15 +105,18 @@ You must be an administrator for the EDS site. If the dialog reports that you ar
 
 1. Select **[!UICONTROL Open AEM Live Admin]**.
 2. Add yourself as an administrator for the EDS site.
+
+![Create LLM App — Add you as an EDS Admin](/help/assets/guide-onboarding-agent/add-eds-admin.png)
+
 3. Return to [!DNL LLM Apps], refresh the EDS repository, and select **[!UICONTROL Create App]** again.
 
 ![Create LLM App — EDS administrator access required](/help/assets/guide-onboarding-agent/eds-admin-required.png)
 
 After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts the Onboarding Agent.
 
-## Wait for generation
+## Wait for Actions generation
 
-The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
+Go to **[!UICONTROL Actions]** page, from the left. The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
 
 ![Actions — Onboarding Agent generating recommendations](/help/assets/guide-onboarding-agent/actions-generating.png)
 

@@ -86,7 +86,7 @@ If you cannot install or update the [!DNL GitHub] App, ask an organization admin
 1. Under **[!UICONTROL Boilerplate Repository]**, select the organization and the empty handler repository.
 2. Under **[!UICONTROL EDS Repository]**, select the organization and the empty EDS repository.
 
-![Build My App — select the GitHub organization, Boilerplate Repository, and EDS Repository](/help/assets/guide-onboarding-agent/repos-selected.png)
+   ![Build My App — select the GitHub organization, Boilerplate Repository, and EDS Repository](/help/assets/guide-onboarding-agent/repos-selected.png)
 
 3. Under **[!UICONTROL Terms & Conditions]**, check **[!UICONTROL I accept the Adobe Developer Terms]**.
 4. Select **[!UICONTROL Create App]**.
@@ -108,7 +108,7 @@ You must be an administrator for the EDS site. If the dialog reports that you ar
 1. Select **[!UICONTROL Open AEM Live Admin]**.
 2. Add yourself as an administrator for the EDS site by clicking on the **[!UICONTROL + Add User(s)]** button.
 
-![Create LLM App — Add you as an EDS Admin](/help/assets/guide-onboarding-agent/add-eds-admin.png)
+   ![Create LLM App — Add you as an EDS Admin](/help/assets/guide-onboarding-agent/add-eds-admin.png)
 
 3. Return to [!DNL LLM Apps], refresh the EDS repository, and select **[!UICONTROL Create App]** again.
 

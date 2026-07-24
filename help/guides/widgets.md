@@ -11,6 +11,10 @@ description: Understand and customize the Edge Delivery Services widget created 
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
+>[!NOTE]
+>
+>This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before customizing a widget.
+
 The Onboarding Agent creates an EDS widget for every generated action. The widget already receives the action result, renders sample data, applies host styling, and is linked to the action in [!DNL LLM Apps].
 
 Start by testing the generated widget. Then customize its data contract, interaction, and visual design.

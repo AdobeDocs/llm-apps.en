@@ -103,14 +103,14 @@ When the selected EDS repository is empty, [!DNL LLM Apps] initializes it with t
 
 You must be an administrator for the EDS site. If the dialog reports that you are not an administrator:
 
+![Create LLM App — EDS administrator access required](/help/assets/guide-onboarding-agent/eds-admin-required.png)
+
 1. Select **[!UICONTROL Open AEM Live Admin]**.
 2. Add yourself as an administrator for the EDS site by clicking on the **[!UICONTROL + Add User(s)]** button.
 
 ![Create LLM App — Add you as an EDS Admin](/help/assets/guide-onboarding-agent/add-eds-admin.png)
 
 3. Return to [!DNL LLM Apps], refresh the EDS repository, and select **[!UICONTROL Create App]** again.
-
-![Create LLM App — EDS administrator access required](/help/assets/guide-onboarding-agent/eds-admin-required.png)
 
 After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts the Onboarding Agent.
 

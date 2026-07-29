@@ -1,57 +1,65 @@
 ---
-title: Troubleshooting for Adobe LLM Apps
-description: Solutions for common issues when building, deploying, and testing Adobe LLM Apps.
+title: Troubleshoot Adobe LLM Apps
+description: Resolve common repository, onboarding, handler, widget, deployment, and ChatGPT plugin problems.
 ---
 
 # Troubleshooting {#troubleshooting}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
+>[!DNL Adobe LLM Apps] is currently in Beta.
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This provides troubleshooting information when working with [!DNL Adobe LLM Apps].
+Start with the symptom you can see. Do not share credentials, tokens, private MCP URLs, or sensitive handler results while troubleshooting.
 
-## Common issues
+## App creation and onboarding
 
-| Symptom | Possible cause | What to try |
-|---------|----------------|-------------|
-| App does not appear in the LLM platform | Your LLM platform subscription does not support custom MCP apps, or developer mode is not enabled | Verify your plan supports custom MCP apps. Enable developer mode in **Settings → Apps → Advanced settings** |
-| "Failed to connect" error in the LLM platform | The MCP server URL is incorrect or the deployment failed | Double-check the URL from the App Detail page. Check the deployment history for failures |
-| Action is not invoked | The LLM platform could not match the user's question to your action | Use `@YourApp` to explicitly invoke it. Improve the action description to help the model match intent |
-| Widget does not render | EDS widget URLs or CSP domains are misconfigured | Verify the Script URL and Widget embed URL in the Create Action dialog. Check that CSP resource and connect domains include your EDS origin |
-| Empty or error response | The handler has a bug or is missing | Test locally with `npm start` first. See [Local development](/help/reference/development.md#local-development) |
-| Widget loads but shows no data | The `structuredContent` shape does not match what the block expects | Log `bridge.toolResult` in your block's `decorate` function and compare with the handler output |
-| Deployment fails at "Clone and build" | `npm install` or webpack build error in your repository | Run `npm install && npm run build` locally to reproduce the error |
-| Deployment fails at "Gather credentials" | Repository not linked or Developer Console project misconfigured | Verify the repository is linked on the App Detail settings page |
-| CORS error when loading widget | EDS site is missing `access-control-allow-origin` headers | Configure CORS headers via `admin.hlx.page` |
-| HTTP Headers Editor returns `404 Error updating config: config not found` when saving CORS headers | The site config is missing a `headers` section | See [Initialize the EDS site config headers section](#initialize-the-eds-site-config-headers-section) below |
-| Widget renders in preview but not in the LLM platform | The block falls back to sample data in preview mode but fails with live data | Test with real `structuredContent` by using the MCP Inspector or curl |
+| Symptom | What to try |
+|---------|-------------|
+| New repositories do not appear | Select **Manage repos on GitHub**, grant the Adobe LLM Apps GitHub App access to both repositories, return to the dialog, and refresh the lists |
+| EDS repository requires AEM Code Sync | Install AEM Code Sync for the EDS repository, then return to the Create LLM App dialog |
+| EDS validation says you are not an administrator | Select **Open AEM Live Admin**, add yourself as an administrator for the EDS site, then refresh the repository |
+| Onboarding is still generating | Allow approximately 15 minutes. You can leave the page and return later |
+| Onboarding reports failure | Confirm that both repositories are accessible and that the website is public over HTTPS, then contact the Beta team with the visible error message |
 
-## Initialize the EDS site config headers section
+## Actions and handlers
 
-If the HTTP Headers Editor returns `404 Error updating config: config not found`, the site config is missing a `headers` section. Fix it manually:
+| Symptom | What to try |
+|---------|-------------|
+| Action is not invoked | Attach the ChatGPT plugin, confirm **Expose to AI model** is enabled, improve the action description, and redeploy metadata changes |
+| Empty or error response | Run `npm test`, then call the handler with MCP Inspector or `curl`. See [Local handler development and testing](/help/reference/development.md) |
+| Handler works locally but not after deployment | Confirm the latest commit was pushed, runtime configuration is present, and the action code identifier matches `actions/<code-identifier>/index.js` |
+| Generated action cannot be marked as reviewed | Confirm handler and widget generation succeeded. Check the generated pull requests for merge conflicts, reload the action, and select **Mark as reviewed** again |
 
-1. Go to [tools.aem.live/tools/headers-edit/index.html](https://tools.aem.live/tools/headers-edit/index.html), enter your org and site, and click **[!UICONTROL Fetch]**.
-2. Open browser DevTools (Network tab) and copy the value of the `x-auth-token` header from the Fetch request.
-3. Retrieve the current site config:
+## Widgets
 
-   ```bash
-   curl -H "x-auth-token: $TOKEN" \
-     https://admin.hlx.page/config/<your-github-org>/sites/<your-eds-repo>.json > config.json
-   ```
+| Symptom | What to try |
+|---------|-------------|
+| Widget does not render | Verify the Script URL, Widget URL, HTTPS, EDS publication, CSP domains, and CORS headers |
+| Widget renders but shows no data | Call the handler with MCP Inspector and compare its `structuredContent` shape with the fields read from `bridge.toolResult` |
+| Widget works in direct preview but not in ChatGPT | Direct preview might use sample data. Test the deployed handler result and verify the EDS origin is allowed by CORS and CSP |
+| Browser request is blocked | Add only the required origin to the correct CSP field and redeploy |
+| HTTP Headers Editor cannot save the configuration | Use the [AEM Configuration Service](https://aem.live/docs/config-service-setup) or ask the EDS administrator to initialize the site headers configuration |
 
-4. Open `config.json` and add `"headers": {}` to the JSON object.
-5. POST the updated config back:
+Do not log complete `bridge.toolResult` values when they can contain personal or sensitive data.
 
-   ```bash
-   curl -X POST \
-     -H "x-auth-token: $TOKEN" \
-     -H "Content-Type: application/json" \
-     -d @config.json \
-     "https://admin.hlx.page/config/<your-github-org>/sites/<your-eds-repo>.json"
-   ```
+## Deployment
 
-6. Reload the Headers Editor and save the `Access-Control-Allow-Origin` header normally.
+| Symptom | What to try |
+|---------|-------------|
+| Deployment fails during **Preparing** | Verify the handler repository is linked and your Adobe Developer Console access is still valid |
+| Deployment fails during **Build app** | Run `npm install`, `npm test`, and `npm run build` locally. Fix dependency, syntax, or test failures and push the changes |
+| Deployment succeeds but changes are missing | Confirm the expected commit was pushed and redeploy to the same environment |
+| Action remains **Not deployed** | Deploy again after reviewing the action or changing its metadata |
 
+## ChatGPT plugins
+
+| Symptom | What to try |
+|---------|-------------|
+| Plugin does not appear | Enable developer mode, open [chatgpt.com/plugins](https://chatgpt.com/plugins), verify the plugin exists, and select **Connect** |
+| Plugin creation fails | Confirm developer mode is enabled, copy the MCP server URL again from **Test the app**, and use **Server URL** with **No Auth** |
+| Plugin connects but cannot invoke actions | Confirm the plugin is attached to the chat, the actions are exposed to the model, and the latest version is deployed |
+| Plugin uses the wrong environment | Edit or recreate the plugin with the intended Stage or Production MCP server URL |
+
+If the issue persists, record the app name, environment, failed step, time, and visible error message before contacting the Beta team. Do not include secrets or sensitive customer data.

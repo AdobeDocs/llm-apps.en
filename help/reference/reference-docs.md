@@ -1,9 +1,9 @@
 ---
-title: Reference documentation for Adobe LLM Apps
-description: Field-level reference for action configuration in the Adobe LLM Apps UI.
+title: Action and widget fields
+description: Field definitions for action metadata, parameters, widgets, CSP, and permissions in Adobe LLM Apps.
 ---
 
-# Reference Material {#reference-material}
+# Action and Widget Fields {#action-widget-configuration}
 
 >[!IMPORTANT]
 >
@@ -11,11 +11,11 @@ description: Field-level reference for action configuration in the Adobe LLM App
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This section provides field-level reference for action configuration in the [!DNL Adobe LLM Apps] UI.
+Use this page to look up fields in the action editor. For the complete creation journey, see [Create an action from scratch](/help/guides/create-action.md).
 
 ## Action parameters
 
-Input parameters are the values the LLM platform ([!DNL ChatGPT], Claude) sends to your action handler. The model extracts them from the user's message and maps them to these fields automatically.
+Input parameters are the values the LLM platform sends to your action handler. The model extracts them from the user's message and maps them to these fields.
 
 | Property | Description |
 |----------|-------------|
@@ -26,7 +26,7 @@ Input parameters are the values the LLM platform ([!DNL ChatGPT], Claude) sends 
 
 ### File parameters
 
-File parameters carry file objects with `download_url` and `file_id` properties. Define input field names that should receive file data when a user uploads a file in the conversation.
+File parameters are input field names configured in the action editor. When a user uploads a file, the host supplies a file object for those arguments, typically including `download_url` and `file_id`.
 
 ## Metadata fields
 
@@ -34,8 +34,10 @@ File parameters carry file objects with `download_url` and `file_id` properties.
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| **Action name** | Yes | Identifier for the action (for example, *Search Products*) |
+| **Action name** | Yes | Display name for the action (for example, *Search Products*) |
 | **Description** | Yes | Explanation of what the action does — the LLM platform uses this to decide when to invoke it |
+
+After creation, the editor also shows an immutable **Code identifier**. It maps the action to `actions/<code-identifier>/index.js` in the handler repository.
 
 ### Annotations
 
@@ -54,6 +56,9 @@ Optional hints that describe the action's behavior:
 |-------|------------|-------------|
 | **Invoking status text** | 64 chars | Message shown in the LLM platform while the action runs (for example, *Loading products ...* ) |
 | **Invoked status text** | 64 chars | Message shown after the action completes (for example, *Products loaded ...* ) |
+| **Widget description** | 512 chars | Maps to `_meta["openai/widgetDescription"]`; summarizes the rendered component for the model and reduces repeated narration |
+
+The action description controls when the model selects the action. The widget description explains what the component shows after it renders.
 
 ### Visibility
 
@@ -61,6 +66,14 @@ Optional hints that describe the action's behavior:
 |--------|-------------|
 | **Expose to AI model** | The action can be invoked by the AI model during conversations |
 | **Show as widget in app surface** | The action renders a visual widget in the app |
+
+### Analytics
+
+| Field | Description |
+|-------|-------------|
+| **Collect user intent** | Collects a summary of the conversation that led to the action for analytics |
+
+## Widget fields
 
 ### Widget information
 
@@ -74,8 +87,8 @@ Optional hints that describe the action's behavior:
 
 | Field | Description |
 |-------|-------------|
-| **[!UICONTROL Script URL]** | Entry point script — `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`. Shared across all actions |
-| **Widget embed URL** | EDS page for this action — `https://main--<repo>--<owner>.aem.live/eds-widgets/<action-name>`. Unique per action |
+| **[!UICONTROL Script URL]** | HTTPS URL for the EDS `scripts/aem-embed.js` entry point. Shared across actions in the same EDS project |
+| **Widget URL** | HTTPS URL for the EDS page rendered by this action. Generated actions configure this automatically |
 
 ## CSP configuration
 

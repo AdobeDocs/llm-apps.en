@@ -11,7 +11,7 @@ description: Create an Adobe LLM App from your website, review the generated act
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The platform turns your website into a working app scaffold. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
+The platform turns your website into a fully functional app. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
 
 Allow approximately 15 minutes for generation. At the end of this tutorial, you will have a deployed app that you can test in a supported LLM platform such as [!DNL ChatGPT].
 
@@ -185,7 +185,7 @@ Ask a question that matches one of the generated actions. Verify that:
 
 ![ChatGPT — generated LLM App plugin response](/help/assets/guide-onboarding-agent/chatgpt-generated-app.png)
 
-You now have a working end-to-end scaffold.
+You now have a fully functional, working end-to-end app.
 
 ## Make the app production-ready
 

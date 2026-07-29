@@ -135,7 +135,7 @@ Do not use a website that exposes confidential or access-controlled information.
 
 To complete the getting-started tutorial, use a supported [!DNL ChatGPT] plan and enable developer mode. Workspace administrators can restrict access. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md#plan-requirements).
 
-## Choose your journey
+## Choose your journey {#choose-your-journey}
 
 ### 1. Build and launch your first app
 

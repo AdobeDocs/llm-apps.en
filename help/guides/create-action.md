@@ -15,11 +15,11 @@ description: Define action metadata, implement its handler, connect an EDS widge
 >
 >This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before connecting a widget.
 
-Use this guide to add a capability that the Onboarding Agent did not create. You will define the action in [!DNL LLM Apps], write its handler in the linked repository, add a widget if needed, test it, and deploy it.
+Use this guide to add a capability that the platform did not create. You will define the action in [!DNL LLM Apps], write its handler in the linked repository, add a widget if needed, test it, and deploy it.
 
 **Journey:** Plan the action → create its metadata → write the handler → connect the widget → test locally → deploy and test the plugin.
 
-For your first app, start with [Create your first app with the Onboarding Agent](/help/guides/create-app.md).
+For your first app, start with [Create your first app automatically](/help/guides/create-app.md).
 
 ## Before you begin
 

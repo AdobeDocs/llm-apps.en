@@ -11,9 +11,9 @@ description: Connect an existing Adobe Edge Delivery Services project to an Adob
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Use this guide when you already have an Edge Delivery Services (EDS) project or when you created an app without the Onboarding Agent.
+Use this guide when you already have an Edge Delivery Services (EDS) project or when you created an app without building it automatically.
 
-If the Onboarding Agent created your widget, follow [Customize a generated widget](/help/guides/widgets.md) instead. The generated project already includes the SDK files, block, content, and action configuration described here.
+If the platform created your widget automatically, follow [Customize a generated widget](/help/guides/widgets.md) instead. The generated project already includes the SDK files, block, content, and action configuration described here.
 
 **Journey:** Prepare the EDS project → install the SDK → build and publish the block → configure the action → deploy and test.
 

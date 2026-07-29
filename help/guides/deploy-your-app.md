@@ -13,7 +13,7 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 
 Once you have written your handler code and pushed it to your linked repository, you can deploy the app from the [!DNL LLM Apps] UI.
 
-This is a shared step for every journey. After deployment, continue to [test the ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+This is a shared step for every journey. After deployment, continue to [test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) or [test the Claude connector](/help/guides/test-in-claude.md).
 
 ## Start the deployment
 
@@ -57,5 +57,6 @@ latest deployment succeeded.
 
 ## Next step
 
-[Test the deployed app as a ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+- [Test the deployed app as a ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+- [Test the deployed app as a Claude connector](/help/guides/test-in-claude.md).
 

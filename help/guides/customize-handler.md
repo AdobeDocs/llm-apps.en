@@ -11,7 +11,7 @@ description: Understand the Adobe LLM Apps handler contract, replace generated s
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The Onboarding Agent creates a working handler for every generated action. The handler initially returns sample data so you can test the complete experience.
+The platform creates a working handler for every generated action. The handler initially returns sample data so you can test the complete experience.
 
 Use this guide to understand the handler contract and replace the sample data with your APIs or data sources.
 

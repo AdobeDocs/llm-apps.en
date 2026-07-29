@@ -69,7 +69,7 @@ The user should capture the relevant states from the manifest, including:
 1. Create App before GitHub is connected.
 2. GitHub App repository-access selection.
 3. **Build my app automatically** enabled with both repositories selected.
-4. App creation or Onboarding Agent startup.
+4. App creation or automatic app-build startup.
 5. Actions being generated.
 6. Generated actions ready for review.
 7. One representative action's metadata, handler, and widget.

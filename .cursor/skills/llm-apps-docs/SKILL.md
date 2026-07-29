@@ -28,10 +28,11 @@ If Production conflicts with source or plans, document Production and report the
 
 ## Authoring rules
 
-- Lead first-time users through the Onboarding Agent.
+- Lead first-time users through automatic app creation (the **[!UICONTROL Build my app automatically]** flow).
 - Organize navigation around user journeys and outcomes, not implementation topics.
 - State the journey sequence near the beginning of each guide and provide the next shared step.
-- Use **Onboarding Agent** for the product capability and exact UI copy such as **[!UICONTROL Build my app automatically]** for controls.
+- Do not use internal codenames (for example, "Onboarding Agent") in customer-facing docs — that capability is never exposed in the product UI. Describe it generically (for example, "the platform") and use exact UI copy such as **[!UICONTROL Build my app automatically]** for controls.
+- [!DNL Adobe LLM Apps] is platform-agnostic — its MCP server works with any supported LLM platform, not only [!DNL ChatGPT]. Do not phrase general or illustrative claims as if [!DNL ChatGPT] were the only target (for example, prefer "a supported LLM platform such as [!DNL ChatGPT]" over "ChatGPT" alone). Only name [!DNL ChatGPT] explicitly in content that is genuinely and currently [!DNL ChatGPT]-specific: the dedicated [Test in ChatGPT guide](/help/guides/test-in-chatgpt.md), its direct cross-links/procedural steps, and [!DNL ChatGPT]-specific reference or troubleshooting content.
 - Explain a technical concept when the user first encounters it; link to deeper concept or reference material.
 - Keep tutorials linear, how-to guides task-focused, and reference pages factual.
 - Include only information the reader needs for the current task; prefer short, direct sentences.

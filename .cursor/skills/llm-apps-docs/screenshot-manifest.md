@@ -32,7 +32,7 @@ Source filenames do not need to match final filenames. The skill maps screenshot
 
 - State: Actions page while onboarding is active.
 - Include: progress message and generation steps.
-- Alt text: `Actions — Onboarding Agent generating recommendations`
+- Alt text: `Actions — generating recommendations`
 
 ### `actions-ready-for-review.png`
 

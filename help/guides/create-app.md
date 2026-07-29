@@ -1,9 +1,9 @@
 ---
-title: Create your first LLM App with the Onboarding Agent
-description: Create an Adobe LLM App from your website, review the generated actions, deploy it, and test it in ChatGPT.
+title: Create your first LLM App automatically
+description: Create an Adobe LLM App from your website, review the generated actions, deploy it, and test it in a supported LLM platform such as ChatGPT.
 ---
 
-# Create Your First App with the Onboarding Agent {#create-first-app}
+# Create Your First App Automatically {#create-first-app}
 
 >[!IMPORTANT]
 >
@@ -11,9 +11,9 @@ description: Create an Adobe LLM App from your website, review the generated act
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The Onboarding Agent turns your website into a working app scaffold. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
+The platform turns your website into a working app scaffold. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
 
-Allow approximately 15 minutes for generation. At the end of this tutorial, you will have a deployed app that you can test in [!DNL ChatGPT].
+Allow approximately 15 minutes for generation. At the end of this tutorial, you will have a deployed app that you can test in a supported LLM platform such as [!DNL ChatGPT].
 
 **Journey:** Confirm requirements → create two repositories → create the app → review generated actions → deploy to Stage → test the plugin → connect production systems.
 
@@ -25,14 +25,14 @@ This tutorial creates an LLM App for [Frescopa Coffee](https://frescopa.coffee/)
 
 ## Create two empty repositories
 
-The Onboarding Agent needs two empty repositories. Create both under the same [!DNL GitHub] account or organization:
+The platform needs two empty repositories. Create both under the same [!DNL GitHub] account or organization:
 
 - **Handler repository** — stores action handlers and tests. For example, `my-brand-llm-app`.
 - **EDS repository** — stores generated widget blocks and styles. For example, `my-brand-llm-app-eds`.
 
 Go to [github.com/new](https://github.com/new) for each repository.
 
-Do not initialize either repository with a README, `.gitignore`, or license. The Onboarding Agent prepares the required project structure.
+Do not initialize either repository with a README, `.gitignore`, or license. The platform prepares the required project structure.
 
 >[!TIP]
 >
@@ -49,7 +49,7 @@ Do not initialize either repository with a README, `.gitignore`, or license. The
    >The analytics region cannot be changed after the app is created.
 
 4. In **[!UICONTROL Build My App]**, select **[!UICONTROL Build my app automatically]**.
-5. In **[!UICONTROL your website]**, enter your website URL including the `https://` protocol. The Onboarding Agent analyzes this site to determine useful actions and representative sample results.
+5. In **[!UICONTROL your website]**, enter your website URL including the `https://` protocol. The platform analyzes this site to determine useful actions and representative sample results.
 
 ![Create LLM App — app details and Build My App enabled](/help/assets/guide-onboarding-agent/app-details-onboarding.png)
 
@@ -112,13 +112,13 @@ You must be an administrator for the EDS site. If the dialog reports that you ar
 
 3. Return to [!DNL LLM Apps], refresh the EDS repository, and select **[!UICONTROL Create App]** again.
 
-After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts the Onboarding Agent.
+After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts generating actions.
 
 ## Wait for Actions generation
 
 Go to **[!UICONTROL Actions]** page, from the left. The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
 
-![Actions — Onboarding Agent generating recommendations](/help/assets/guide-onboarding-agent/actions-generating.png)
+![Actions — generating recommendations](/help/assets/guide-onboarding-agent/actions-generating.png)
 
 During generation, [!DNL LLM Apps]:
 
@@ -199,5 +199,5 @@ The generated app uses sample data. Before using it with customers:
 6. **Verify in Stage** — redeploy and test every action through the [!DNL ChatGPT] plugin.
 7. **Deploy to Production** — after Stage testing succeeds, deploy to Production and create or update the plugin with the production MCP server URL.
 
-To add a capability that the Onboarding Agent did not create, see [Create an action from scratch](/help/guides/create-action.md).
+To add a capability that the platform did not create, see [Create an action from scratch](/help/guides/create-action.md).
 

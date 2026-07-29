@@ -28,17 +28,13 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 
 ## Why [!DNL LLM Apps] matter
 
-LLM interactions are fundamentally different from traditional search. The average [!DNL ChatGPT] session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without [!DNL LLM Apps], you might win the mention but lose the customer. [!DNL LLM Apps] ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
+LLM interactions are fundamentally different from traditional search. The average LLM session lasts four times longer than a traditional search session. More than 40% of consumers rely on AI tools for complex purchase decisions. Without [!DNL LLM Apps], you might win the mention but lose the customer. [!DNL LLM Apps] ensures your brand is not just visible but actionable at the exact moment a user is ready to decide.
 
 ## Key concepts {#key-concepts}
 
 ### LLM App
 
 Your branded assistant that users interact with inside [!DNL ChatGPT] or other LLM platforms. It groups together all your actions and deploys as a single unit.
-
-### Onboarding Agent
-
-The guided app-building workflow started by **[!UICONTROL Build my app automatically]**. It analyzes your website, proposes actions, and generates a handler and widget for each action.
 
 ### Action {#actions}
 
@@ -127,23 +123,23 @@ To verify access, open the [EDS User Admin tool](https://tools.aem.live/tools/us
 
 ### Website
 
-You need a public HTTPS website that represents the products, services, or tasks that the app should support. The Onboarding Agent analyzes this website to propose actions and create representative sample data.
+You need a public HTTPS website that represents the products, services, or tasks that the app should support. The platform analyzes this website to propose actions and create representative sample data.
 
 Do not use a website that exposes confidential or access-controlled information.
 
-### [!DNL ChatGPT] for testing
+### [!DNL ChatGPT] or [!DNL Claude] for testing
 
-To complete the getting-started tutorial, use a supported [!DNL ChatGPT] plan and enable developer mode. Workspace administrators can restrict access. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md#plan-requirements).
+To complete the getting-started tutorial, use a supported [!DNL ChatGPT] plan with developer mode enabled, or a supported [!DNL Claude] plan with custom connectors enabled. Workspace or organization administrators can restrict access. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md#plan-requirements) or [Test in Claude](/help/guides/test-in-claude.md#plan-requirements).
 
 ## Choose your journey {#choose-your-journey}
 
 ### 1. Build and launch your first app
 
-Start with [Build and launch your first app](/help/guides/create-app.md). This journey begins with two empty repositories and ends with a production-ready app tested as a [!DNL ChatGPT] plugin.
+Start with [Build and launch your first app](/help/guides/create-app.md). This journey begins with two empty repositories and ends with a production-ready app tested as a plugin in a supported LLM platform such as [!DNL ChatGPT].
 
 ### 2. Customize the generated app
 
-Choose this journey when the Onboarding Agent created the app and you want to replace sample behavior:
+Choose this journey when the platform created the app automatically and you want to replace sample behavior:
 
 1. [Customize the generated handlers](/help/guides/customize-handler.md) to connect your APIs and define the data returned by each action.
 2. [Customize the generated widgets](/help/guides/widgets.md) to use that data and apply your interactions and design.
@@ -154,7 +150,7 @@ Choose [Add a new action from scratch](/help/guides/create-action.md) to define 
 
 ### 4. Connect an existing EDS project
 
-Choose [Connect an existing EDS project](/help/guides/bring-your-own-eds.md) when you already have an EDS site or did not use the Onboarding Agent.
+Choose [Connect an existing EDS project](/help/guides/bring-your-own-eds.md) when you already have an EDS site or did not build the app automatically.
 
-Every journey uses the shared [deployment](/help/guides/deploy-your-app.md) and [ChatGPT plugin testing](/help/guides/test-in-chatgpt.md) steps.
+Every journey uses the shared [deployment](/help/guides/deploy-your-app.md) step, then [ChatGPT plugin testing](/help/guides/test-in-chatgpt.md) or [Claude connector testing](/help/guides/test-in-claude.md).
 

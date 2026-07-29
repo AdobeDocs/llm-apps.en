@@ -1,6 +1,6 @@
 ---
 title: Customize a generated EDS widget
-description: Understand and customize the Edge Delivery Services widget created by the Adobe LLM Apps Onboarding Agent.
+description: Understand and customize the Edge Delivery Services widget created automatically by Adobe LLM Apps.
 ---
 
 # Customize a Generated Widget {#customize-generated-widget}
@@ -15,7 +15,7 @@ description: Understand and customize the Edge Delivery Services widget created 
 >
 >This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before customizing a widget.
 
-The Onboarding Agent creates an EDS widget for every generated action. The widget already receives the action result, renders sample data, applies host styling, and is linked to the action in [!DNL LLM Apps].
+The platform creates an EDS widget for every generated action. The widget already receives the action result, renders sample data, applies host styling, and is linked to the action in [!DNL LLM Apps].
 
 Start by testing the generated widget. Then customize its data contract, interaction, and visual design.
 
@@ -36,7 +36,7 @@ blocks/
 - The CSS file controls layout, responsive behavior, and visual design.
 - The generated pull request shows the exact files created for the action.
 
-The Onboarding Agent also configures the widget URLs and supporting SDK files. You do not need to create a second EDS project or re-enter those values to customize a generated widget.
+The platform also configures the widget URLs and supporting SDK files. You do not need to create a second EDS project or re-enter those values to customize a generated widget.
 
 ## How the LLM Apps SDK connects the widget
 
@@ -190,4 +190,4 @@ Then deploy the app to staging and test with live `structuredContent` in the LLM
 
 ## Other EDS setups
 
-If you did not use the Onboarding Agent or want to integrate an existing EDS site, see [Bring your own EDS project](/help/guides/bring-your-own-eds.md).
+If you did not build the app automatically or want to integrate an existing EDS site, see [Bring your own EDS project](/help/guides/bring-your-own-eds.md).

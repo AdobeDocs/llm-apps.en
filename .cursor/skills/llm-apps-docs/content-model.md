@@ -52,7 +52,6 @@ Starts from an observable symptom.
 
 - **Adobe LLM Apps** — full product name on first mention.
 - **LLM App** — one app managed by the product.
-- **Onboarding Agent** — capability that creates the initial scaffold.
 - **Build My App** — UI section in the create-app dialog.
 - **Build my app automatically** — exact checkbox label.
 - **Action** — capability exposed to the LLM platform.
@@ -67,10 +66,12 @@ Starts from an observable symptom.
 
 Avoid switching between “tool” and “action” in user-facing prose unless explaining an MCP protocol detail.
 
+The product is platform-agnostic: its MCP server works with any supported LLM platform, not only ChatGPT. Use "a supported LLM platform such as ChatGPT" (or similar) for general or illustrative claims. Name ChatGPT alone only in content that is genuinely ChatGPT-specific today — the Test in ChatGPT guide, its direct cross-links, and ChatGPT-specific reference or troubleshooting content.
+
 ## Recommended reader journey
 
 1. Overview and prerequisites.
-2. Create an app with the Onboarding Agent.
+2. Create an app automatically.
 3. Review the generated actions.
 4. Deploy to Stage and test the ChatGPT plugin.
 5. Customize generated handlers and widgets.

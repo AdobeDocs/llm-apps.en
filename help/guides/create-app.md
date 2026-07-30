@@ -11,7 +11,7 @@ description: Create an Adobe LLM App from your website, review the generated act
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The platform turns your website into a working app scaffold. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
+The platform turns your website into a fully functional app. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
 
 Allow approximately 15 minutes for generation. At the end of this tutorial, you will have a deployed app that you can test in a supported LLM platform such as [!DNL ChatGPT].
 
@@ -97,6 +97,11 @@ When the selected EDS repository is empty, [!DNL LLM Apps] initializes it with t
 
 1. In the message below the EDS repository, select **[!UICONTROL Install AEM Code Sync]**.
 2. On [!DNL GitHub], install AEM Code Sync and grant it access to the EDS repository.
+
+   On the **AEM Code Sync registered** confirmation page, under **[!UICONTROL Site users]**, select **[!UICONTROL + Add user]** and add the email address you use to sign in to [!DNL LLM Apps] with the **[!UICONTROL admin]** role. Then select **[!UICONTROL Finish setup]** at the bottom of the page.
+
+   ![AEM Code Sync registered — add yourself as a Site user with the admin role](/help/assets/guide-onboarding-agent/aem-code-sync-site-users-admin.png)
+
 3. Return to the Create LLM App dialog.
 
 ![Create LLM App — empty EDS repository initialized and AEM Code Sync required](/help/assets/guide-onboarding-agent/install-aem-code-sync.png)
@@ -185,7 +190,7 @@ Ask a question that matches one of the generated actions. Verify that:
 
 ![ChatGPT — generated LLM App plugin response](/help/assets/guide-onboarding-agent/chatgpt-generated-app.png)
 
-You now have a working end-to-end scaffold.
+You now have a fully functional, working end-to-end app.
 
 ## Make the app production-ready
 

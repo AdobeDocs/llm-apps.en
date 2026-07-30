@@ -106,8 +106,7 @@ If you see **Restricted access**, contact your IMS organization administrator an
 You need a [!DNL GitHub] account that **can** do the following. This is a permission check — do not install anything yet:
 
 - Create two repositories in the account or organization that will own the app.
-- Install the Adobe LLM Apps [!DNL GitHub] App, or has an organization administrator who can approve its installation.
-- Install AEM Code Sync for the EDS repository, or has an organization administrator who can approve its installation.
+- Install [!DNL GitHub] Apps later in the setup process, or has an organization administrator who can approve them.
 
 To verify repository creation access, open [github.com/new](https://github.com/new) and confirm that the intended account or organization appears under **Owner**.
 
@@ -117,13 +116,7 @@ For organization-owned repositories, an organization administrator might need to
 
 >[!NOTE]
 >
->This is a permission check, not a setup step. Do not install either [!DNL GitHub] App yet — [Create your first app automatically](/help/guides/create-app.md) walks you through installing each one, scoped to the exact repositories you create, at the point where it is needed.
-
-### AEM Sites with Edge Delivery Services
-
-Your organization needs an Adobe Experience Manager Sites license that includes Edge Delivery Services (EDS). You also need administrator access to the EDS site created from the widget repository.
-
-To verify access, open the [EDS User Admin tool](https://tools.aem.live/tools/user-admin/index.html), enter the organization name, and fetch the users. Confirm that your account has the **admin** badge.
+>This is a permission check, not a setup step. Do not install any [!DNL GitHub] Apps yet — [Create your first app automatically](/help/guides/create-app.md) walks you through installing each one, scoped to the exact repositories you create, at the point where it is needed.
 
 ### Website
 

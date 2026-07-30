@@ -97,6 +97,11 @@ When the selected EDS repository is empty, [!DNL LLM Apps] initializes it with t
 
 1. In the message below the EDS repository, select **[!UICONTROL Install AEM Code Sync]**.
 2. On [!DNL GitHub], install AEM Code Sync and grant it access to the EDS repository.
+
+   On the **AEM Code Sync registered** confirmation page, under **[!UICONTROL Site users]**, select **[!UICONTROL + Add user]** and add the email address you use to sign in to [!DNL LLM Apps] with the **[!UICONTROL admin]** role. Then select **[!UICONTROL Finish setup]** at the bottom of the page.
+
+   ![AEM Code Sync registered — add yourself as a Site user with the admin role](/help/assets/guide-onboarding-agent/aem-code-sync-site-users-admin.png)
+
 3. Return to the Create LLM App dialog.
 
 ![Create LLM App — empty EDS repository initialized and AEM Code Sync required](/help/assets/guide-onboarding-agent/install-aem-code-sync.png)

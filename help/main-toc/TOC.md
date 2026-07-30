@@ -1,20 +1,26 @@
 ---
 user-guide-title: LLM Apps Guide
 breadcrumb-title: LLM Apps
-user-guide-description: Build, deploy, and measure interactive brand experiences inside AI assistants like LLM platforms (ChatGPT, Claude) using Adobe LLM Apps.
+user-guide-description: Build, customize, deploy, and test interactive experiences in supported LLM platforms such as ChatGPT with Adobe LLM Apps.
 ---
 
 # [!DNL LLM Apps] Guide {#using}
 
 + [Overview](/help/overview/overview.md)
-+ How-to guides {#guides}
-  + [Create an App](/help/guides/create-app.md)
-  + [Create an Action](/help/guides/create-action.md)
-  + [Set Up the Widget (EDS)](/help/guides/widgets.md)
-  + [Write the Action Handler](/help/guides/write-action-handler.md)
++ Build and launch your first app {#build-first-app}
+  + [Create Your First App Automatically](/help/guides/create-app.md)
++ Customize the generated app {#customize-generated-app}
+  + [Customize a Generated Handler](/help/guides/customize-handler.md)
+  + [Customize a Generated Widget](/help/guides/widgets.md)
++ Add a new action {#add-new-action}
+  + [Create an Action from Scratch](/help/guides/create-action.md)
++ Connect an existing EDS project {#connect-existing-eds}
+  + [Bring Your Own EDS Project](/help/guides/bring-your-own-eds.md)
++ Deploy and test {#deploy-and-test}
   + [Deploy Your App](/help/guides/deploy-your-app.md)
-  + [Test in ChatGPT](/help/guides/test-in-chatgpt.md)
+  + [Test Your LLM App as a ChatGPT Plugin](/help/guides/test-in-chatgpt.md)
+  + [Test Your LLM App as a Claude Connector](/help/guides/test-in-claude.md)
 + Reference {#reference}
-  + [Development](/help/reference/development.md)
-  + [Reference](/help/reference/reference-docs.md)
+  + [Local Handler Development and Testing](/help/reference/development.md)
+  + [Action and Widget Fields](/help/reference/reference-docs.md)
   + [Troubleshooting](/help/reference/troubleshooting.md)

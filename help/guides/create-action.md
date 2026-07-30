@@ -1,150 +1,391 @@
 ---
-title: Create an Action
-description: Learn how to define an action in the LLM Apps UI, including metadata, input parameters, and widget configuration.
+title: Create an action from scratch
+description: Define action metadata, implement its handler, connect an EDS widget, test it, and deploy it with Adobe LLM Apps.
 ---
 
-# Create an Action
+# Create an Action from Scratch {#create-action-from-scratch}
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
+>[!DNL Adobe LLM Apps] is currently in Beta.
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-This guide walks you through defining an action in the [!DNL LLM Apps] UI. For background on what actions are and how they work, see [Core Concepts](/help/overview/overview.md#actions).
+>[!NOTE]
+>
+>This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before connecting a widget.
 
-## Open the Actions page
+Use this guide to add a capability that the platform did not create. You will define the action in [!DNL LLM Apps], write its handler in the linked repository, add a widget if needed, test it, and deploy it.
 
-Navigate to **[!UICONTROL Actions]** in the left sidebar, or click **Go to Actions** on the App Detail page. If no actions exist yet, the page shows an empty state.
+**Journey:** Plan the action → create its metadata → write the handler → connect the widget → test locally → deploy and test the plugin.
 
-![Actions page — no actions yet](/help/assets/guide-create-action/actions-empty.png)
+For your first app, start with [Create your first app automatically](/help/guides/create-app.md).
 
-Click **+ Create Action** to open the fullscreen dialog.
+## Before you begin
 
-## Action cards
+You need:
 
-Each action appears as a card that shows:
+- An existing LLM App.
+- A linked handler repository.
+- The repository cloned locally with its dependencies installed.
+- An EDS project if the action displays a widget.
+- A clear API or data source for production results.
 
-- The action **name** and **description**
-- A **widget preview image** — auto-generated from the widget, showing what the action output looks like inside the LLM platform
-- **Badges**: widget type (**[!UICONTROL EDS]**), deployment status (**Not deployed**, **Deployed to staging**, **Deployed to production**), **Changes not deployed** when the action has been modified since the last deploy, and parameter count
-- A **Visibility** toggle — enables or disables the action on the live endpoint without redeploying
-- A **Review** link in the top-right corner to open the action editor
+## Plan the action
 
-![Actions page — action cards](/help/assets/guide-create-action/action-card.png)
+An action should perform one clear user task. Before opening the UI, define:
 
-When one or more actions have been modified since the last deployment, a **Deployment needed** banner appears at the top of the Actions page. Redeploy the app to apply the changes.
+- **Intent** — what the user is trying to accomplish.
+- **Description** — when the LLM platform should select this action.
+- **Inputs** — the minimum information required from the user.
+- **Result** — the text and structured data returned by the handler.
+- **Behavior** — whether the action reads data, changes data, or calls external systems.
+- **Widget** — whether the result needs a visual interface.
 
-## Action tab
+For example, a **Search Products** action could use:
 
-The dialog has two tabs: **Action** and **[!UICONTROL Widget Metadata]**.
+```text
+Intent: Find products matching a category or search phrase
+Inputs:
+  category: optional string
+  query: optional string
+Result:
+  content: text summary
+  structuredContent: products and total count
+Behavior: read-only, idempotent, open-world
+Widget: product cards
+```
 
-### Basic information
+Keep related but different tasks separate. Product search and product purchase should not be one action because they have different inputs, risks, and confirmation requirements.
+
+## Create the action metadata
+
+Open the app and select **[!UICONTROL Actions]**, then select **[!UICONTROL Create Action]**.
+
+The editor contains **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs.
+
+### Enter basic information
 
 ![Create Action — basic information](/help/assets/guide-create-action/action-basic-info.png)
 
-- **Action name** (required) — the identifier for your action (for example, *Search Products*).
-- **Description** (required) — a clear explanation of what the action does. The LLM platform uses this to decide when to invoke your action. For example: *Search the product catalog by keyword. Returns matching products with name, category, image, and price.*
-- **Annotations** — optional hints that describe the action's behavior:
+Enter:
 
-  | Annotation | Description |
-  |-----------|-------------|
-  | **Destructive hint** | The action modifies or deletes data |
-  | **Idempotent** | Calling the action multiple times with the same arguments produces the same result |
-  | **Open world hint** | The action interacts with external systems |
-  | **Read only hint** | The action only reads data, never writes |
+- **[!UICONTROL Action name]** — a short task name, such as *Search Products*.
+- **[!UICONTROL Description]** — explain when to use the action and what it returns.
 
-  See [Reference: Metadata Fields](/help/reference/reference-docs.md) for details.
+A useful description is specific:
 
-### OpenAI metadata
+```text
+Search the product catalog by category or keyword. Returns matching
+products with their names, prices, categories, and image URLs.
+```
 
-- **Invoking status text** — the message shown in the LLM platform while the action runs (maximum 64 characters). Example: *Loading products ...*
-- **Invoked status text** — the message shown after the action completes (maximum 64 characters). Example: *Products loaded.*
+Avoid vague descriptions such as *Gets product information*. The LLM platform uses the description to choose between actions.
 
-### Visibility and input parameters
+### Select annotations
 
-**Visibility** controls where the action is available:
+Annotations describe the action's behavior:
 
-- **Expose to AI model** — the action can be invoked by the AI model.
-- **Show as widget in app surface** — the action renders a visual widget.
+- **Destructive hint** — the action can delete or permanently change data.
+- **Idempotent (same args = no extra effect)** — repeating the same request has the same effect.
+- **Open world hint** — the action communicates with external systems.
+- **Read only hint** — the action does not change data.
 
-**Input parameters** are the values the LLM platform sends to your handler. The model extracts them from the user's message automatically. For *Search Products* we define:
+Select only annotations that are true. For example, product search is normally read-only, idempotent, and open-world.
 
-- **category** (String, optional) — category filter for narrowing results (for example, a product type or department).
-- **query** (String, optional) — free-text search term.
+### Add OpenAI metadata
 
-Each parameter has a **Name**, **Type** (String, Number, Integer, Boolean), **Description**, and a **Required** checkbox. Click **+ Add** to add more parameters.
+Enter short messages shown while the action runs and after it completes:
 
-For more details, see [Reference: Action Parameters](/help/reference/reference-docs.md).
+```text
+Invoking: Searching products...
+Invoked: Products found
+```
 
-### Analytics
+For actions with widgets, add **[!UICONTROL Widget description]**. This is different from the action description:
 
-![Create Action — analytics user intent](/help/assets/guide-create-action/action-analytics-user-intent.png)
+- **Action description** helps the model decide when to invoke the action.
+- **Widget description** maps to `_meta["openai/widgetDescription"]` and summarizes what the rendered component shows, reducing repeated narration.
 
-- **User intent** — when enabled, [!DNL ChatGPT] is asked to summarize the conversation that led to calling this action. That summary is collected and surfaced in analytics, giving you insight into what users were trying to accomplish when the action was triggered.
+[!DNL LLM Apps] applies this as component metadata. Do not return it from the handler.
 
-## Widget Metadata tab
+### Configure visibility
 
-This tab configures how the action's visual response is rendered in the LLM platform. For a full explanation of how widgets work, see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
+- **[!UICONTROL Expose to AI model]** lets the model select the action.
+- **[!UICONTROL Show as widget in app surface]** displays the configured widget.
+
+Disable widget visibility when the action returns text only.
+
+### Add input parameters
+
+Add one parameter for each value the handler accepts. Every parameter needs:
+
+- **Name** — the key received by the handler.
+- **Type** — String, Number, Integer, or Boolean.
+- **Description** — how the model should extract the value.
+- **Required** — whether the action can run without it.
+
+For **Search Products**:
+
+```text
+category
+  Type: String
+  Required: No
+  Description: Product category used to narrow the catalog.
+
+query
+  Type: String
+  Required: No
+  Description: Product name or search phrase.
+```
+
+Use stable parameter names. Changing a name also requires changing the handler and its tests.
+
+### Configure analytics
+
+Enable **[!UICONTROL Collect user intent]** when you want analytics to include a summary of the conversation that led to the action.
+
+![Create Action — user intent analytics](/help/assets/guide-create-action/action-analytics-user-intent.png)
+
+For complete field definitions, see [Action and widget fields](/help/reference/reference-docs.md).
+
+## Configure the widget
+
+Skip this section for a text-only action.
+
+Open **[!UICONTROL Widget Metadata]**.
 
 ![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
 
-### Widget information
+Configure:
 
-- **Type** — the widget technology (currently **[!UICONTROL EDS]**).
-- **Widget domain (sandbox origin)** — the origin where your widget is hosted. Required for app submission to OpenAI; must be unique per app.
-- **Prefers border** — renders the widget inside a bordered card.
+- **Type** — select EDS.
+- **Widget domain** — the EDS origin hosting the widget.
+- **Prefers border** — requests a bordered container in the host.
+- **Script URL** — the EDS widget entry point.
+- **Widget URL** — the published EDS page for this action.
 
-### Template URLs
+Typical URLs are:
 
-- **[!UICONTROL Script URL]** — the entry point that bootstraps the widget, shared across all actions:
-  `https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js`
-- **Widget embed URL** — the EDS page for this specific action:
-  `https://main--<repo>--<owner>.aem.live/eds-widgets/<action-name>`
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js
 
-### Permissions
+Widget URL:
+https://main--<repo>--<owner>.aem.live/<widget-page>
+```
 
-Hardware and browser APIs the widget can access:
-
-| Permission | Description |
-|-----------|-------------|
-| **Camera** | Access the device camera |
-| **Microphone** | Access the device microphone |
-| **Geolocation** | Access the user's location |
-| **Clipboard** | Read from or write to the clipboard |
-
-### CSP Configuration
+Grant only required browser permissions and CSP domains.
 
 ![Create Action — permissions and CSP](/help/assets/guide-create-action/widget-permissions-csp.png)
 
-Controls which external domains the widget iframe may contact. Every external domain must be explicitly allowlisted.
+If the EDS project or widget page does not exist yet, complete [Bring your own EDS project](/help/guides/bring-your-own-eds.md), then return to the action.
 
-| Directive | Description |
-|-----------|-------------|
-| **Resource domains** | Domains for static assets — images, fonts, scripts, styles |
-| **Connect domains** | Domains the widget may contact via `fetch`, `XHR`, or `WebSocket` |
-| **Frame domains** | Origins allowed for nested iframes; adding entries triggers stricter app review from OpenAI |
-| **Redirect domains** | Trusted targets for `openExternal` redirect links ([!DNL ChatGPT]-specific) |
-| **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not supported by [!DNL ChatGPT]) |
+## Save the action
 
-Click **Create new action** to save.
+Select **[!UICONTROL Create new action]**. The action appears on the Actions page with a **Not deployed** badge.
 
-## After creating an action
+At this point, the metadata exists, but the action still needs a handler.
 
-Your action appears as a card on the Actions page:
+## Implement the handler
 
-![Actions page — action created](/help/assets/guide-create-action/actions-with-action.png)
+Clone the linked handler repository and install its dependencies:
 
-Each card shows the action name, description, type badge (**[!UICONTROL EDS]**), deployment status (**Not deployed**), and parameter count. You can click **...** to edit or delete, or click **Review** to inspect the configuration.
+```bash
+npm install
+```
 
-![App Detail — not deployed](/help/assets/guide-create-action/app-detail-not-deployed.png)
+Create:
 
-The action metadata is saved, but no code has been deployed yet. To make the action functional, you need to:
+```text
+actions/
+└── search-products/
+    └── index.js
+```
 
-1. **Set up the EDS widget** — see [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md).
-2. **Write the handler** — see [Guide: Write the Action Handler](/help/guides/write-action-handler.md).
-3. **[!UICONTROL Deploy]** — see [Guide: Deploy Your App](/help/guides/deploy-your-app.md).
+The folder name must match the action's code identifier shown in the action editor.
 
-## Next steps
+For the complete result contract and handler–widget relationship, see [Customize a generated handler](/help/guides/customize-handler.md).
 
+### Handler contract
+
+Export one asynchronous function:
+
+```javascript
+module.exports = async (args) => {
+  return {
+    content: [
+      { type: 'text', text: 'Response for the LLM platform.' }
+    ],
+    structuredContent: {
+      // Data for the widget.
+    }
+  };
+};
+```
+
+The handler receives the parameters defined in the UI.
+
+### Return `content`
+
+`content` is the text fallback read by the LLM platform:
+
+```javascript
+content: [
+  { type: 'text', text: 'Found 3 matching products.' }
+]
+```
+
+Always return useful `content`, even when the action has a widget.
+
+### Return `structuredContent`
+
+`structuredContent` is a plain object consumed by the widget:
+
+```javascript
+structuredContent: {
+  products: [
+    { id: 'P-100', name: 'Product A', price: '$20' }
+  ],
+  total: 1
+}
+```
+
+The shape must match what the EDS block reads from `bridge.toolResult`.
+
+### Connect an API
+
+Keep protected API access in the server-side handler. Load configuration from the runtime environment and use a fixed HTTPS origin.
+
+```javascript
+const API_ORIGIN = process.env.PRODUCT_API_ORIGIN;
+const API_TOKEN = process.env.PRODUCT_API_TOKEN;
+
+module.exports = async ({ query = '' } = {}) => {
+  const normalizedQuery = String(query).trim();
+  if (!normalizedQuery || normalizedQuery.length > 200) {
+    return {
+      content: [{ type: 'text', text: 'Enter a valid product search.' }],
+      structuredContent: { products: [], total: 0 }
+    };
+  }
+
+  if (!API_ORIGIN || !API_TOKEN) {
+    throw new Error('Product API configuration is unavailable.');
+  }
+
+  const origin = new URL(API_ORIGIN);
+  if (origin.protocol !== 'https:') {
+    throw new Error('Product API configuration must use HTTPS.');
+  }
+
+  const url = new URL('/v1/products', origin);
+  url.searchParams.set('query', normalizedQuery);
+
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${API_TOKEN}` },
+    signal: AbortSignal.timeout(8000)
+  });
+
+  if (!response.ok) {
+    throw new Error('Product service request failed.');
+  }
+
+  const payload = await response.json();
+  if (!payload || !Array.isArray(payload.products)
+      || !payload.products.every((product) =>
+        product
+        && typeof product.id === 'string'
+        && typeof product.name === 'string'
+        && typeof product.price === 'string')) {
+    throw new Error('Product service returned an unexpected response.');
+  }
+
+  const products = payload.products.map((product) => ({
+    id: product.id,
+    name: product.name,
+    price: product.price
+  }));
+
+  return {
+    content: [
+      { type: 'text', text: `Found ${products.length} matching products.` }
+    ],
+    structuredContent: {
+      products,
+      total: products.length
+    }
+  };
+};
+```
+
+Do not put API credentials in source code, action metadata, widget JavaScript, logs, or user-facing errors.
+
+For production code, validate the complete upstream response before mapping approved fields into `structuredContent`.
+
+## Add handler tests
+
+Create the matching test:
+
+```text
+test/
+└── actions/
+    └── search-products.test.js
+```
+
+Test at least:
+
+- Valid input.
+- Missing or invalid input.
+- Empty results.
+- API timeout or failure.
+- Malformed API data.
+- The `structuredContent` shape expected by the widget.
+
+Run:
+
+```bash
+npm test
+```
+
+For project layout and local MCP testing, see [Local handler development and testing](/help/reference/development.md).
+
+## Test the action locally
+
+Run:
+
+```bash
+npm run dev:local
+```
+
+Without a local `actions.json`, the server discovers the handler with minimal metadata and no input-schema validation.
+
+Use MCP Inspector or `curl` to:
+
+1. List the registered actions.
+2. Call the new action with representative arguments.
+3. Verify `content` and `structuredContent`.
+4. Test invalid and empty requests.
+
+## Connect and test the widget
+
+If the action has a widget:
+
+1. Make the widget read the handler's `structuredContent`.
+2. Render external values with safe DOM APIs such as `textContent`.
+3. Add loading, empty, and error states.
+4. Preview the EDS page locally.
+5. Verify CSP, CORS, and widget URLs.
+
+See [Bring your own EDS project](/help/guides/bring-your-own-eds.md).
+
+## Deploy and test
+
+1. Commit and push the handler and widget changes.
+2. [Deploy the app](/help/guides/deploy-your-app.md) to Stage.
+3. [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+4. Verify prompts that should and should not invoke the action.
+5. After Stage succeeds, deploy to Production.
+
+If metadata exists without a matching handler, deployment registers the action with a default stub. Add the handler before making the action available to users.
 - [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md)

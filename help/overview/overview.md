@@ -112,7 +112,7 @@ To verify repository creation access, open [github.com/new](https://github.com/n
 
 ![GitHub — select a repository owner](/help/assets/overview/github-repo-owner-dropdown.png)
 
-For organization-owned repositories, an organization administrator might need to approve the [!DNL GitHub] Apps. Grant each app access only to the repositories used by the LLM App.
+For organization-owned repositories, an organization administrator might need to approve the [!DNL GitHub] Apps.
 
 >[!NOTE]
 >

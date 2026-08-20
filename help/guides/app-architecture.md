@@ -13,15 +13,11 @@ description: A closer look at how the pieces you own — action metadata, handle
 
 ## In one sentence
 
-An **LLM App** is a set of **Actions** (each one a tool exposed over the **Model
-Context Protocol**, or **MCP**) that you publish to a single endpoint. A chat host
-like [!DNL ChatGPT] discovers those tools, calls them mid-conversation, and renders
-an **interactive widget** with the result — right inside the chat.
+An **LLM App** is a set of **Actions** (each one a tool exposed over the **Model Context Protocol**, or **MCP**) that you publish to a single endpoint. A chat host like [!DNL ChatGPT] discovers those tools, calls them mid-conversation, and renders an **interactive widget** with the result — right inside the chat.
 
 ## The whole wiring, build → run
 
-**Diagram 1 — build time.** You own three separate surfaces; the platform fuses
-them into one deployable app.
+**Diagram 1 — build time.** You own three separate surfaces; the platform fuses them into one deployable app.
 
 ```
 ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
@@ -53,25 +49,11 @@ them into one deployable app.
                  └─────────────────────────────────────────┘
 ```
 
-- **LLM Apps UI** — where you create, edit, and manage each Action's definition:
-  its **code identifier** (a fixed slug you set once here, e.g. `my_action`, that
-  ties this same Action together across the UI, the handler, and the widget),
-  description, input schema, widget choice, and CSP/visibility flags. No code.
-- **Action Handler repo** — the server-side repo (scaffolded from our boilerplate)
-  where you write the business logic. Every handler function returns two things:
-  `content` (plain text the *LLM* reads) and `structuredContent` (the data object
-  the *widget* reads).
-- **Widget repo** — the EDS repo where each widget lives as a block and gets
-  published to a public `*.aem.page` URL. Each block uses
-  [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk), the
-  bridge between the widget and the host/server. It implements the **MCP Apps
-  specification** — the underlying protocol — behind a simple API, and it
-  abstracts away the LLM host itself, so the same widget works unmodified in
-  [!DNL ChatGPT], [!DNL Claude], Gemini, or any other MCP host.
+- **LLM Apps UI** — where you create, edit, and manage each Action's definition: its **code identifier** (a fixed slug you set once here, e.g. `my_action`, that ties this same Action together across the UI, the handler, and the widget), description, input schema, widget choice, and CSP/visibility flags. No code.
+- **Action Handler repo** — the server-side repo (scaffolded from our boilerplate) where you write the business logic. Every handler function returns two things: `content` (plain text the *LLM* reads) and `structuredContent` (the data object the *widget* reads).
+- **Widget repo** — the EDS repo where each widget lives as a block and gets published to a public `*.aem.page` URL. Each block uses [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk), the bridge between the widget and the host/server. It implements the **MCP Apps specification** — the underlying protocol — behind a simple API, and it abstracts away the LLM host itself, so the same widget works unmodified in [!DNL ChatGPT], [!DNL Claude], Gemini, or any other MCP host.
 
-**Diagram 2 — runtime.** What happens on every message the user sends, once
-that one server is live. Shown with [!DNL ChatGPT] as the example host — the
-same sequence plays out for any MCP host, such as [!DNL Claude].
+**Diagram 2 — runtime.** What happens on every message the user sends, once that one server is live. Shown with [!DNL ChatGPT] as the example host — the same sequence plays out for any MCP host, such as [!DNL Claude].
 
 ```
 ┌── ChatGPT  (the MCP host) ──────────────────────────────────────────────┐

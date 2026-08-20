@@ -54,9 +54,7 @@ The endpoint exposed after deployment. A supported LLM platform connects to this
 
 ## How it works
 
-At a high level, three things happen: you tell [!DNL LLM Apps] what your brand
-offers, it turns that into something an AI assistant can act on, and your
-customer gets a real answer — right inside the chat.
+At a high level, three things happen: you tell [!DNL LLM Apps] what your brand offers, it turns that into something an AI assistant can act on, and your customer gets a real answer — right inside the chat.
 
 ```
 ┌────────────────────┐          ┌────────────────────┐          ┌────────────────────┐
@@ -68,8 +66,7 @@ customer gets a real answer — right inside the chat.
 └────────────────────┘          └────────────────────┘          └────────────────────┘
 ```
 
-Want the technical detail — what you build, and how the pieces fit together?
-See [How an app is wired together](/help/overview/app-architecture.md).
+Want the technical detail — what you build, and how the pieces fit together? See [How an app is wired together](/help/guides/app-architecture.md).
 
 ## Requirements {#requirements}
 

@@ -7,9 +7,9 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
 # [!DNL LLM Apps] Guide {#using}
 
 + [Overview](/help/overview/overview.md)
-+ [How an App is Wired Together](/help/overview/app-architecture.md)
 + Build and launch your first app {#build-first-app}
   + [Create Your First App Automatically](/help/guides/create-app.md)
+  + [How an App is Wired Together](/help/guides/app-architecture.md)
 + Customize the generated app {#customize-generated-app}
   + [Customize a Generated Handler](/help/guides/customize-handler.md)
   + [Customize a Generated Widget](/help/guides/widgets.md)

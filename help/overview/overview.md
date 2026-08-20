@@ -69,7 +69,7 @@ customer gets a real answer — right inside the chat.
 ```
 
 Want the technical detail — what you build, and how the pieces fit together?
-See [How an app is wired together](/help/overview/app-architecture.md).
+See [How an app is wired together](/help/guides/app-architecture.md).
 
 ## Requirements {#requirements}
 

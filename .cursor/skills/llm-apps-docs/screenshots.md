@@ -95,7 +95,7 @@ When the user asks to update documentation from a capture folder:
    - sensitive information;
    - Production behavior that conflicts with the docs.
 6. Do not edit source captures.
-7. For each accepted image, create a sanitized copy with the stable manifest filename under `help/assets/guide-onboarding-agent/`.
+7. For each accepted image, create a sanitized copy with the stable manifest filename under the output directory its manifest section declares.
 8. Crop only when surrounding UI adds no useful context.
 9. Mask sensitive values. If safe masking is not possible, ask for a recapture.
 10. Update the article and alt text to match the captured workflow.

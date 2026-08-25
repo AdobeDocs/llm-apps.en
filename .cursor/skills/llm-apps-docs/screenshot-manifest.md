@@ -1,12 +1,16 @@
-# Onboarding screenshot manifest
+# Screenshot manifest
 
 Capture inbox: `docs-captures/<YYYY-MM-DD>/`
-
-Output directory: `help/assets/guide-onboarding-agent/`
 
 Capture only checkpoints that materially help the user make a decision or verify state.
 
 Source filenames do not need to match final filenames. The skill maps screenshots by visible UI state, preserves the raw files, and creates sanitized copies using the names below.
+
+Each guide below declares its own output directory. Use the one for the section the capture belongs to.
+
+# Onboarding guide
+
+Output directory: `help/assets/guide-onboarding-agent/`
 
 ## Required captures
 
@@ -116,3 +120,91 @@ Add a capture only when prose cannot explain the decision clearly:
 - Plugin icon upload.
 
 Do not add screenshots for static field lists that are already clear in prose.
+
+# Authentication guide
+
+Output directory: `help/assets/guide-authentication/`
+
+Referenced by [authentication.md](../../../help/guides/authentication.md).
+
+The **[!UICONTROL Copy the resource identifier]** step reuses the onboarding guide's
+`app-mcp-url.png`. Do not capture it again.
+
+Every capture in this section shows security configuration. Mask before saving:
+
+- The **[!UICONTROL Issuer]** URL, and any hostname that identifies the identity provider or its vendor.
+- The MCP server URL, in full, wherever it appears.
+- Tenant, client, and organization identifiers.
+- Account name, avatar, and email.
+
+Use neutral placeholder values where a field must stay legible — for example an issuer of
+`https://auth.example.com`. Scope names should read as generic examples such as `orders:read`.
+
+## Required captures
+
+### `auth-core-settings.png`
+
+- State: **[!UICONTROL Settings]** > **[!UICONTROL Authentication]** with **[!UICONTROL Enable authentication]** on and **[!UICONTROL Core settings]** filled in.
+- Include: the **[!UICONTROL Workspace]** picker showing **[!UICONTROL Stage]**, **[!UICONTROL Enable authentication]** in its on state, **[!UICONTROL Issuer]**, and **[!UICONTROL Scopes supported]** holding at least two scopes.
+- Include the collapsed **[!UICONTROL Advanced settings]** control, so the reader can see that **[!UICONTROL JWKS URI]** is optional and where it lives.
+- Mask: the issuer hostname.
+- Alt text: `Authentication — enable authentication and complete the core settings`
+
+Captured 2026-08-25. Cropped to drop the empty canvas; no masking needed, because
+**[!UICONTROL Issuer]** was set to `https://auth.example.com` in the product before the
+capture. Prefer that to editing the image afterwards. **[!UICONTROL Scopes supported]** holds
+one scope (`read:all`); two would illustrate the field better but this is not worth a
+re-capture on its own.
+
+### `auth-per-action.png`
+
+- State: **[!UICONTROL Per-action configuration]** after enabling authentication, with the modes deliberately mixed.
+- Include: at least three actions, one per mode — **[!UICONTROL None]**, **[!UICONTROL Required]**, and **[!UICONTROL Optional]** — and the **[!UICONTROL Scopes]** column populated on the gated ones.
+- Include: **[!UICONTROL Require auth on all actions]**, ideally in its indeterminate state, which is what a mixed configuration produces.
+- Use only fixture action names.
+- Alt text: `Authentication — set an auth mode and scopes for each action`
+
+Captured 2026-08-25. Cropped only, nothing to mask. Shows all three modes, a populated
+**[!UICONTROL Scopes]** cell, and **[!UICONTROL Require auth on all actions]** in its
+indeterminate state, with `Test Action 1/2/3` as fixture names.
+
+Crop **inside** the settings panel's own container border — a full-height 1px rule sits at each
+side of the capture, and leaving either one in frame reads as a stray line down the edge of the
+image.
+
+The product's own warning about [!DNL Claude] applying authentication per connector was
+**not observed on this tab across two capture rounds**, so it is not required here. The
+guide states that behavior in prose instead. If the warning does exist in a later build,
+capture it as `auth-claude-warning.png` and add an entry.
+
+### `chatgpt-authentication-mode.png`
+
+- State: the **[!UICONTROL New Plugin]** dialog with the **[!UICONTROL Authentication]** dropdown open.
+- Include: all three values — **[!UICONTROL No Auth]**, **[!UICONTROL Mixed]**, and **[!UICONTROL OAuth]** — so the mapping table in the guide can be checked against the real control.
+- Mask: the MCP server URL, and any connector identifier in the browser URL.
+- Alt text: `ChatGPT — select the authentication mode for the plugin`
+
+Frame it the same way as the onboarding guide's `chatgpt-new-plugin.png`: the dialog card with
+a margin of the page still visible around it, roughly 40px left and top. Do not crop flush to
+the card.
+
+Captured 2026-08-25, light mode, to match every other capture in the documentation. The
+dropdown occludes the **[!UICONTROL Server URL]** field, so the MCP URL is not legible — but
+its translucent material let a blurred image of that field's contents bleed through beside the
+options. The three unhighlighted rows were repainted with the panel fill and their labels
+re-rendered, which removes it. Verify by sampling, not by eye: the bleed is faint enough to
+miss and it is the MCP server URL.
+
+Note the live control offers **four** values — **[!UICONTROL OAuth]**, **[!UICONTROL Access
+token / API key]**, **[!UICONTROL No Auth]**, and **[!UICONTROL Mixed]**. The guide's mapping
+table covers only the three that an app's auth modes can map to, which is correct, but do not
+describe the dropdown as having three options.
+
+## Optional captures
+
+Add only if the prose proves insufficient:
+
+- `auth-scope-blocked.png` — **[!UICONTROL Save]** blocked because an action requires a scope missing from **[!UICONTROL Scopes supported]**. Useful for the troubleshooting entry.
+- The mid-conversation sign-in prompt an **[!UICONTROL Optional]** action raises. Platform-owned UI that changes often, and it is described in prose already.
+
+Do not capture the identity provider's own sign-in page. It identifies the vendor, which this documentation does not name.

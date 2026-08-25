@@ -48,6 +48,11 @@ In [!DNL LLM Apps]:
    - **[!UICONTROL Description]** — optional.
    - **[!UICONTROL Connection]** — select **[!UICONTROL Server URL]** and paste the MCP server URL.
    - **[!UICONTROL Authentication]** — select **[!UICONTROL No Auth]**.
+
+   >[!NOTE]
+   >
+   >**[!UICONTROL No Auth]** applies while every action on the app is public. If you have turned on end-user authentication, select **[!UICONTROL OAuth]** when every action is set to **[!UICONTROL Required]**, and **[!UICONTROL Mixed]** for any other combination — see [Authenticate end users with your own identity provider](/help/guides/authentication.md).
+
 4. Select **[!UICONTROL I understand and want to continue]**.
 5. Select **[!UICONTROL Create]**.
 

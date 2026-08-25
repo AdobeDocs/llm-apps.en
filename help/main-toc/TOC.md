@@ -17,6 +17,8 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
   + [Create an Action from Scratch](/help/guides/create-action.md)
 + Connect an existing EDS project {#connect-existing-eds}
   + [Bring Your Own EDS Project](/help/guides/bring-your-own-eds.md)
++ Authenticate end users {#authenticate-end-users}
+  + [Authenticate End Users with Your Own Identity Provider](/help/guides/authentication.md)
 + Deploy and test {#deploy-and-test}
   + [Deploy Your App](/help/guides/deploy-your-app.md)
   + [Test Your LLM App as a ChatGPT Plugin](/help/guides/test-in-chatgpt.md)
@@ -24,4 +26,5 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
 + Reference {#reference}
   + [Local Handler Development and Testing](/help/reference/development.md)
   + [Action and Widget Fields](/help/reference/reference-docs.md)
+  + [Authentication Reference](/help/reference/authentication-reference.md)
   + [Troubleshooting](/help/reference/troubleshooting.md)

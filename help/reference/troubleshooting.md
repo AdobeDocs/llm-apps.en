@@ -53,6 +53,29 @@ Do not log complete `bridge.toolResult` values when they can contain personal or
 | Deployment succeeds but changes are missing | Confirm the expected commit was pushed and redeploy to the same environment |
 | Action remains **Not deployed** | Deploy again after reviewing the action or changing its metadata |
 
+## Authentication {#authentication}
+
+Applies when **[!UICONTROL Enable authentication]** is on. See [Authenticate end users with your own identity provider](/help/guides/authentication.md).
+
+| Symptom | What to try |
+|---------|-------------|
+| Actions are still public after saving the settings | Deploy the app again to that environment. Authentication changes take effect on the next deploy |
+| Settings look wrong after switching environments | Confirm the **[!UICONTROL Workspace]** picker shows the environment you intended. **[!UICONTROL Stage]** and **[!UICONTROL Production]** are configured independently |
+| Sign-in does not start | Confirm the app has been deployed since you enabled authentication, and that the action you are calling is set to **[!UICONTROL Required]**. An **[!UICONTROL Optional]** action only prompts when its handler asks for sign-in |
+| The platform sends the user to the wrong sign-in page | Verify **[!UICONTROL Issuer]** exactly matches your identity provider's issuer URL, and that it is reachable over public HTTPS |
+| Sign-in succeeds but every call is still rejected | Confirm your identity provider issues tokens whose audience is the app's MCP server URL for that environment, and that the token is a JWT signed with an asymmetric algorithm. See [Token requirements](/help/reference/authentication-reference.md#token-requirements) |
+| The identity provider never receives any traffic | Your provider's discovery, authorization, and token endpoints must be reachable over public HTTPS. Check for a firewall, WAF, or IP allowlist in front of it — your app can be reachable while your provider is not |
+| The identity provider refuses to issue a token for the requested audience | Some providers only issue tokens for a resource that is registered with them. Confirm the app's MCP server URL is registered as a resource identifier in your identity provider |
+| A newly added scope is not requested at sign-in | LLM platforms cache the app's published metadata for a few minutes. Wait, then retry the sign-in |
+| The user is asked to sign in again for a scope | The action requires a scope the token does not carry. Add the scope to the client's grant in your identity provider, or remove it from the action |
+| The user is asked to sign in over and over, in a loop | An action is challenging on every call. A handler that returns `extra.challengeAuth()` without first checking whether the caller is already authenticated can never be satisfied, because signing in again produces the same challenge. Challenge only when the identity the action needs is missing |
+| The sign-in is rejected before the user reaches your identity provider | The redirect URI the LLM platform sent is not registered with your authorization server. Some platforms issue a different one for each connector, so register the value shown on the connector setup screen |
+| Save is blocked with an unsupported scope message | Add the scope to **[!UICONTROL Scopes supported]**, or remove it from the action that requires it |
+| An action set to **[!UICONTROL None]** still prompts for sign-in | Expected on [!DNL Claude], which authenticates per connector rather than per action. |
+| The app prompts for sign-in even though every action is **[!UICONTROL None]** | Turn **[!UICONTROL Enable authentication]** off and deploy. While it is on, the app advertises an authorization server even when no action is gated |
+
+Do not paste access tokens, claim sets, or identity provider client secrets into a support request.
+
 ## ChatGPT plugins
 
 | Symptom | What to try |

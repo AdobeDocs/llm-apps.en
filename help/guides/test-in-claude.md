@@ -15,6 +15,8 @@ After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL 
 
 This is the final verification step after building, customizing, or extending an app.
 
+This guide assumes the app's actions are public. If the app has end-user authentication enabled, [!DNL Claude] asks you to sign in with the app's identity provider before you can use the connector, and no tools are listed until you do. See [Authenticate end users with your own identity provider](/help/guides/authentication.md).
+
 ## Plan requirements
 
 Custom connectors using remote MCP are available on [!DNL Claude], [!DNL Claude] Desktop, and Cowork for Free, Pro, Max, Team, and Enterprise plans. Free plan accounts are limited to one custom connector. For Team and Enterprise organizations, an Owner or Primary Owner must enable connectors before other members can use them.

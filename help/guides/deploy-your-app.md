@@ -21,6 +21,8 @@ Open the App Detail page and select **[!UICONTROL Deploy]**.
 
 Select the target environment, then select **[!UICONTROL Deploy]**.
 
+If your handlers use [app variables](/help/guides/app-variables.md), configure them for the target environment before deploying. Added, updated, or deleted variables take effect on this deployment; Stage and Production have independent values.
+
 ![Deploy — select the target environment](/help/assets/guide-onboarding-agent/deploy-stage.png)
 
 The deployment runs four steps:
@@ -59,4 +61,3 @@ latest deployment succeeded.
 
 - [Test the deployed app as a ChatGPT plugin](/help/guides/test-in-chatgpt.md).
 - [Test the deployed app as a Claude connector](/help/guides/test-in-claude.md).
-

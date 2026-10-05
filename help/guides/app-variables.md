@@ -15,13 +15,11 @@ Use variables and secrets to configure your app without hardcoding values in its
 
 Variables hold non-sensitive settings. Secrets are intended for sensitive values such as API keys and access tokens.
 
-Configuration is scoped to **[!UICONTROL Stage]** or **[!UICONTROL Production]**. Changes take effect the next time you deploy the app to that environment.
-
 >[!IMPORTANT]
 >
 >Currently, **only variables** are supported. Secret support is planned for a future release. Until then, **DO NOT store** passwords, API keys, access tokens, or other sensitive information **in variables**: their values are visible and copyable in the settings table.
 
-**Journey:** Add a variable → read it in your handler → deploy → test.
+**Journey:** Add a variable or secret → read it in your handler → deploy → test.
 
 ## Before you begin {#before-you-begin}
 
@@ -42,27 +40,46 @@ If the version is earlier than 1.1.0, upgrade it, then commit and push `package.
 npm install @adobe/llm-apps-runtime@latest
 ```
 
-This guide uses a variable named `GREETING_PREFIX` with the value `Hello` as a non-sensitive example. Adding a variable does not change an action automatically: the handler must read it.
+## Manage variables {#manage-variables}
 
-## Step 1: Add a variable in the UI {#add-a-variable}
+Each environment, **[!UICONTROL Stage]** or **[!UICONTROL Production]**, has its own variables, so check **[!UICONTROL Workspace]** before you add, update, or delete one. Changes take effect the next time you deploy the app to that environment.
+
+### Add a variable to your app {#add-variable-to-app}
+
+This guide uses a variable named `GREETING_PREFIX` with the value `Good day` as a non-sensitive example, overriding the handler's default greeting of `Hello`. Adding a variable does not change an action automatically: the handler must read it.
+
+#### Step 1: Add a variable in the UI {#add-a-variable}
 
 1. Open your app and select **[!UICONTROL Settings]** in the left navigation.
 2. Open the **[!UICONTROL Variables & Secrets]** tab.
+
+
+
 3. In **[!UICONTROL Workspace]**, select **[!UICONTROL Stage]** or **[!UICONTROL Production]**.
 4. Select **[!UICONTROL Add]**.
+
+   ![Variables & Secrets — empty Stage workspace with the Add button](/help/assets/guide-app-variables/variables-empty.png)
+
 5. In the dialog, enter:
    - **[!UICONTROL Name]**: `GREETING_PREFIX`.
    - **[!UICONTROL Type]**: leave **[!UICONTROL Variable]** selected.
-   - **[!UICONTROL Value]**: `Hello`.
+   - **[!UICONTROL Value]**: `Good day`.
+
+   ![Add Variable or Secret — GREETING_PREFIX set to Good day](/help/assets/guide-app-variables/add-variable-dialog.png)
+
 6. Select **[!UICONTROL Add]** to save.
 
 The variable appears in the table with its **[!UICONTROL Name]**, **[!UICONTROL Type]**, **[!UICONTROL Value]**, and **[!UICONTROL Last updated]** date. Use the copy control beside the value if you need to copy it.
+
+![Variables & Secrets — GREETING_PREFIX saved in the Stage workspace](/help/assets/guide-app-variables/variable-added.png)
+
+
 
 >[!IMPORTANT]
 >
 >Saving adds the variable to the selected environment's configuration. It does not update the deployed app until you deploy again.
 
-## Step 2: Read the variable in your handler {#use-a-variable}
+#### Step 2: Read the variable in your handler {#use-a-variable}
 
 In your handler repository, open `actions/<action-name>/index.js`. Make sure the handler accepts a second argument, `extra`, and read the variable with `getVariable`:
 
@@ -78,7 +95,7 @@ module.exports = async ({ name = 'there' } = {}, extra) => {
 };
 ```
 
-With the value `Hello`, a call with `name` set to `Ada` returns `Hello, Ada!`. If you later change the value to `Welcome`, the greeting changes after you redeploy, without another handler edit.
+With the value `Good day`, a call with `name` set to `Ada` returns `Good day, Ada!` instead of the default `Hello, Ada!`. If you later change the value to `Howdy`, the greeting changes after you redeploy, without another handler edit.
 
 The name in your code must match the name in the UI exactly. If the variable is not set, `getVariable` returns `undefined`. Decide whether your action can use a suitable default, as in the example, or should return a clear error because it requires the setting.
 
@@ -88,11 +105,11 @@ The name in your code must match the name in the UI exactly. If the variable is 
 
 When your handler changes are ready, commit and push them to your app's handler repository. The next deployment uses the latest pushed code. To learn more about editing handlers, see [Customize a generated handler](/help/guides/customize-handler.md).
 
-## Step 3: Deploy and test {#deploy-and-verify}
+#### Step 3: Deploy and test {#deploy-and-verify}
 
 1. [Deploy your app](/help/guides/deploy-your-app.md) to the same environment you selected in **[!UICONTROL Workspace]**.
-2. Call the action from a supported LLM platform. See [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) or [Test the Claude connector](/help/guides/test-in-claude.md).
-3. Confirm the response uses your value, for example `Hello, Ada!`.
+2. Call the action from a supported LLM platform with `name` set to `Ada`. See [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) or [Test the Claude connector](/help/guides/test-in-claude.md).
+3. Confirm the response is `Good day, Ada!`. This confirms that the handler reads your configured variable and overrides its default greeting.
 
 >[!NOTE]
 >
@@ -106,24 +123,26 @@ To configure the other environment, select it in **[!UICONTROL Workspace]**, rep
 >
 >`node server/local.js --param 'LLMA_VARIABLE_NAMES=["GREETING_PREFIX"]' --param GREETING_PREFIX=Howdy`
 
-## Update or delete a variable {#update-or-delete}
-
-Always check **[!UICONTROL Workspace]** before making a change.
-
-### Update a value
+### Update a variable {#update-or-delete}
 
 1. Select the edit control on the variable's row.
 2. Review the variable's **[!UICONTROL Current value]** and enter a **[!UICONTROL New value]**.
+
+   ![Update GREETING_PREFIX — change the value from Good day to Howdy](/help/assets/guide-app-variables/update-variable-dialog.png)
+
 3. Select **[!UICONTROL Update]**.
 4. Deploy the app again to the same environment and verify the changed behavior.
 
 Updating changes only the value. Variables cannot be renamed; to use a different name, delete the existing variable and add a new one, then update your handler to read the new name.
 
-### Delete a variable
+### Delete a variable {#delete-a-variable}
 
 1. Check whether any action still requires the variable. If necessary, update and push the handler first.
 2. Select the delete control on the variable's row. To delete several entries, select their checkboxes and choose **[!UICONTROL Delete]**.
 3. Review the names in the confirmation dialog, then select **[!UICONTROL Delete]**.
+
+   ![Delete GREETING_PREFIX — confirm the permanent deletion](/help/assets/guide-app-variables/delete-variable-dialog.png)
+
 4. Deploy the app again to the same environment.
 
 >[!IMPORTANT]

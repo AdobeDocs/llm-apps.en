@@ -9,7 +9,7 @@ description: Understand the Adobe LLM Apps handler contract, replace generated s
 >
 >[!DNL Adobe LLM Apps] is currently in Beta.
 >
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to `llm-apps-beta@adobe.com`.
 
 The platform creates a working handler for every generated action. The handler initially returns sample data so you can test the complete experience.
 

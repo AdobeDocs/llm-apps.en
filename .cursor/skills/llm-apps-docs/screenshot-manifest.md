@@ -208,3 +208,51 @@ Add only if the prose proves insufficient:
 - The mid-conversation sign-in prompt an **[!UICONTROL Optional]** action raises. Platform-owned UI that changes often, and it is described in prose already.
 
 Do not capture the identity provider's own sign-in page. It identifies the vendor, which this documentation does not name.
+
+# App variables guide
+
+Output directory: `help/assets/guide-app-variables/`
+
+Referenced by [app-variables.md](../../../help/guides/app-variables.md).
+
+Use the fixture variable `GREETING_PREFIX` with the value `Good day`, in the **[!UICONTROL Stage]** workspace. Variable values are visible in the table, so never capture a real setting.
+
+## Required captures
+
+### `variables-empty.png`
+
+- State: **[!UICONTROL Settings]** > **[!UICONTROL Variables & Secrets]** with no variables in **[!UICONTROL Stage]**.
+- Include: the settings navigation, the **[!UICONTROL Workspace]** picker, and **[!UICONTROL Add]**.
+- Alt text: `Variables & Secrets — empty Stage workspace with the Add button`
+
+Captured 2026-10-05. Cropped to drop the empty canvas; nothing to mask.
+
+### `add-variable-dialog.png`
+
+- State: **[!UICONTROL Add Variable or Secret]** dialog filled in, before saving.
+- Include: the *Secrets aren't supported yet* notice, **[!UICONTROL Name]** `GREETING_PREFIX`, **[!UICONTROL Type]** **[!UICONTROL Variable]**, and **[!UICONTROL Value]** `Good day`.
+- Alt text: `Add Variable or Secret — GREETING_PREFIX set to Good day`
+
+Captured 2026-10-05. Cropped below the dialog; nothing to mask.
+
+### `variable-added.png`
+
+- State: the variables table after saving, with one `GREETING_PREFIX` row.
+- Include: **[!UICONTROL Name]**, **[!UICONTROL Type]**, **[!UICONTROL Value]**, **[!UICONTROL Last updated]**, and the copy, edit, and delete controls.
+- Alt text: `Variables & Secrets — GREETING_PREFIX saved in the Stage workspace`
+
+Captured 2026-10-05. Cropped to drop the empty canvas; nothing to mask.
+
+### `update-variable-dialog.png`
+
+- State: **[!UICONTROL Update GREETING_PREFIX]** dialog with **[!UICONTROL Current value]** `Good day` and **[!UICONTROL New value]** `Howdy`.
+- Alt text: `Update GREETING_PREFIX — change the value from Good day to Howdy`
+
+Captured 2026-10-05. Cropped the clipped page title and the empty overlay below the dialog; the text caret after `Howdy` was painted out. Nothing to mask.
+
+### `delete-variable-dialog.png`
+
+- State: **[!UICONTROL Delete GREETING_PREFIX?]** confirmation dialog.
+- Alt text: `Delete GREETING_PREFIX — confirm the permanent deletion`
+
+Captured 2026-10-05. Cropped the empty overlay below the dialog; nothing to mask.

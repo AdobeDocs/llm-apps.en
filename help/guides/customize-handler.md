@@ -212,6 +212,8 @@ module.exports = async ({ query = '' } = {}) => {
 
 Keep protected network access in the handler. Never put API credentials in widget JavaScript or source control.
 
+For non-sensitive settings your handler needs, such as a service URL, see [Configure app variables and secrets](/help/guides/app-variables.md). Variables are configured per environment and take effect on the next deployment. Secret support is not yet available; do not use variables to store API credentials.
+
 ## Handle expected states
 
 Preserve a predictable output shape for every result.

@@ -13,6 +13,7 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
 + Customize the generated app {#customize-generated-app}
   + [Customize a Generated Handler](/help/guides/customize-handler.md)
   + [Customize a Generated Widget](/help/guides/widgets.md)
+  + [Configure App Variables and Secrets](/help/guides/app-variables.md)
 + Add a new action {#add-new-action}
   + [Create an Action from Scratch](/help/guides/create-action.md)
 + Connect an existing EDS project {#connect-existing-eds}

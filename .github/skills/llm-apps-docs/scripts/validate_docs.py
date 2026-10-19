@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate local article links, assets, frontmatter, and TOC coverage."""
+"""Validate article links, assets, frontmatter, and TOC coverage from the Copilot skill."""
 
 from __future__ import annotations
 

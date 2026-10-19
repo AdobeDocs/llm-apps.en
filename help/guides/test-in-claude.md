@@ -13,13 +13,13 @@ description: Create a Claude connector from your Adobe LLM Apps MCP server URL a
 
 After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL Claude] as a custom connector, then test the generated actions and widgets.
 
-**In this guide:** You'll add your deployed app as a [!DNL Claude] connector, choose the appropriate sign-in behavior, and test its actions and widgets in a conversation.
+**In this guide:** Learn how to add your deployed app as a [!DNL Claude] connector, choose its sign-in behavior, and test its actions and widgets in a conversation.
 
-For an app with both public and protected actions, [!DNL Claude] can defer sign-in until a protected action is called. An app whose actions all require authentication needs sign-in before use. See [Authenticate end users with your own identity provider](/help/guides/authentication.md).
+For an app with public and protected actions, [!DNL Claude] supports deferred sign-in until it calls a protected action. An app whose actions all require authentication needs sign-in before use. See [Authenticate end users with your own identity provider](/help/guides/authentication.md).
 
 ## Plan requirements
 
-Custom connectors using remote MCP are available for Free, Pro, Max, Team, and Enterprise plans. Free accounts are limited to one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it; Enterprise custom roles may also grant that permission.
+Custom connectors using remote MCP are available for Free, Pro, Max, Team, and Enterprise plans. Free accounts support one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it. Enterprise custom roles may also grant that permission.
 
 See [Claude's current custom connector instructions](https://claude.com/docs/connectors/custom/add-unlisted) for plan and organization controls. The remote MCP endpoint must be reachable from Claude's infrastructure, not just from your local browser.
 
@@ -39,7 +39,7 @@ In [!DNL LLM Apps]:
 4. If the dialog has multiple steps, select **[!UICONTROL Continue]** and review the detected authentication settings:
    - **[!UICONTROL No sign-in]** for a public app with authentication disabled.
    - **[!UICONTROL Sign in when needed]** for an app with public and protected actions.
-   - **[!UICONTROL Sign in now]** when users should sign in before using the connector.
+   - **[!UICONTROL Sign in now]** to request sign-in before connector use.
 5. For OAuth, choose a client identity method supported by your identity provider. If you use a pre-registered client, enter its details only in the connector's OAuth settings, not in the URL or action metadata.
 6. Select **[!UICONTROL Add]**. For an organization connector, each member then selects **[!UICONTROL Connect]** from their own connector list.
 
@@ -47,11 +47,11 @@ Some accounts show a single-screen dialog with **[!UICONTROL Advanced settings]*
 
 >[!NOTE]
 >
->Only use connectors from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.
+>Use only connectors from developers you trust. Anthropic does not control which tools developers make available or guarantee that those tools work as intended or remain unchanged.
 
 ## Allow the generated tools
 
-Each generated action is listed under **[!UICONTROL Tool permissions]** on the connector page. By default, new tools are set to **[!UICONTROL Needs approval]**, which prompts you to approve every call during testing.
+[!DNL Claude] lists each generated action under **[!UICONTROL Tool permissions]** on the connector page. New tools default to **[!UICONTROL Needs approval]**, prompting you to approve every call during testing.
 
 Keep approval prompts enabled for actions that change data or perform sensitive operations. Use **[!UICONTROL Always allow]** only for specific trusted, low-risk actions when appropriate for your test.
 
@@ -59,7 +59,6 @@ Keep approval prompts enabled for actions that change data or perform sensitive 
 
 1. Start a new chat.
 2. Select **+** in the message box (or type `/`), hover **[!UICONTROL Connectors]**, and turn on the connector you added for this conversation.
-
 3. Ask a question that matches one of the generated actions. For example: *Show me some coffee.*
 
 Verify that:

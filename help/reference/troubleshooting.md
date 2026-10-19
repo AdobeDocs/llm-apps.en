@@ -11,7 +11,7 @@ description: Resolve common infrastructure, action generation, handler, widget, 
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Start with the symptom you can see. Do not share credentials, tokens, private MCP URLs, or sensitive handler results while troubleshooting.
+Start with the observable symptom. Do not share credentials, tokens, private MCP URLs, or sensitive handler results while troubleshooting.
 
 ## App creation and action generation
 
@@ -23,7 +23,7 @@ Start with the symptom you can see. Do not share credentials, tokens, private MC
 | Action or widget repository validation fails | Use a compatible existing project or an empty repository. Use separate repositories for actions and widgets, then select **Validate repository** again |
 | AEM Code Sync is not detected | Install AEM Code Sync for the widget repository, add yourself as a site administrator on its confirmation page, return to the wizard, and select **Validate AEM Code Sync installation** |
 | Creating the app did not generate actions | App creation only sets up infrastructure. On the app page, select **Build actions automatically**, enter **Your website**, and select **Build my actions**. See [Create actions](/help/guides/creating-actions.md) |
-| Actions are still generating | The UI indicates that generation can take up to 30 minutes. Follow progress on the Actions page; you can leave and return later |
+| Actions are still generating | The UI estimates up to 30 minutes for generation. Follow progress on the Actions page, or leave the page and return later |
 | Action generation reports failure | Confirm the website is public over HTTPS and, for your own repositories, that repository access is still valid. Contact the Beta team with the visible error message if the problem persists |
 
 ## Actions and handlers
@@ -32,7 +32,7 @@ Start with the symptom you can see. Do not share credentials, tokens, private MC
 |---------|-------------|
 | Action is not invoked | Enable the app's plugin or connector in the conversation, confirm **Expose to AI model** and the action's **Enabled** control are on, improve the description, and redeploy metadata changes |
 | Empty or error response | Run `npm test`, then call the handler with MCP Inspector or `curl`. See [Local handler development and testing](/help/reference/development.md) |
-| Handler works locally but not after deployment | Confirm the latest commit was pushed, runtime configuration is present, and the action code identifier matches `actions/<code-identifier>/index.js` |
+| Handler works locally but not after deployment | Check the latest pushed commit, confirm the runtime configuration, and verify that the action code identifier matches `actions/<code-identifier>/index.js` |
 | Generated action cannot be marked as reviewed | Confirm handler and widget generation succeeded. Check the generated pull requests for merge conflicts, reload the action, and select **Mark as reviewed** again |
 
 ## Widgets
@@ -64,14 +64,14 @@ Applies when **[!UICONTROL Enable authentication]** is on. See [Authenticate end
 |---------|-------------|
 | Actions are still public after saving the settings | Deploy the app again to that environment. Authentication changes take effect on the next deploy |
 | Settings look wrong after switching environments | Confirm the **[!UICONTROL Workspace]** picker shows the environment you intended. **[!UICONTROL Stage]** and **[!UICONTROL Production]** are configured independently |
-| Sign-in does not start | Confirm the app has been deployed since you enabled authentication, and that the action you are calling is set to **[!UICONTROL Required]**. An **[!UICONTROL Optional]** action only prompts when its handler asks for sign-in |
+| Sign-in does not start | Confirm that you deployed the app after enabling authentication and that the action uses **[!UICONTROL Required]**. An **[!UICONTROL Optional]** action only prompts when its handler asks for sign-in |
 | The platform sends the user to the wrong sign-in page | Verify **[!UICONTROL Issuer]** exactly matches your identity provider's issuer URL, and that it is reachable over public HTTPS |
 | Sign-in succeeds but every call is still rejected | Confirm your identity provider issues tokens whose audience is the app's MCP server URL for that environment, and that the token is a JWT signed with an asymmetric algorithm. See [Token requirements](/help/reference/authentication-reference.md#token-requirements) |
 | The identity provider never receives any traffic | Your provider's discovery, authorization, and token endpoints must be reachable over public HTTPS. Check for a firewall, WAF, or IP allowlist in front of it — your app can be reachable while your provider is not |
 | The identity provider refuses to issue a token for the requested audience | Some providers only issue tokens for a resource that is registered with them. Confirm the app's MCP server URL is registered as a resource identifier in your identity provider |
 | A newly added scope is not requested at sign-in | LLM platforms cache the app's published metadata for a few minutes. Wait, then retry the sign-in |
 | The user is asked to sign in again for a scope | The action requires a scope the token does not carry. Add the scope to the client's grant in your identity provider, or remove it from the action |
-| The user is asked to sign in over and over, in a loop | An action is challenging on every call. A handler that returns `extra.challengeAuth()` without first checking whether the caller is already authenticated can never be satisfied, because signing in again produces the same challenge. Challenge only when the identity the action needs is missing |
+| The user receives repeated sign-in prompts | A handler that returns `extra.challengeAuth()` on every call without checking the caller's identity requests sign-in again after authentication. Request authentication only when the identity the action needs is missing |
 | The sign-in is rejected before the user reaches your identity provider | The redirect URI the LLM platform sent is not registered with your authorization server. Some platforms issue a different one for each connector, so register the value shown on the connector setup screen |
 | Save is blocked with an unsupported scope message | Add the scope to **[!UICONTROL Scopes supported]**, or remove it from the action that requires it |
 | A public action still prompts for sign-in in [!DNL Claude] | Check that the connector uses **[!UICONTROL Sign in when needed]**, not **[!UICONTROL Sign in now]**. For an older deployed app, update the runtime and redeploy. A mixed app on the current runtime leaves public actions callable anonymously |
@@ -84,7 +84,7 @@ Do not paste access tokens, claim sets, or identity provider client secrets into
 
 | Symptom | What to try |
 |---------|-------------|
-| Plugin does not appear | Open [chatgpt.com/plugins](https://chatgpt.com/plugins), confirm custom MCP servers are permitted by your account/workspace, and install or connect the resulting plugin |
+| Plugin does not appear | Open [chatgpt.com/plugins](https://chatgpt.com/plugins), confirm that your account or workspace allows custom MCP servers, and install or connect the resulting plugin |
 | Plugin creation fails | Copy the full HTTPS MCP server URL again from **Test the app** and choose the authentication method matching the app. Use **No Auth** only for a public app, not as a workaround for failed OAuth |
 | Plugin connects but cannot invoke actions | Confirm the plugin is attached to the chat, the actions are exposed to the model, and the latest version is deployed |
 | Plugin uses the wrong environment | Edit or recreate the plugin with the intended Stage or Production MCP server URL |

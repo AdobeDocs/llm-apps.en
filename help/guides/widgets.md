@@ -13,13 +13,13 @@ description: Understand and customize the Edge Delivery Services widget created 
 
 >[!NOTE]
 >
->This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before customizing a widget.
+>This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) before customizing a widget. These resources cover blocks, the `decorate` function, and the EDS project structure.
 
-After successful generation, the platform provides an EDS widget linked to the action in [!DNL LLM Apps]. It renders representative data for preview and reads the handler result when connected to a supported LLM platform. Review the generated design and behavior before customizing it.
+After successful generation, the platform provides an EDS widget linked to the action in [!DNL LLM Apps]. The widget renders representative data for preview and reads the handler result when connected to a supported LLM platform. Review the generated design and behavior before customizing the widget.
 
 Start by testing the generated widget. Then customize its data contract, interaction, and visual design.
 
-**In this guide:** You'll find the generated widget and adapt it to your action's data and your brand's design. Then you'll preview your changes locally and test them in the deployed app.
+**In this guide:** Learn how to find the generated widget and adapt it to your action's data and your brand's design. Then preview your changes locally and test them in the deployed app.
 
 ## Find the generated widget
 
@@ -38,7 +38,7 @@ blocks/
 
 The slug uses hyphens: an action with code identifier `search_products` uses a block such as `blocks/search-products/`. The generated widget page is typically `/eds-widgets/search-products-demo`; use the actual **[!UICONTROL Widget URL]** in the action metadata.
 
-The platform also configures the widget URLs and supporting SDK files. You do not need to create a second EDS project or re-enter those values to customize a generated widget.
+The platform also configures the widget URLs and supporting SDK files. You do not need to create a second EDS project or re-enter the widget URLs to customize a generated widget.
 
 ## How the LLM Apps SDK connects the widget
 
@@ -58,7 +58,7 @@ export default async function decorate(block, bridge) {
 }
 ```
 
-The embed fetches the widget page's `.plain.html` content and imports its blocks. You do not import the SDK in the block. The `bridge` is provided automatically on this embedded path; normal EDS page loading does not supply it. It lets the widget:
+The embed fetches the widget page's `.plain.html` content and imports its blocks. You do not import the SDK in the block. The embed automatically provides `bridge`; normal EDS page loading does not supply it. The bridge lets the widget:
 
 - Read the handler result with `bridge.toolResult`.
 - Apply host styling with `bridge.applyHostStyles()`.
@@ -95,7 +95,7 @@ export default async function decorate(block, bridge) {
 }
 ```
 
-Here, `PREVIEW_RESULT` is the block's local sample-data object. Current generated widgets use `structuredContent.arguments` and `structuredContent.records`; inspect your generated files for the exact shape. Never replace an empty live result with preview records.
+In this example, `PREVIEW_RESULT` is the block's local sample-data object. Current generated widgets use `structuredContent.arguments` and `structuredContent.records`; inspect your generated files for the exact shape. Never replace an empty live result with preview records.
 
 `bridge.toolResult` resolves with the first result only. Use `bridge.onToolResult(callback)` if a widget remains mounted and must handle later results.
 
@@ -138,7 +138,7 @@ Validate URLs before assigning them to `href` or `src`, and allow only the proto
 
 ## Use the host bridge
 
-The embed passes a bridge to `decorate(block, bridge)`. Guard interactive calls with `bridge?.isConnected` so the block also renders during direct EDS preview. A bridge object can exist in standalone mode without being connected; awaiting `toolResult` in that state never resolves. The LLM Apps preview also sets `bridge.hostContext.preview` so the block can choose sample data.
+The embed passes a bridge to `decorate(block, bridge)`. Guard interactive calls with `bridge?.isConnected` so the block also renders during direct EDS preview. A bridge object can exist in standalone mode without being connected; awaiting `toolResult` in standalone mode never resolves. The LLM Apps preview also sets `bridge.hostContext.preview` to let the block choose sample data.
 
 ### Apply host styles
 
@@ -148,7 +148,7 @@ if (bridge?.isConnected) {
 }
 ```
 
-This applies available host CSS variables and font styles. It is optional: generated widgets can use their own design tokens instead. The embed maintains `.light` and `.dark` classes on its shadow body. Use `bridge.hostContext.theme` and `bridge.onContextChange(callback)` when your block also needs to react to theme changes.
+The method applies available host CSS variables and font styles. Applying host styles is optional: generated widgets can use their own design tokens instead. The embed maintains `.light` and `.dark` classes on its shadow body. Use `bridge.hostContext.theme` and `bridge.onContextChange(callback)` when your block also needs to react to theme changes.
 
 ### Send a follow-up message
 
@@ -158,7 +158,7 @@ if (bridge?.isConnected) {
 }
 ```
 
-Use `sendMessage` when an interaction should continue the conversation.
+Use `sendMessage` to continue the conversation after an interaction.
 
 ### Call an action directly
 
@@ -181,11 +181,11 @@ if (bridge?.isConnected) {
 }
 ```
 
-Call `autoResize` after the initial render so the host can respond to content changes. It returns a cleanup function to stop observation when the widget is removed.
+To let the host respond to content changes, call `autoResize` after the initial render. The method returns a cleanup function that stops observation when the widget is removed.
 
 ## Preview your changes
 
-Generated blocks include sample data for direct preview when the bridge is missing, disconnected, or marked as preview. Keep that fallback separate from live empty and error states.
+Generated blocks include sample data for direct preview when the bridge is missing, disconnected, or marked as preview. Keep the sample-data fallback separate from live empty and error states.
 
 To preview the EDS project locally:
 

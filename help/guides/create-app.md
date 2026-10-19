@@ -11,24 +11,24 @@ description: Create an Adobe LLM App using Adobe managed infrastructure or provi
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Infrastructure is the technical foundation that supports your app: where its code is stored, where its action handlers run, and how its widgets are delivered to users.
+Infrastructure is the technical foundation for your app: the repositories that store its code and the services that run its action handlers and deliver its widgets to users.
 
 As explained in the [overview](/help/overview/overview.md#key-concepts), an **action handler** performs a task, such as finding products, while a **widget** presents the result as an interactive experience in the conversation.
 
-In [!DNL LLM Apps], their source code is stored in two separate [!DNL GitHub] repositories:
+[!DNL LLM Apps] stores handler and widget source code in two separate [!DNL GitHub] repositories:
 
 - **Action repository** — contains the server-side handlers and their tests.
 - **Widget repository** — contains the code and styles for the interactive widgets.
 
 For example, a product-search handler retrieves matching products, and its widget displays them as product cards. The repositories store that code; Adobe I/O Runtime runs the deployed handlers, and Edge Delivery Services serves the widgets.
 
-The setup wizard prepares these repositories and connects the services your app needs. We recommend starting with **Adobe managed infrastructure**, the fastest way to get started. Adobe creates and hosts the repositories for your action handlers and widgets, so you can try the app without setting up repositories yourself.
+The setup wizard prepares these repositories and connects the services your app needs. We recommend starting with **Adobe managed infrastructure**, the fastest way to get started. Adobe creates and hosts the repositories for your action handlers and widgets. You do not need to set up repositories yourself.
 
 Alternatively, provide two empty [!DNL GitHub] repositories in your own account or organization. The platform initializes them with the required project files; you do not need to prepare action or widget code beforehand.
 
-**In this guide:** You'll choose an infrastructure option and follow the wizard to create your app. When setup is complete, continue to [Create actions](/help/guides/creating-actions.md).
+**In this guide:** Learn how to choose an infrastructure option and create your app with the setup wizard. After setup, continue to [Create actions](/help/guides/creating-actions.md).
 
-Creating the app does **not** start action generation. You'll start that separately from the app page.
+Creating the app does **not** start action generation. Start action generation separately from the app page.
 
 ## Open the create-app wizard
 
@@ -43,7 +43,7 @@ The **[!UICONTROL Create your LLM App]** wizard starts with **[!UICONTROL Get st
 | **Adobe managed infrastructure** | **[!UICONTROL Let us handle it]** | Adobe creates and hosts the repositories for a trial setup. Code access is available on request, and you can move to your own repositories later. |
 | **Your own repositories** | **[!UICONTROL I'll set it up myself]** | You provide two empty GitHub repositories and grant access through the wizard. The platform initializes one for action handlers and the other for widgets. |
 
-Both options support automatic action generation later. Choosing your own repositories does not mean you must write the actions manually.
+Both options support automatic action generation later. Neither option requires you to write actions manually.
 
 ## Use Adobe managed infrastructure {#adobe-managed-infrastructure}
 
@@ -68,7 +68,7 @@ Select **[!UICONTROL I'll set it up myself]**, then **[!UICONTROL Next step]**. 
 
 **Get started → Action infrastructure setup → Widget infrastructure setup → App details.**
 
-You need access to the repositories you select and permission to install or configure the required [!DNL GitHub] Apps. For organization-owned repositories, an administrator may need to approve access.
+You need access to the selected repositories and permission to install or configure the required [!DNL GitHub] Apps. For organization-owned repositories, an administrator may need to approve access.
 
 Create two empty repositories: one for action handlers and one for widgets. Do not initialize either with a README, license, or `.gitignore`. The platform adds the required project structure when you validate each repository in the wizard.
 
@@ -76,7 +76,7 @@ If you already have compatible action and EDS projects, you can connect those in
 
 >[!NOTE]
 >
->Repository validation can write the initial project files to an empty repository. Choose repositories intended for this app before selecting **[!UICONTROL Validate repository]**.
+>For an empty repository, validation writes the initial project files. Choose repositories intended for this app before selecting **[!UICONTROL Validate repository]**.
 
 ### Set up the action infrastructure
 
@@ -91,7 +91,7 @@ The action repository contains the server-side handlers and tests that run when 
    - If an organization is already connected, select **[!UICONTROL Connect repository]** and add the repository to that installation.
 4. On [!DNL GitHub], choose **[!UICONTROL Only select repositories]** and grant access only to the repositories used by this app.
 5. Return to the wizard. Under **[!UICONTROL Select repository]**, choose the **[!UICONTROL Organization]** and **[!UICONTROL Repository]**.
-6. Select **[!UICONTROL Validate repository]**. An empty repository is initialized with the Adobe LLM Apps boilerplate; an existing repository must contain a compatible actions project.
+6. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the Adobe LLM Apps boilerplate. An existing repository must contain a compatible actions project.
 7. After validation succeeds, select **[!UICONTROL Next step]**.
 
 ![Action infrastructure setup — choose GitHub and connect an action repository](/help/assets/guide-infrastructure/action-repository.png)
@@ -107,7 +107,7 @@ Widgets are optional visual responses attached to actions, such as product cards
 3. Choose whether you already have a repository. If not, select **[!UICONTROL Create repositories on GitHub]**, create an empty widget repository, and return to the wizard.
 4. Install or configure the Adobe LLM Apps [!DNL GitHub] App for this repository, as you did for the action repository.
 5. Select its **[!UICONTROL Organization]** and **[!UICONTROL Repository]**. Do not select the action repository.
-6. Select **[!UICONTROL Validate repository]**. An empty repository is initialized with the AEM boilerplate; an existing repository must be a compatible EDS project.
+6. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the AEM boilerplate. An existing repository must be a compatible EDS project.
 7. Select **[!UICONTROL Install AEM Code Sync]** and grant AEM Code Sync access to the widget repository.
 8. On the installation confirmation page, use the setup wizard to add yourself as an administrator of the EDS site.
 9. Return to [!DNL LLM Apps] and select **[!UICONTROL Validate AEM Code Sync installation]**.
@@ -115,9 +115,9 @@ Widgets are optional visual responses attached to actions, such as product cards
 
 >[!NOTE]
 >
->**[!UICONTROL Use Cloud Manager Edge Delivery Services]** is marked **[!UICONTROL Coming soon]** and cannot currently be selected. Use the manual widget-repository option.
+>The wizard marks **[!UICONTROL Use Cloud Manager Edge Delivery Services]** as **[!UICONTROL Coming soon]** and does not allow selection. Use the manual widget-repository option.
 
-If AEM Code Sync cannot be detected, confirm that it has access to the selected widget repository and that you added yourself as a site administrator. Then validate again.
+If validation does not detect AEM Code Sync, confirm that AEM Code Sync has access to the selected widget repository and that you added yourself as a site administrator. Then validate again.
 
 ## Enter app details {#app-details}
 
@@ -126,7 +126,7 @@ Both infrastructure options finish with **[!UICONTROL App details]**.
 ![App details — enter an app name, select an AEM program, and choose the analytics data region](/help/assets/guide-infrastructure/app-details.png)
 
 1. Enter the **[!UICONTROL LLM App Name]**. Use a name that identifies the brand or experience, such as *Frescopa Coffee*.
-2. Select the **[!UICONTROL AEM program]** the app belongs to. If you have access to only one program, it is selected automatically.
+2. Select the **[!UICONTROL AEM program]** the app belongs to. If you have access to only one program, the wizard selects that program automatically.
 3. Under **[!UICONTROL Analytics data region]**, choose **[!UICONTROL United States (US)]** or **[!UICONTROL Europe (EU)]**.
 4. Select **[!UICONTROL Create App]**.
 

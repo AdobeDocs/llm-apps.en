@@ -13,7 +13,7 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 
 Once you have reviewed generated actions or pushed your own handler code to the linked repository, deploy the app from [!DNL LLM Apps]. For generated actions, review and merge the generated work before deploying.
 
-**In this guide:** You'll deploy your app to Stage, follow the deployment result, and copy its MCP server URL for testing. After testing succeeds, you can deploy to Production.
+**In this guide:** Learn how to deploy your app to Stage, check the deployment result, and copy its MCP server URL for testing. Deploy to Production after testing succeeds.
 
 ## Start the deployment
 
@@ -34,13 +34,13 @@ The deployment runs four steps:
 
 >[!NOTE]
 >
->If an action has metadata in the UI but no matching handler file in the repository, it is still registered. Invocations use a default stub handler until you add the real code.
+>If an action has metadata in the UI but no matching handler file in the repository, deployment still registers the action. Invocations use a default stub handler until you add the real code.
 
 ## After a successful deployment
 
 When all steps complete, the dialog shows **Deploy successful**.
 
-Click **Close** to dismiss the dialog. Scroll down to the **[!UICONTROL Test the app]** section on the App Detail page:
+To dismiss the dialog, select **Close**. On the App Detail page, scroll to **[!UICONTROL Test the app]**:
 
 ![App Detail — copy the MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
@@ -50,8 +50,7 @@ The **Deployment history** section shows the last 10 deployments:
 
 ![Deployment history](/help/assets/guide-deploy/deployment-history.png)
 
-Each row shows the target **Environment** (Stage or Production), **Status** (Success or Failed), and the **Deployed at** date. You can use this table to track when deployments happened and verify that the
-latest deployment succeeded.
+Each row shows the target **Environment** (Stage or Production), **Status** (Success or Failed), and **Deployed at** date. Use the table to track deployment dates and verify that the latest deployment succeeded.
 
 ## Deploy configuration changes
 

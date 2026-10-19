@@ -12,11 +12,11 @@ hidefromtoc: true
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Use this guide to connect a compatible existing Edge Delivery Services (EDS) project or to add a widget to an action you created yourself. An existing project is optional: the default own-infrastructure path starts with two empty repositories that the platform initializes during [infrastructure setup](/help/guides/create-app.md).
+Use this guide to connect a compatible existing Edge Delivery Services (EDS) project or to add a widget to an action you created yourself. An existing project is optional. If you set up your own infrastructure, the default path starts with two empty repositories that the platform initializes during [infrastructure setup](/help/guides/create-app.md).
 
 If the platform created your widget automatically, follow [Customize a generated widget](/help/guides/widgets.md) instead. The generated project already includes the SDK files, block, content, and action configuration described here.
 
-**In this guide:** You'll prepare your EDS project, install the SDK, and build and publish a widget. Then you'll connect it to an action and test it in your deployed app.
+**In this guide:** Learn how to prepare your EDS project, install the SDK, and build and publish a widget. Then connect the widget to an action and test it in your deployed app.
 
 ## Before you begin
 
@@ -27,7 +27,7 @@ You need:
 - Permission to configure response headers for the EDS site.
 - An action in [!DNL LLM Apps] with a handler that returns `structuredContent`.
 
-When linking an existing repository, the platform checks for `scripts/aem.js`, `blocks/`, `styles/styles.css`, and `head.html`. The embed also imports `scripts/scripts.js` and calls its exported `decorateMain` function to prepare blocks. Keep that EDS block-loading contract intact; the presence of the required files alone does not prove that a heavily customized project will render correctly.
+When you link an existing repository, the platform checks for `scripts/aem.js`, `blocks/`, `styles/styles.css`, and `head.html`. The embed also imports `scripts/scripts.js` and calls its exported `decorateMain` function to prepare blocks. Keep the EDS block-loading contract intact. The required files alone do not confirm that a heavily customized project renders correctly.
 
 ## Install the LLM Apps SDK
 
@@ -47,7 +47,7 @@ scripts/
 └── alloy-standalone.min.js
 ```
 
-The Script URL used by the action points to `scripts/aem-embed.js`, not `scripts/llmapps-sdk.js`. Verify that installation copied these files, then commit and push them with the project. The hook overwrites them when the SDK is installed or updated; do not customize the copied SDK files.
+The action's Script URL points to `scripts/aem-embed.js`, not `scripts/llmapps-sdk.js`. Verify that installation copied the SDK files, then commit and push them with the project. The hook overwrites the copied files when you install or update the SDK; do not customize the copied SDK files.
 
 ## Create the widget block
 
@@ -107,7 +107,7 @@ export default async function decorate(block, bridge) {
 
 Use DOM APIs that encode text values. Do not concatenate external data into HTML.
 
-This example expects `structuredContent.records`. Match the property names and record fields returned by your handler. Check `bridge.isConnected`, not just whether a bridge exists: `toolResult` never resolves in standalone mode. In the LLM Apps preview, `bridge.hostContext.preview` indicates that the block should use its sample data.
+The example expects `structuredContent.records`. Match the property names and record fields returned by your handler. Check `bridge.isConnected`, not just whether a bridge exists: `toolResult` never resolves in standalone mode. In the LLM Apps preview, use the block's sample data when `bridge.hostContext.preview` indicates preview mode.
 
 ## Author and publish the widget page
 
@@ -119,13 +119,13 @@ The page URL becomes the action's Widget URL. For example, the default generated
 https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 ```
 
-An EDS live origin such as `https://main--<repo>--<owner>.aem.live` is also usable when the page and assets are published there. Use the actual site origin; configured EDS sites can have site and organization names that differ from the GitHub repository and owner.
+An EDS live origin such as `https://main--<repo>--<owner>.aem.live` also works when the page and assets are published there. Use the actual site origin; configured EDS sites can have site and organization names that differ from the GitHub repository and owner.
 
 Verify that appending `.plain.html` to the Widget URL returns the page fragment, and that the page contains the `search-products` block. The page path does not need to match the action identifier, but a consistent convention makes the project easier to maintain.
 
 ## Configure CORS
 
-The widget loads the EDS page plus scripts, styles, blocks, and media across origins. Configure the header for the EDS site:
+The widget loads the EDS page, scripts, styles, blocks, and media across origins. Configure the header for the EDS site:
 
 ```json
 {

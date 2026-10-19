@@ -11,7 +11,7 @@ description: Field definitions for action metadata, parameters, widgets, CSP, an
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Use this page to look up fields in the action editor. For the complete creation journey, see [Create an action from scratch](/help/guides/create-action.md).
+Use this page to look up fields in the action editor. For the creation steps, see [Create an action from scratch](/help/guides/create-action.md).
 
 ## Find the settings
 
@@ -25,17 +25,17 @@ After creation, the saved-action editor uses three tabs:
 | **[!UICONTROL Action details]** | Code identifier, description, input parameters, and **[!UICONTROL LLM settings]**, including annotations, invocation status text, and visibility |
 | **[!UICONTROL Analytics]** | User intent collection and instructions |
 
-Use **[!UICONTROL Save changes]** to save edits. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
+To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
 
 ## Action parameters
 
-Input parameters are the values the LLM platform sends to your action handler. The model extracts them from the user's message and maps them to these fields.
+Input parameters are the values the LLM platform sends to your action handler. The model extracts the values from the user's message and maps them to the configured parameters.
 
 | Property | Description |
 |----------|-------------|
 | **Name** | The parameter identifier (for example, `category`, `query`) |
 | **Type** | `String`, `Number`, `Integer`, or `Boolean` |
-| **Description** | A human-readable explanation — the LLM platform uses this to extract the right value |
+| **Description** | A human-readable explanation — the LLM platform uses the explanation to extract the right value |
 | **Required** | If checked, the model must provide this parameter before invoking the action |
 
 ### File parameters
@@ -49,7 +49,7 @@ File parameters are input field names configured in the action editor. When a us
 | Field | Required | Description |
 |-------|----------|-------------|
 | **Action name** | Yes | Display name for the action (for example, *Search Products*) |
-| **Description** | Yes | Explanation of what the action does — the LLM platform uses this to decide when to invoke it |
+| **Description** | Yes | Explanation of what the action does — the LLM platform uses the explanation to decide when to invoke the action |
 
 The creation dialog previews an immutable **Code identifier** derived from the action name. It is unique within the app and contains up to 63 characters, starting with a lowercase letter and using lowercase letters, digits, hyphens, or underscores. It maps the action to `actions/<code-identifier>/index.js` in the handler repository.
 
@@ -60,7 +60,7 @@ Optional hints that describe the action's behavior:
 | Annotation | Description |
 |------------|-------------|
 | **Destructive hint** | The action may delete or overwrite data |
-| **Idempotent (same args = no extra effect)** | Repeating the same request has no additional effect on the environment; this does not guarantee identical returned data |
+| **Idempotent (same args = no extra effect)** | Repeating the same request has no additional effect on the environment; repeated requests do not necessarily return identical data |
 | **Open world hint** | The action interacts with external systems |
 | **Read only hint** | The action only reads data, never writes |
 
@@ -68,8 +68,8 @@ Optional hints that describe the action's behavior:
 
 | Field | Max length | Description |
 |-------|------------|-------------|
-| **Invoking status text** | 64 chars | Message shown in the LLM platform while the action runs (for example, *Loading products ...* ) |
-| **Invoked status text** | 64 chars | Message shown after the action completes (for example, *Products loaded ...* ) |
+| **Invoking status text** | 64 chars | Message shown in the LLM platform while the action runs (for example, *Loading products ...*) |
+| **Invoked status text** | 64 chars | Message shown after the action completes (for example, *Products loaded ...*) |
 | **Widget description** | 512 chars | Maps to `_meta["openai/widgetDescription"]`; summarizes the rendered component for the model and reduces repeated narration |
 
 The action description controls when the model selects the action. The widget description explains what the component shows after it renders.
@@ -81,7 +81,7 @@ The action description controls when the model selects the action. The widget de
 | **Expose to AI model** | The action can be invoked by the AI model during conversations |
 | **Show as widget in app surface** | The action renders a visual widget in the app |
 
-The saved-action editor also has an **[!UICONTROL Enabled]** switch. This controls whether the action is included the next time the app is deployed. It is separate from model/widget visibility and does not replace choosing a widget type.
+The saved-action editor also has an **[!UICONTROL Enabled]** switch. The switch controls whether the action is included the next time the app is deployed. It is separate from model and widget visibility and does not replace choosing a widget type.
 
 ### Analytics
 
@@ -105,7 +105,7 @@ The saved-action editor also has an **[!UICONTROL Enabled]** switch. This contro
 | Field | Description |
 |-------|-------------|
 | **[!UICONTROL Script URL]** | HTTPS URL for the EDS `scripts/aem-embed.js` entry point. Shared across actions in the same EDS project |
-| **Widget URL** | HTTPS URL for the EDS page rendered by this action. Generated actions configure this automatically |
+| **Widget URL** | HTTPS URL for the EDS page rendered by the action. Generated actions configure the URL automatically |
 
 ## CSP configuration
 
@@ -121,9 +121,9 @@ Content Security Policy controls which external domains the widget iframe may co
 
 ## Permissions
 
-Hardware and browser APIs the widget is allowed to access. These map to the iframe permission policy.
+Widget permissions govern access to hardware and browser APIs. The permissions map to the iframe permission policy.
 
-These controls appear under **[!UICONTROL Permissions (MCP specific)]** in the creation dialog. Grant only capabilities the widget requires; host support and user consent also apply.
+Permission controls appear under **[!UICONTROL Permissions (MCP specific)]** in the creation dialog. Grant only capabilities the widget requires; host support and user consent also apply.
 
 | Permission | Description |
 |------------|-------------|

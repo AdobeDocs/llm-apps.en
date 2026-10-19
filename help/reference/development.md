@@ -49,7 +49,7 @@ your-llm-app/
 
 Key points:
 
-- **`entry.js`** is the webpack entry point. At build time it discovers every `actions/*/index.js` file and bundles them into a single `dist/index.js`. Do not modify.
+- **`entry.js`** is the webpack entry point. At build time, it discovers every `actions/*/index.js` file and bundles them into a single `dist/index.js`. Do not modify the entry point.
 - **`actions.json`** is gitignored. The deployment pipeline writes it automatically from the action metadata in [!DNL LLM Apps].
 - **Tests** live under `test/actions/`, **not** inside `actions/`. The build discovers handler entry points and bundles their imports; keep tests outside that discovery tree.
 - **Action paths** use the code identifier or its hyphenated form. For example, `search_products` resolves to `actions/search_products/index.js` or, for generated code, `actions/search-products/index.js`. The display name is not the lookup key.
@@ -57,14 +57,14 @@ Key points:
 
 ## Local development
 
-You can develop and test handlers locally without Adobe credentials:
+To develop and test handlers locally without Adobe credentials, run:
 
 ```bash
 npm install
 npm run dev:local
 ```
 
-This builds the project with webpack and starts a plain Node.js HTTP server on `http://localhost:9080`. Stop and rerun `npm run dev:local` after handler or local metadata changes; this command does not watch files.
+The development command builds the project with webpack and starts a plain Node.js HTTP server on `http://localhost:9080`. Stop and rerun `npm run dev:local` after handler or local metadata changes; the command does not watch files.
 
 To use a different port:
 
@@ -74,9 +74,9 @@ PORT=9081 npm run dev:local
 
 ### Local metadata behavior
 
-The current UI does not provide an `actions.json` download, even though the boilerplate README and runtime startup banner mention one. You can start the local server without a populated file: the build creates `{"actions":[]}` when it is missing, and the runtime falls back to handler discovery.
+The current UI does not provide an `actions.json` download, even though the boilerplate README and runtime startup banner mention one. The local server also starts without a populated file: the build creates `{"actions":[]}` when the file is missing, and the runtime falls back to handler discovery.
 
-Discovery is useful for listing handlers, but it is not a complete argument-testing mode. Without an input schema, the MCP SDK calls the handler with runtime context as its first argument instead of the normal `(args, extra)` signature; supplied action arguments are not forwarded as expected.
+Discovery is useful for listing handlers, but it is not a complete argument-testing mode. Without an input schema, the MCP SDK calls the handler with runtime context as its first argument instead of using the normal `(args, extra)` signature. The SDK does not forward the supplied action arguments.
 
 For MCP calls with arguments, create a **local-only** `actions.json` with representative metadata matching the action editor. For the boilerplate `echo` handler:
 
@@ -98,7 +98,7 @@ For MCP calls with arguments, create a **local-only** `actions.json` with repres
 }
 ```
 
-When the `actions` array is nonempty, only its named actions are registered. Use each action's code identifier as `name`. Even an action with no parameters needs an object schema with `"properties": {}` to retain the normal handler signature.
+When the `actions` array is nonempty, the runtime registers only the actions named in the array. Use each action's code identifier as `name`. Even an action with no parameters needs an object schema with `"properties": {}` to retain the normal handler signature.
 
 Local metadata does not update the UI or deployment configuration. The runtime validates supported types, required fields, enums, and array items, but not every JSON Schema constraint; validate lengths, ranges, nested objects, and business rules in the handler. The boilerplate integration tests use `test/fixtures/actions.json` as representative metadata.
 
@@ -113,11 +113,11 @@ node server/local.js \
   --param GREETING_PREFIX=Howdy
 ```
 
-Both the JSON manifest and the named value are required. Include the handler in local `actions.json` with an input schema when testing its normal `(args, extra)` contract. These flags do not load app settings from the platform. See [Configure app variables and secrets](/help/guides/app-variables.md) for environment-specific deployment settings.
+Provide both the JSON manifest and the named value. Include the handler in local `actions.json` with an input schema when testing its normal `(args, extra)` contract. The command-line flags do not load app settings from the platform. See [Configure app variables and secrets](/help/guides/app-variables.md) for environment-specific deployment settings.
 
 ### Test with curl
 
-With the local `echo` metadata above, build and start the server, then run:
+After adding the local `echo` metadata above, build and start the server, then run:
 
 ```bash
 # List all registered tools
@@ -167,7 +167,7 @@ npm test                                 # configured Jest suite
 npm test -- --runInBand test/actions/echo.test.js  # one boilerplate action
 ```
 
-Some generated tests use Node's built-in test runner instead of Jest. Check the test imports and use the matching runner, for example `node --test test/actions/search-products.test.js` for a file importing `node:test`. Verify generated relative imports after the file is placed under `test/actions/`.
+Some generated tests use Node's built-in test runner instead of Jest. Check the test imports and use the matching runner, for example `node --test test/actions/search-products.test.js` for a file importing `node:test`. Verify the generated relative imports after placing the file under `test/actions/`.
 
 Unit tests alone do not verify metadata, MCP validation, widget loading, or host behavior. Test the local endpoint with representative metadata, then test the deployed app in a supported LLM platform.
 

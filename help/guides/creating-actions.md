@@ -11,11 +11,11 @@ description: Generate Adobe LLM App actions from a public website, follow genera
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Actions are the capabilities your app offers inside an LLM conversation. An action can find products, check availability, or help someone book a service. Its handler performs the task, and an optional widget presents the result.
+Actions are the capabilities your app offers inside an LLM conversation, such as finding products, checking availability, or booking a service. Each action's handler performs the task, and an optional widget presents the result.
 
 After [infrastructure setup](/help/guides/create-app.md), choose how to create actions from the app page. Automatic generation is available with both Adobe managed infrastructure and your own repositories.
 
-**In this guide:** You'll choose whether to generate actions from your website or create them yourself. For automatic generation, you'll start the process and review the results before deploying and testing the app.
+**In this guide:** Learn how to generate actions from your website or create them yourself. For automatic generation, start the process and review the results before deploying and testing the app.
 
 ## Choose how to build actions
 
@@ -40,25 +40,25 @@ Choosing the infrastructure in the create-app wizard does not select either of t
 
 Use a website you are authorized to analyze. Do not provide a site that exposes confidential or access-controlled information.
 
-This step starts generation; merely entering the URL does not. You do not need to recreate the app or reopen the infrastructure wizard.
+Selecting **[!UICONTROL Build my actions]** starts generation; entering the URL alone does not. You do not need to recreate the app or reopen the infrastructure wizard.
 
 ### Follow generation progress
 
 The app page shows **[!UICONTROL Actions are being generated]**. Select **[!UICONTROL Go to actions]**, or open **[!UICONTROL Actions]** from the navigation, to follow progress.
 
-The UI indicates that the process can take up to 30 minutes. You can leave the page and return later.
+The UI estimates up to 30 minutes for generation. Leave the page and return later if needed.
 
 ![Actions — generation is running, with a link to follow progress on the Actions page](/help/assets/guide-creating-actions/generating.png)
 
 During generation, the platform:
 
-1. Analyzes the website and identifies customer tasks the app could support.
+1. Analyzes the website and identifies customer tasks for the app.
 2. Creates suggested action metadata, including descriptions and input parameters.
 3. Generates server-side handlers and tests in the action repository.
 4. Generates widgets in the EDS repository.
 5. Prepares the generated actions for review.
 
-While the website is being analyzed, the Actions page shows **[!UICONTROL Discovering actions for your conversational experience]**. Suggested actions appear as they are discovered; their code and widget previews may still be generating. Wait for each action's generation to finish before reviewing it.
+While the platform analyzes the website, the Actions page shows **[!UICONTROL Discovering actions for your conversational experience]**. Suggested actions appear as the platform discovers them; their code and widget previews may still be generating. Wait for generation to finish before reviewing each action.
 
 >[!IMPORTANT]
 >
@@ -83,9 +83,9 @@ The saved-action editor separates **[!UICONTROL LLM Widget details]**, **[!UICON
 
 ![Generated action — current editor tabs and Mark as reviewed, with the repository link hidden](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Marking a generated action as reviewed merges its generated pull requests when they can be merged. If an open pull request blocks review, resolve it and retry; do not treat an unresolved code-generation or merge failure as an approved implementation.
+Selecting **[!UICONTROL Mark as reviewed]** merges the action's generated pull requests if no merge blockers remain. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
 
-When all generated actions have been reviewed, the Actions page shows **[!UICONTROL All actions are reviewed!]**. Select **[!UICONTROL Go to App page]** to return to the app.
+After you review all generated actions, the Actions page shows **[!UICONTROL All actions are reviewed!]**. To return to the app, select **[!UICONTROL Go to App page]**.
 
 Review is not deployment. The actions are not available through your app's MCP server until you deploy the app.
 
@@ -100,7 +100,7 @@ If you prefer not to generate actions from a website:
 
 The infrastructure remains the same. Choosing manual creation does not create handler code or connect your business systems for you.
 
-You can also add actions manually after reviewing automatically generated actions.
+Add manual actions after reviewing automatically generated actions as needed.
 
 ## Deploy and test
 
@@ -108,6 +108,6 @@ After reviewing the generated work:
 
 1. [Deploy the app](/help/guides/deploy-your-app.md) to **[!UICONTROL Stage]**.
 2. Test it in [ChatGPT](/help/guides/test-in-chatgpt.md) or [Claude](/help/guides/test-in-claude.md), using the staging MCP server URL.
-3. Try prompts that should invoke each action and prompts that should not. Check both the text response and widget interactions.
+3. Test prompts that match each action and unrelated prompts that do not call for that action. Check both the text response and widget interactions.
 
-Before making the app available to customers, [customize the handlers](/help/guides/customize-handler.md) to connect your APIs, [customize the widgets](/help/guides/widgets.md), and test error, empty-result, and authentication behavior. Only then deploy to Production.
+Before making the app available to customers, [customize the handlers](/help/guides/customize-handler.md) to connect your APIs and [customize the widgets](/help/guides/widgets.md). Test the app in Stage to confirm that it works as expected. Deploy to Production only after testing succeeds.

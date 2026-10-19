@@ -38,15 +38,15 @@ Your branded assistant that users interact with inside [!DNL ChatGPT] or other L
 
 ### Action {#actions}
 
-A capability your app offers, such as *Find a distributor* or *Browse products*. The LLM platform invokes an action when a request matches its description. Action metadata is managed in [!DNL LLM Apps], while its handler is code in your [!DNL GitHub] repository.
+A capability your app offers, such as *Find a distributor* or *Browse products*. The LLM platform invokes an action when a request matches its description. [!DNL LLM Apps] manages action metadata, and the [!DNL GitHub] repository stores the handler code.
 
 ### Action handler
 
-The server-side function that runs when an action is invoked. It can validate input, call your APIs, and return text plus structured data.
+The server-side function that runs when the LLM platform invokes an action. Use the handler to validate input, call your APIs, and return text plus structured data.
 
 ### Widget {#widgets-eds}
 
-The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. Adobe can prepare and host the repository for a trial, or you can connect your own.
+The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With Adobe managed infrastructure, Adobe prepares and hosts the repository for a trial. Alternatively, connect your own repository.
 
 ### MCP server
 
@@ -54,7 +54,7 @@ The endpoint exposed after deployment. A supported LLM platform connects to this
 
 ## How it works
 
-At a high level, three things happen: you tell [!DNL LLM Apps] what your brand offers, it turns that into something an AI assistant can act on, and your customer gets a real answer — right inside the chat.
+You define your brand's capabilities in [!DNL LLM Apps]. The platform makes those capabilities available as actions, and an AI assistant uses the actions to answer customer requests in the conversation.
 
 ```
 ┌────────────────────┐          ┌────────────────────┐          ┌────────────────────┐
@@ -66,7 +66,7 @@ At a high level, three things happen: you tell [!DNL LLM Apps] what your brand o
 └────────────────────┘          └────────────────────┘          └────────────────────┘
 ```
 
-Want the technical detail — what you build, and how the pieces fit together? See [How an app is wired together](/help/guides/app-architecture.md).
+For technical details about what to build and how the components work together, see [How an app is wired together](/help/guides/app-architecture.md).
 
 ## Get started {#choose-your-journey}
 

@@ -11,11 +11,9 @@ description: Understand the Adobe LLM Apps handler contract, replace generated s
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The platform creates a working handler for every generated action. The handler initially returns sample data so you can test the complete experience.
+The platform creates a working handler for every generated action. The handler initially returns sample data for testing the complete experience.
 
-Use this guide to understand the handler contract and replace the sample data with your APIs or data sources.
-
-**In this guide:** You'll find the generated handler and replace its sample data with calls to your systems. You'll keep its response compatible with the widget, then test and deploy your changes.
+**In this guide:** Learn how to find the generated handler, replace its sample data with calls to your systems, and keep its response compatible with the widget. Then test and deploy your changes.
 
 ## Find the generated handler
 
@@ -28,7 +26,7 @@ actions/
     └── data.json
 ```
 
-The matching tests are stored separately:
+Matching tests live in a separate directory:
 
 ```text
 test/
@@ -36,7 +34,7 @@ test/
     └── <action-slug>.test.js
 ```
 
-Use the generated pull request to locate the exact files. The folder slug uses hyphens: an action with code identifier `search_products` is generated under `actions/search-products/`. The runtime recognizes this hyphenated form as well as a folder matching the identifier exactly.
+Use the generated pull request to locate the exact files. The folder slug uses hyphens: the platform generates an action with code identifier `search_products` under `actions/search-products/`. The runtime recognizes the hyphenated form as well as a folder matching the identifier exactly.
 
 Edit the generated `index.js` and any associated sample data. Do not change runtime files such as `entry.js`.
 
@@ -71,9 +69,9 @@ module.exports = async ({ category = '', query = '' } = {}, extra) => {
 };
 ```
 
-With action metadata, the runtime converts the declared input schema into validation for supported rules, including required fields, primitive types, enums, and array items. This is not full JSON Schema validation: constraints such as string lengths, numeric ranges, and nested object properties must also be checked in the handler.
+With action metadata, the runtime converts the declared input schema into validation for supported rules, including required fields, primitive types, enums, and array items. The runtime does not perform full JSON Schema validation. Check constraints such as string lengths, numeric ranges, and nested object properties in the handler.
 
-Local discovery without schema metadata is not equivalent to deployment: action arguments are not passed through in the normal `(args, extra)` form. Use direct handler tests or representative local `actions.json` metadata for meaningful argument testing. See [Local handler development and testing](/help/reference/development.md).
+Local discovery without schema metadata is not equivalent to deployment: the runtime does not pass action arguments in the normal `(args, extra)` form. Use direct handler tests or representative local `actions.json` metadata to test arguments. See [Local handler development and testing](/help/reference/development.md).
 
 ### Output: `content`
 
@@ -88,7 +86,7 @@ content: [
 ]
 ```
 
-Keep this response concise. Do not include credentials, internal errors, or data the user is not authorized to see.
+Keep the text response concise. Do not include credentials, internal errors, or data the user is not authorized to see.
 
 ### Output: `structuredContent`
 
@@ -109,7 +107,7 @@ structuredContent: {
 
 `structuredContent` is part of the MCP action result delivered to the host. Do not assume that it is hidden from the model or user. Return only authorized data required by the experience, never credentials or private server configuration.
 
-For a text-only action, `structuredContent` can be omitted.
+For a text-only action, returning `structuredContent` is optional.
 
 ## The handler–widget contract
 
@@ -135,11 +133,11 @@ export default async function decorate(block, bridge) {
 }
 ```
 
-Current generated handlers use an object containing `arguments` and `records`. Check your generated files before editing: existing apps can have a different shape. Changing a field name or type can break the widget. Update the handler, widget, and tests together.
+Current generated handlers use an object containing `arguments` and `records`. Existing apps can use a different shape, so check your generated files before editing. Changing a field name or type can break the widget. Update the handler, widget, and tests together.
 
 ## Replace sample data
 
-Generated handlers load representative records from `data.json`. Replace that data lookup with a server-side call to your system. This example uses a public HTTPS catalog API and reads its non-sensitive origin from an app variable; adapt the response validation to your API.
+Generated handlers load representative records from `data.json`. Replace the sample-data lookup with a server-side call to your system. The following example uses a public HTTPS catalog API and reads its non-sensitive origin from an app variable. Adapt the response validation to your API.
 
 ```javascript
 const { getVariable } = require('@adobe/llm-apps-runtime');
@@ -207,7 +205,7 @@ module.exports = async ({ query = '' } = {}, extra) => {
 
 Keep protected network access in the handler. Never put API credentials in widget JavaScript or source control. For requests made on behalf of a signed-in user, see [Authenticate end users](/help/guides/authentication.md).
 
-For non-sensitive settings your handler needs, such as a service URL, see [Configure app variables and secrets](/help/guides/app-variables.md). Variables are configured per environment and take effect on the next deployment. The current UI supports adding variables only; do not use them to store API credentials.
+For non-sensitive settings your handler needs, such as a service URL, see [Configure app variables and secrets](/help/guides/app-variables.md). Configure variables separately for each environment. Variable changes take effect on the next deployment. The current UI supports adding variables only; do not use variables to store API credentials.
 
 ## Handle expected states
 
@@ -231,7 +229,7 @@ Preserve a predictable output shape for every result.
 }
 ```
 
-The widget can now render an empty state without guessing whether `records` exists.
+A predictable result shape lets the widget render an empty state without guessing whether `records` exists.
 
 For service failures, return a safe error result with `isError: true`, as in the example. Check `result.isError` in the widget so a failed request is not presented as a successful empty search. Do not expose stack traces, credentials, internal hosts, or upstream response bodies.
 
@@ -243,8 +241,8 @@ Update the generated tests whenever the handler changes. Cover:
 - Results and no-results states.
 - API failures and timeouts.
 - Malformed API responses.
-- `content` is always present.
-- `structuredContent` is a plain object.
+- Presence of `content` in every result.
+- A plain object for `structuredContent`.
 - The shape expected by the widget.
 
 Run the repository's configured test suite:
@@ -260,9 +258,9 @@ For local MCP testing, see [Local handler development and testing](/help/referen
 ## Deploy the change
 
 1. Commit and push the handler changes.
-2. If the data shape changed, update and push the widget.
+2. If you change the data shape, update and push the widget.
 3. [Deploy the app](/help/guides/deploy-your-app.md) to Stage.
 4. Test in a supported LLM platform. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md) or [Test in Claude](/help/guides/test-in-claude.md).
-5. After Stage succeeds, deploy to Production.
+5. After tests pass in Stage, deploy to Production.
 
 Next, see [Customize a generated widget](/help/guides/widgets.md).

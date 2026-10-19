@@ -72,9 +72,9 @@ Avoid switching between “tool” and “action” in user-facing prose unless 
 
 The product is platform-agnostic: its MCP server works with any supported LLM platform, not only ChatGPT. Use "a supported LLM platform such as ChatGPT" (or similar) for general or illustrative claims. Name ChatGPT alone only in content that is genuinely ChatGPT-specific today — the Test in ChatGPT guide, its direct cross-links, and ChatGPT-specific reference or troubleshooting content.
 
-## Recommended reader journey
+## Recommended reader sequence
 
-1. Overview and prerequisites.
+1. Overview.
 2. Create an app using Adobe managed infrastructure or your own repositories.
 3. Start website-based action generation from the app page and review the generated actions.
 4. Deploy to Stage and test in a supported LLM platform.
@@ -82,3 +82,6 @@ The product is platform-agnostic: its MCP server works with any supported LLM pl
 6. Deploy the customized app to Production.
 
 Creating an action from scratch and bringing an EDS project are advanced branches, not the default first-run journey.
+
+The BYO EDS guide is currently hidden from the TOC with `hidefromtoc: true`.
+Preserve that status unless the user asks to restore the navigation entry.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Build a shareable, offline HTML review bundle from llm-apps.en.
+ * Build a shareable, offline HTML review bundle from the repository-local Copilot skill.
  *
  * Safety: all source and output paths are derived from this checked-in script.
  * The only subprocesses use fixed executables and arguments; no user input is

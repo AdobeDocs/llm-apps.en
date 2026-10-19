@@ -13,15 +13,15 @@ description: Create a ChatGPT plugin from your Adobe LLM Apps MCP server URL and
 
 After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL ChatGPT] as a plugin, then test the generated actions and widgets.
 
-**In this guide:** You'll connect your deployed app to [!DNL ChatGPT] and test its actions and widgets in a conversation. You'll also refresh the connection after changing the app.
+**In this guide:** Learn how to connect your deployed app to [!DNL ChatGPT] and test its actions and widgets in a conversation. Refresh the connection after changing the app.
 
 ## Plan requirements
 
-Use an account and workspace that permit adding custom MCP servers. Availability and administrator controls can vary. See OpenAI's current [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) documentation.
+Use an account and workspace that permit adding custom MCP servers. Availability and administrator controls vary by account and workspace. See OpenAI's current [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) documentation.
 
 ## Check access to custom MCP servers
 
-Open [ChatGPT Plugins](https://chatgpt.com/plugins) and check that you can add a custom MCP server. If your account requires developer mode, enable it using the controls available to your account. If the option is missing or blocked, ask your workspace administrator.
+Open [ChatGPT Plugins](https://chatgpt.com/plugins) and check that your account allows adding a custom MCP server. If your account requires developer mode, enable that mode using your account's controls. If the custom MCP server option is missing or blocked, ask your workspace administrator.
 
 ## Copy the MCP server URL
 
@@ -35,11 +35,11 @@ In [!DNL LLM Apps]:
 
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
 2. Select **+**, then **[!UICONTROL Add custom MCP server]**.
-3. Enter:
+3. Configure the connection:
    - **[!UICONTROL Name]** — the plugin name.
    - **[!UICONTROL Description]** — optional.
-   - The public server connection method and your app's full HTTPS MCP server URL.
-   - The authentication method that matches your app. For a public app with authentication disabled, use **[!UICONTROL No Auth]** where offered.
+   - Choose the public server connection method and enter your app's full HTTPS MCP server URL.
+   - Choose the authentication method that matches your app. For a public app with authentication disabled, use **[!UICONTROL No Auth]** where offered.
 
    >[!NOTE]
    >
@@ -49,7 +49,7 @@ In [!DNL LLM Apps]:
 5. Select **[!UICONTROL Create as a plugin]**.
 6. Review the discovered tools and metadata, then install or connect the resulting plugin. Complete sign-in if your app requires it.
 
-The setup UI is owned by OpenAI and can vary by account. Follow its current [connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt) if the displayed labels differ.
+OpenAI owns the setup UI, and its layout may vary by account. Follow the current [connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt) if the displayed labels differ.
 
 ## Test the plugin
 
@@ -66,7 +66,7 @@ Verify that:
 - The text response matches the widget.
 - Widget controls work as expected.
 
-Also test invalid input, empty results, prompts that should not invoke the app, and any action that changes data. Review confirmation and authentication prompts rather than granting blanket approval.
+Also test invalid input, empty results, unrelated prompts that do not call for the app, and actions that change data. Review each confirmation and authentication prompt rather than approving all requests in advance.
 
 ## Refresh after app changes
 

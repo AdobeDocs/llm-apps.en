@@ -43,7 +43,7 @@ An app with interactive widgets has three parts: action settings, handler code, 
 - **The handler does the work.** It gets data from your systems or carries out a task. A product-search handler, for example, retrieves matching products from your catalog.
 - **The widget presents the result.** It controls what the customer sees and interacts with, such as product cards with names, prices, and buttons.
 
-Not every action needs a widget. An action can return a text response instead.
+We recommend adding a widget to each action. A widget gives you control over how results look and how customers interact with them, rather than leaving the presentation to the AI assistant. Text-only responses are also supported.
 
 ## Where to make changes
 

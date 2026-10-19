@@ -1,6 +1,6 @@
 ---
 title: An overview of Adobe LLM Apps
-description: Learn what Adobe LLM Apps is, how it works, and what you need to get started.
+description: Learn what Adobe LLM Apps is, how it works, and how to start building your app.
 ---
 
 # Adobe LLM Apps - An Overview {#adobe-llm-apps-an-overview}
@@ -13,9 +13,9 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 
 ## What is [!DNL Adobe LLM Apps]?
 
-[!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside AI assistants such as [!DNL ChatGPT].
+[!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].
 
-[!DNL LLM Apps] is available at [experience.adobe.com](https://experience.adobe.com/#/@llmapps/llm-apps/).
+[!DNL LLM Apps] is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
 ## What you can do with [!DNL LLM Apps]
 
@@ -23,7 +23,7 @@ description: Learn what Adobe LLM Apps is, how it works, and what you need to ge
 - **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your [!DNL GitHub] repository.
 - **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
 - **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
-- **Control visibility at the action level** — After deployment, individual actions can be toggled on or off without redeploying the entire app.
+- **Control visibility at the action level** — Enable or disable individual actions, then deploy the app to apply the change.
 - **Measure what drives decisions** — Built-in analytics (powered by Adobe Customer Journey Analytics) surface action trigger counts, success rates, abandonment rates, top user prompts, and visibility scores.
 
 ## Why [!DNL LLM Apps] matter
@@ -38,15 +38,15 @@ Your branded assistant that users interact with inside [!DNL ChatGPT] or other L
 
 ### Action {#actions}
 
-A capability your app offers, such as *Find a distributor* or *Browse products*. The LLM platform invokes an action when a request matches its description. Action metadata is managed in [!DNL LLM Apps], while its handler is code in your [!DNL GitHub] repository.
+A capability your app offers, such as *Find a distributor* or *Browse products*. The LLM platform invokes an action when a request matches its description. [!DNL LLM Apps] manages action metadata, and the [!DNL GitHub] repository stores the handler code.
 
 ### Action handler
 
-The server-side function that runs when an action is invoked. It can validate input, call your APIs, and return text plus structured data.
+The server-side function that runs when the LLM platform invokes an action. Use the handler to validate input, call your APIs, and return text plus structured data.
 
 ### Widget {#widgets-eds}
 
-The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository that you own.
+The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With Adobe managed infrastructure, Adobe prepares and hosts the repository for a trial. Alternatively, connect your own repository.
 
 ### MCP server
 
@@ -54,7 +54,7 @@ The endpoint exposed after deployment. A supported LLM platform connects to this
 
 ## How it works
 
-At a high level, three things happen: you tell [!DNL LLM Apps] what your brand offers, it turns that into something an AI assistant can act on, and your customer gets a real answer — right inside the chat.
+You define your brand's capabilities in [!DNL LLM Apps]. The platform makes those capabilities available as actions, and an AI assistant uses the actions to answer customer requests in the conversation.
 
 ```
 ┌────────────────────┐          ┌────────────────────┐          ┌────────────────────┐
@@ -66,71 +66,14 @@ At a high level, three things happen: you tell [!DNL LLM Apps] what your brand o
 └────────────────────┘          └────────────────────┘          └────────────────────┘
 ```
 
-Want the technical detail — what you build, and how the pieces fit together? See [How an app is wired together](/help/guides/app-architecture.md).
+For technical details about what to build and how the components work together, see [How an app is wired together](/help/guides/app-architecture.md).
 
-## Requirements {#requirements}
+## Get started {#choose-your-journey}
 
-Complete all of the following requirements before creating an app.
+Creating an app and creating its actions are separate steps:
 
-### Adobe Developer Console
+1. [Set up the infrastructure](/help/guides/create-app.md). Use Adobe managed infrastructure for a trial, or provide two empty [!DNL GitHub] repositories through the create-app wizard. The platform initializes one for action handlers and the other for widgets.
+2. [Create your actions](/help/guides/creating-actions.md). Have the platform analyze your website and generate actions, or create them yourself.
+3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
 
-Your Adobe IMS organization must have access to [[!DNL App Builder]](https://developer.adobe.com/app-builder/docs/intro_and_overview/). You need the **Developer** or **System Admin** role.
-
-To verify your access, open [Adobe Developer Console](https://developer.adobe.com/console). The Quick Start screen confirms that you have the required access.
-
-![Adobe Developer Console — Quick Start screen confirming developer access](/help/assets/overview/dev-console-access-granted.png)
-
-If you see **Restricted access**, contact your IMS organization administrator and request the Developer role.
-
-![Adobe Developer Console — Restricted access message](/help/assets/overview/dev-console-access-denied.png)
-
-### [!DNL GitHub]
-
-You need a [!DNL GitHub] account that **can** do the following. This is a permission check — do not install anything yet:
-
-- Create two repositories in the account or organization that will own the app.
-- Install [!DNL GitHub] Apps later in the setup process, or has an organization administrator who can approve them.
-
-To verify repository creation access, open [github.com/new](https://github.com/new) and confirm that the intended account or organization appears under **Owner**.
-
-![GitHub — select a repository owner](/help/assets/overview/github-repo-owner-dropdown.png)
-
-For organization-owned repositories, an organization administrator might need to approve the [!DNL GitHub] Apps.
-
->[!NOTE]
->
->This is a permission check, not a setup step. Do not install any [!DNL GitHub] Apps yet — [Create your first app automatically](/help/guides/create-app.md) walks you through installing each one, scoped to the exact repositories you create, at the point where it is needed.
-
-### Website
-
-You need a public HTTPS website that represents the products, services, or tasks that the app should support. The platform analyzes this website to propose actions and create representative sample data.
-
-Do not use a website that exposes confidential or access-controlled information.
-
-### [!DNL ChatGPT] or [!DNL Claude] for testing
-
-To complete the getting-started tutorial, use a supported [!DNL ChatGPT] plan with developer mode enabled, or a supported [!DNL Claude] plan with custom connectors enabled. Workspace or organization administrators can restrict access. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md#plan-requirements) or [Test in Claude](/help/guides/test-in-claude.md#plan-requirements).
-
-## Choose your journey {#choose-your-journey}
-
-### 1. Build and launch your first app
-
-Start with [Build and launch your first app](/help/guides/create-app.md). This journey begins with two empty repositories and ends with a production-ready app tested as a plugin in a supported LLM platform such as [!DNL ChatGPT].
-
-### 2. Customize the generated app
-
-Choose this journey when the platform created the app automatically and you want to replace sample behavior:
-
-1. [Customize the generated handlers](/help/guides/customize-handler.md) to connect your APIs and define the data returned by each action.
-2. [Customize the generated widgets](/help/guides/widgets.md) to use that data and apply your interactions and design.
-
-### 3. Add a new action from scratch
-
-Choose [Add a new action from scratch](/help/guides/create-action.md) to define new metadata, write the handler, connect a widget, test, and deploy the action.
-
-### 4. Connect an existing EDS project
-
-Choose [Connect an existing EDS project](/help/guides/bring-your-own-eds.md) when you already have an EDS site or did not build the app automatically.
-
-Every journey uses the shared [deployment](/help/guides/deploy-your-app.md) step, then [ChatGPT plugin testing](/help/guides/test-in-chatgpt.md) or [Claude connector testing](/help/guides/test-in-claude.md).
-
+Automatic generation gives you a starting point with sample behavior. Before making the app available to customers, [connect your handlers to your systems](/help/guides/customize-handler.md) and [customize the widgets](/help/guides/widgets.md).

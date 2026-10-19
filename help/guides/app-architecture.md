@@ -1,6 +1,6 @@
 ---
 title: How an app is wired together
-description: A closer look at how the pieces you own — action metadata, handler code, and widgets — come together into one running LLM app, at build time and at runtime.
+description: Understand the three parts of an LLM App, how they work in a conversation, and where to make changes.
 ---
 
 # How an app is wired together {#app-architecture}
@@ -11,69 +11,66 @@ description: A closer look at how the pieces you own — action metadata, handle
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-## In one sentence
+An **LLM App** brings your brand's services into an AI conversation. For example, a customer asks for coffee recommendations, your app finds matching products, and the assistant shows the results.
 
-An **LLM App** is a set of **Actions** (each one a tool exposed over the **Model Context Protocol**, or **MCP**) that you publish to a single endpoint. A chat host like [!DNL ChatGPT] discovers those tools, calls them mid-conversation, and renders an **interactive widget** with the result — right inside the chat.
+**In this guide:** Learn what each part of your app does, where to make changes, and how those parts work together when someone uses the app.
 
-## The whole wiring, build → run
+## The three parts of an app
 
-**Diagram 1 — build time.** You own three separate surfaces; the platform fuses them into one deployable app.
+One app can group several related actions, such as *Browse products*, *Compare products*, and *Find a store*. Each action has its own settings, handler, and optional widget. Adding an action does not require another pair of repositories.
 
-```
-┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
-│ 1  LLM Apps UI      │   │ 2  Action Handler   │   │ 3  Widget repo      │
-│                     │   │    repo             │   │                     │
-│ Create, edit, and   │   │                     │   │ Each widget is an   │
-│ manage your action  │   │ Business logic —    │   │ EDS block,          │
-│ definitions here    │   │ built from our      │   │ published to a      │
-│ (metadata)          │   │ boilerplate         │   │ public URL on       │
-│                     │   │                     │   │ *.aem.page          │
-│                     │   │ Returns content     │   │                     │
-│                     │   │ (for the LLM) +     │   │                     │
-│                     │   │ structuredContent   │   │                     │
-│                     │   │ (for the widget)    │   │                     │
-└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
-           │                         │                         │
-           └─────────────────────────┼─────────────────────────┘
-                                     ▼
-                       ┌─────────────────────────────┐
-                       │ LLM Apps deploy pipeline    │
-                       │ Combines the 3 surfaces     │
-                       │ into one running app        │
-                       └─────────────────────────────┘
-                                     │
-                                     ▼
-                 ┌─────────────────────────────────────────┐
-                 │ ONE MCP server on Adobe I/O Runtime     │
-                 │ https://<ns>.adobeioruntime.net/.../mcp │
-                 └─────────────────────────────────────────┘
+An app with interactive widgets has three parts: action settings, handler code, and widget code. You manage the settings in [!DNL LLM Apps]. The handler and widget code live in two separate [!DNL GitHub] repositories.
+
+```text
+┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐
+│ 1. LLM Apps UI        │   │ 2. Handler repository │   │ 3. Widget repository  │
+│                       │   │                       │   │                       │
+│ Action descriptions   │   │ Connects to your APIs │   │ Widget layout         │
+│ Required information  │   │ Runs the task         │   │ Branding and styles   │
+│ When to use an action │   │ Returns results       │   │ Interactive controls  │
+└───────────────────────┘   └───────────────────────┘   └───────────────────────┘
+            │                           │                           │
+            └───────────────────────────┼───────────────────────────┘
+                                        ▼
+                    ┌───────────────────────────────────────┐
+                    │ Your app in an AI conversation        │
+                    │ The action runs and the widget        │
+                    │ shows the result.                     │
+                    └───────────────────────────────────────┘
 ```
 
-- **LLM Apps UI** — where you create, edit, and manage each Action's definition: its **code identifier** (a fixed slug you set once here, e.g. `my_action`, that ties this same Action together across the UI, the handler, and the widget), description, input schema, widget choice, and CSP/visibility flags. No code.
-- **Action Handler repo** — the server-side repo (scaffolded from our boilerplate) where you write the business logic. Every handler function returns two things: `content` (plain text the *LLM* reads) and `structuredContent` (the data object the *widget* reads).
-- **Widget repo** — the EDS repo where each widget lives as a block and gets published to a public `*.aem.page` URL. Each block uses [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk), the bridge between the widget and the host/server. It implements the **MCP Apps specification** — the underlying protocol — behind a simple API, and it abstracts away the LLM host itself, so the same widget works unmodified in [!DNL ChatGPT], [!DNL Claude], Gemini, or any other MCP host.
+- **Action settings describe the task.** They tell the assistant when to use an action and what information it needs. For product search, that information might be a category or search term.
+- **The handler does the work.** It gets data from your systems or carries out a task. A product-search handler, for example, retrieves matching products from your catalog.
+- **The widget presents the result.** It controls what the customer sees and interacts with, such as product cards with names, prices, and buttons.
 
-**Diagram 2 — runtime.** What happens on every message the user sends, once that one server is live. Shown with [!DNL ChatGPT] as the example host — the same sequence plays out for any MCP host, such as [!DNL Claude].
+We recommend adding a widget to each action. A widget gives you control over how results look and how customers interact with them, rather than leaving the presentation to the AI assistant. Text-only responses are also supported.
 
-```
-┌── ChatGPT  (the MCP host) ──────────────────────────────────────────────┐
-│  1  tools/list  >  sees `my_action` + its description + input schema    │
-│  2  user asks   >  "I need help with …"                                 │
-│  3  model picks >  the description matches -> calls this tool           │
-│  4  tools/call  >  { name: "my_action", arguments: {situation, ...} }   │
-└─────────────────────────────────────────────────────────────────────────┘
-                                     │
-                 routes by CODE IDENTIFIER  ->  my_action
-                                     ▼
-┌── Adobe I/O Runtime ────────────────────────────────────────────────────┐
-│  actions/my_action/index.js  --  your handler runs                      │
-│  returns  { content -> text for the model , structuredContent -> data } │
-└─────────────────────────────────────────────────────────────────────────┘
-                                     │
-                                     ▼
-┌── Rendered inside the conversation ─────────────────────────────────────┐
-│  5  render      >  ChatGPT renders the Widget repo's EDS block          │
-│  The EDS block reads the structuredContent the Action Handler repo      │
-│  returned, and draws the interactive card — live, inside the chat.      │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+## Where to make changes
+
+| What you want to change | Where to edit |
+|---|---|
+| When the assistant uses an action, or what information the action asks for | [Action settings in LLM Apps](/help/reference/reference-docs.md) |
+| Where the results come from, or what happens when an action runs | [Handler code in the handler repository](/help/guides/customize-handler.md) |
+| How the results look, including layout, branding, and interactions | [Widget code in the widget repository](/help/guides/widgets.md) |
+
+Keep the three parts consistent. For example, if you change the information a handler returns, update the widget to display the new result.
+
+## What happens in a conversation
+
+After deployment, your app has a connection URL called the **MCP server URL**. Add this URL to a supported AI platform so the assistant can discover and use your app's actions.
+
+For an app with a product-search action and widget:
+
+1. A customer asks the assistant, *Show me coffee pods.*
+2. The assistant uses the action's description to choose the product-search action.
+3. The handler gets matching products from the catalog.
+4. The widget displays the products as cards in the conversation.
+5. The customer explores the results or asks a follow-up question.
+
+The customer stays in the conversation while your app provides the information or service. Widget support depends on the LLM platform.
+
+## Apply and test your changes
+
+Publish widget changes and deploy action changes before testing the updated experience. Follow [Deploy your app](/help/guides/deploy-your-app.md) to deploy to Stage and test the app in a supported LLM platform.
+
+Automatically generated actions start with sample data. Connect the handlers to your real systems and test the app before making it available to customers.

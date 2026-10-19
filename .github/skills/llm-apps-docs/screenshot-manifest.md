@@ -1,0 +1,158 @@
+# Screenshot manifest
+
+Capture these states with browser automation using
+[screenshots.md](screenshots.md). Select the checkpoints relevant to the article;
+this manifest does not authorize resource creation, generation, approval, or
+deployment.
+
+Raw captures stay in `docs-captures/<run-id>/`. Publish only visually reviewed,
+sanitized PNGs under `help/assets/`. Keep the filenames below stable when
+refreshing images.
+
+## Infrastructure setup
+
+Article: `/help/guides/create-app.md`
+
+Output directory: `help/assets/guide-infrastructure/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `setup-choice.png` | Get started with both infrastructure options visible | Create your LLM App - choose Adobe managed infrastructure or your own repositories |
+| `app-details.png` | App name, AEM program, analytics region, and immutable-setting warning | App details - enter a name, select an AEM program, and choose an analytics region |
+| `action-repository.png` | Own-repository path with GitHub selected and repository connection instructions | Action infrastructure setup - connect an empty or compatible action repository |
+| `provisioning.png` | Approved Adobe managed setup in progress | App setup - Adobe is preparing the infrastructure |
+
+Exclude account details, organization IDs, real program names, repository
+identifiers, and app IDs. Use empty fields or a neutral fixture name where
+possible. Repository validation can initialize code, so obtain approval before
+capturing a validation result.
+
+## Create actions and review generated work
+
+Article: `/help/guides/creating-actions.md`
+
+Output directory: `help/assets/guide-creating-actions/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `build-choice.png` | Build actions automatically selected, a public website entered, and a stable start control if included | Actions - choose automatic generation and enter a public website |
+| `generating.png` | Generation running, the time estimate, and Go to actions | Actions - generation is running |
+| `actions-ready-for-review.png` | Fixture action names, review badges, and Review controls | Actions - generated actions are ready for review and not deployed |
+| `generated-action-review.png` | LLM Widget details, Action details, Analytics, a generated pull request notice, and Mark as reviewed | Generated action - inspect the widget and handler before approval |
+
+Mask private repository and pull request links. Crop out generated personal or
+contact details when the article only needs the review status. Do not select
+**Mark as reviewed** without approval.
+
+Capture the all-actions-reviewed state only when approval is in scope and the
+state genuinely exists. Do not approve generated work to satisfy a screenshot
+checklist.
+
+## Create an action from scratch
+
+Article: `/help/guides/create-action.md`
+
+Output directory: `help/assets/guide-create-action/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `action-basic-info.png` | Search Products, its derived identifier, a useful description, and read-only annotations | Create new action - basic information and annotations |
+| `action-analytics-user-intent.png` | Collect user intent and the default anonymized-summary instructions | Create new action - review user intent collection |
+| `widget-metadata.png` | Edge Delivery Services block type and a safe example sandbox origin | Create new action - widget type and sandbox domain |
+| `widget-template-urls.png` | Example script and widget URLs | Create new action - script and widget URLs |
+| `widget-permissions.png` | Optional browser permissions, with unused permissions off | Create new action - browser permissions |
+| `widget-csp.png` | Resource, connect, frame, redirect, and base URI domain controls | Create new action - content security policy domains |
+
+The creation dialog has **Action** and **Widget Metadata** tabs. The saved editor
+has **LLM Widget details**, **Action details**, and **Analytics** tabs. Capture the
+layout the procedure actually uses. Fill example fields without saving, then
+discard the edits.
+
+## Authentication
+
+Article: `/help/guides/authentication.md`
+
+Output directory: `help/assets/guide-authentication/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `auth-core-settings.png` | Stage, authentication enabled, `https://auth.example.com`, `catalog:read`, `profile:read`, and Advanced settings | Authentication - enable authentication and complete the core settings |
+| `auth-per-action.png` | Fixture actions showing None, Required, Optional, and an assigned scope | Authentication - choose an auth mode and scopes for each action |
+
+Use unsaved settings and discard them afterward. Verify that saved authentication
+remains unchanged. The resource-identifier step reuses
+`help/assets/guide-onboarding-agent/app-mcp-url.png`.
+
+If the UI shows a warning that conflicts with the deployed runtime or current
+platform behavior, document the discrepancy. A table-only crop is appropriate
+when teaching modes, but do not hide a relevant warning without explaining it.
+
+## App variables
+
+Article: `/help/guides/app-variables.md`
+
+Output directory: `help/assets/guide-app-variables/`
+
+Use `GREETING_PREFIX` with `Good day` as the example value and `Howdy` as the
+replacement value. Never capture a real configuration value.
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `variables-empty.png` | Empty Stage workspace, Workspace picker, and Add | Variables & Secrets - empty Stage workspace |
+| `add-variable-dialog.png` | Unsaved GREETING_PREFIX variable and the current secret-support notice | Add Variable or Secret - enter GREETING_PREFIX and Good day |
+| `variable-added.png` | Approved fixture variable with name, type, value, timestamp, and row controls | Variables & Secrets - GREETING_PREFIX in the Stage workspace |
+| `update-variable-dialog.png` | Current value Good day and unsaved new value Howdy | Update GREETING_PREFIX - change Good day to Howdy |
+| `delete-variable-dialog.png` | Confirmation dialog without confirming deletion | Delete GREETING_PREFIX - inspect the deletion confirmation |
+
+Opening a dialog does not authorize a save or deletion. Reuse a safe existing
+fixture variable or ask before creating one. Retain an older image only after
+verifying that its fields and controls still match the current UI.
+
+## Deployment and testing
+
+Article: `/help/guides/deploy-your-app.md`
+
+| Output directory | Filename | State and useful context |
+|---|---|---|
+| `help/assets/guide-onboarding-agent/` | `deploy-stage.png` | Target environment Stage and the Deploy control, before starting |
+| `help/assets/guide-onboarding-agent/` | `app-mcp-url.png` | Current Test the app card, environment labels, and Copy URL; mask every runtime URL |
+| `help/assets/guide-deploy/` | `deployment-history.png` | Environment, status, and deployment date columns without app identifiers |
+
+Use a read-only existing deployment for the test card and history when permitted.
+Do not start a deployment to obtain those states unless the user approves it.
+Capture running or successful deployment dialogs only when that state is both
+relevant and authorized.
+
+For `/help/guides/test-in-chatgpt.md`, the retained
+`help/assets/guide-onboarding-agent/chatgpt-generated-app.png` illustrates a product
+response. It does not verify the current setup UI. New ChatGPT or Claude setup
+screenshots require current authenticated access; otherwise use official vendor
+instructions and omit unverified images.
+
+## Existing capture provenance
+
+The 2026-10-19 capture run used the user-requested local UI, with matching UI/API
+source checks. It does not establish Production parity.
+
+- Raw captures: `docs-captures/2026-10-19/` and its `full-review/` subdirectory.
+- Earlier or replaced public images remain in the local `retired/` subdirectories.
+- The documentation fixture reached the generated-action review stage. No action
+  approvals, pull request merges, deployments, or saved authentication/variable
+  changes were part of that capture run.
+- Variable row, update, and delete images from an earlier run were retained after
+  checking their controls against the current implementation.
+- Third-party setup screens were not re-captured. Obsolete setup screenshots were
+  removed instead of presented as current.
+
+For each new refresh, update the date, source environment, verified states,
+sanitization, and any remaining verification limits. Do not copy old provenance
+forward as evidence of a new capture.
+
+### Action editor switch removal, 2026-10-19
+
+Refreshed `guide-creating-actions/generated-action-review.png` from the running
+local UI after removing the editor's Enabled switch. The app page's Visibility
+switch remains the action on/off control; model and widget exposure settings
+remain in the editor. The repository link is masked and account navigation is
+excluded. No action was saved, approved, toggled, or deployed during this refresh.
+Raw capture: `docs-captures/2026-10-19/remove-enabled/`.

@@ -3,7 +3,7 @@ title: Authenticate end users with your own identity provider
 description: Turn on end-user authentication for your Adobe LLM App so a supported LLM platform signs the user in with your identity provider before calling protected actions.
 ---
 
-# Authenticate End Users with Your Own Identity Provider {#authentication}
+# Authenticate end users with your own identity provider {#authentication}
 
 >[!IMPORTANT]
 >
@@ -11,13 +11,13 @@ description: Turn on end-user authentication for your Adobe LLM App so a support
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-By default every action on your app is public: any LLM platform that has your MCP server URL can call it, and your handler cannot identify the end user.
+By default, every action in your app is public. Any LLM platform with your MCP server URL can call those actions, and your handler cannot identify the end user.
 
 Turn on authentication when an action needs to know which end user is asking — for example, to return their orders, entitlements, or account details. The LLM platform signs the user in with **your** identity provider (IdP), sends the resulting access token with every call, and your handler receives the verified identity.
 
-**Journey:** Copy the resource identifier → configure your identity provider → turn on authentication → set an auth mode for each action → deploy → read the identity in your handler → test the protected app.
+**In this guide:** Learn how to connect your identity provider and choose which actions require sign-in. Use the verified identity in your handlers, deploy the app, and test sign-in and protected actions.
 
-This is an advanced branch, not part of the first-run journey. Complete [Create your first app automatically](/help/guides/create-app.md) and [Deploy your app](/help/guides/deploy-your-app.md) first.
+Authentication setup is an advanced task. Complete [Infrastructure setup](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
 
 ## How it works
 
@@ -45,17 +45,17 @@ You bring your own identity provider. Your deployed app is only an OAuth 2.1 **r
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-Authentication is configured **per environment**. **[!UICONTROL Stage]** and **[!UICONTROL Production]** hold independent settings, so you can verify the configuration against a development IdP tenant before enabling it on **[!UICONTROL Production]**.
+Configure authentication **per environment**. **[!UICONTROL Stage]** and **[!UICONTROL Production]** hold independent settings. Verify the configuration against a development IdP tenant before enabling authentication on **[!UICONTROL Production]**.
 
 ## Before you begin
 
 - An OAuth 2.1 or OpenID Connect identity provider that issues **JWT** access tokens signed with an asymmetric algorithm. Opaque tokens and HMAC-signed tokens are not supported. See [Token requirements](/help/reference/authentication-reference.md#token-requirements).
-- Administrator access to that identity provider, so you can register an API and a client.
+- Administrator access to that identity provider to register an API and a client.
 - Your app deployed at least once to the environment you are configuring. The deployed MCP server URL is the value your tokens must be scoped to.
 
 ## Copy the resource identifier
 
-Your app's **resource identifier** is its MCP server URL. Every access token your identity provider issues for this app must name that exact URL as its audience — that binding is what stops a token minted for another service from being replayed against your app.
+Your app's **resource identifier** is its MCP server URL. Every access token your identity provider issues for the app must name that exact URL as its audience. This audience binding prevents use of a token issued for another service.
 
 1. Open the App Detail page.
 2. Scroll to **[!UICONTROL Test the app]**.
@@ -63,7 +63,7 @@ Your app's **resource identifier** is its MCP server URL. Every access token you
 
 ![App Detail — copy the staging MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Keep this value: you need it in your identity provider in the next step. Paste the copied URL rather than retyping it. The audience check is an exact string match, including any path component, so a single character difference causes every token to fail validation.
+Keep the copied MCP server URL for the identity provider configuration in the next step. Paste the URL rather than retyping it. The audience check requires an exact string match, including the path. A single character difference causes every token to fail validation.
 
 >[!NOTE]
 >
@@ -71,16 +71,16 @@ Keep this value: you need it in your identity provider in the next step. Paste t
 
 ## Configure your identity provider
 
-Exact steps differ by provider, but every provider needs the same four things.
+The steps vary by provider. Configure the following four items.
 
-1. **Register your app as an API (resource).** Set its identifier — the value the provider puts in the token's `aud` claim — to the MCP server URL you copied. Providers label this field variously, commonly *Identifier* or *Audience*. Do not use a generic value such as `api`; the identifier must be unique to this app, or a token issued for another service can be replayed against it.
-2. **Define the scopes** you want to gate actions with, for example `orders:read` or `profile:read`. Use one scope per meaningful permission, so an action only asks for what it needs.
+1. **Register your app as an API (resource).** Set its identifier — the value the provider puts in the token's `aud` claim — to the copied MCP server URL. Providers commonly label this field *Identifier* or *Audience*. Use an identifier unique to the app, not a generic value such as `api`, to prevent use of tokens issued for another service.
+2. **Define the scopes** that protect your actions, for example `orders:read` or `profile:read`. Use one scope per meaningful permission so each action requests only the access it needs.
 3. **Support PKCE.** LLM platforms send a `code_challenge` with `code_challenge_method=S256` on every authorization request, so your authorization server must support S256 PKCE and advertise `"code_challenge_methods_supported": ["S256"]` in its metadata.
-4. **Allow the LLM platform to register as a client.** Supported LLM platforms create their own OAuth client against your authorization server, so enable dynamic client registration if your provider offers it. Otherwise create a public client manually and supply its client ID — and secret, only if your provider requires confidential-client authentication — during connector setup on the platform. Register the redirect URI the platform documents; for [!DNL Claude]'s hosted surfaces that is `https://claude.ai/api/mcp/auth_callback`. Some platforms issue a distinct redirect URI for each connector the user creates, [!DNL ChatGPT] among them, so read the value from the connector setup screen and register it before the first sign-in. An unregistered redirect URI causes your authorization server to reject the authorization request outright.
+4. **Choose how the LLM platform identifies its OAuth client.** Use Client ID Metadata Documents (CIMD) if your provider supports the platform's requirements, dynamic client registration (DCR), or a pre-registered OAuth client. Supply a client ID and secret only when your chosen method requires them. Register the exact redirect URI documented or displayed by the platform; for [!DNL Claude]'s hosted surfaces that is `https://claude.ai/api/mcp/auth_callback`. [!DNL ChatGPT] may use a stable or connector-specific callback depending on the provider's advertised capabilities, so copy its displayed URI rather than guessing. See the current [ChatGPT authentication documentation](https://developers.openai.com/plugins/build/auth) and [Claude authentication documentation](https://claude.com/docs/connectors/building/authentication).
 
 >[!IMPORTANT]
 >
->Your identity provider's issuer, JWKS, authorization, and token endpoints must all be reachable over public HTTPS. Both the LLM platform and your deployed app fetch metadata from your provider directly, so an identity provider behind a VPN or an IP allowlist cannot complete the sign-in. A firewall or web application firewall in front of your provider is a common cause, and it can break the flow even when your app itself is reachable.
+>Your identity provider's issuer, JWKS, authorization, and token endpoints must all be reachable over public HTTPS. Both the LLM platform and your deployed app fetch metadata directly from your provider. A VPN, IP allowlist, firewall, or web application firewall that blocks those requests prevents sign-in, even if the app itself remains reachable.
 
 ## Turn on authentication
 
@@ -88,14 +88,14 @@ Exact steps differ by provider, but every provider needs the same four things.
 2. In **[!UICONTROL Workspace]**, choose **[!UICONTROL Stage]** or **[!UICONTROL Production]**.
 3. Turn on **[!UICONTROL Enable authentication]**.
 4. Under **[!UICONTROL Core settings]**, enter:
-   - **[!UICONTROL Issuer]** — your identity provider's issuer URL, which is also the value it puts in each token's `iss` claim. This is required, must be HTTPS, and is also published as your app's authorization server so LLM platforms can discover where to send users. Only one identity provider is supported per app.
+   - **[!UICONTROL Issuer]** — your identity provider's HTTPS issuer URL, which is also the value it puts in each token's `iss` claim. The platform requires this URL and publishes the issuer as the app's authorization server for LLM client discovery. Each app supports one identity provider.
    - **[!UICONTROL Scopes supported]** — every scope this app's actions are allowed to require. Mirror the scopes you defined in your identity provider.
 5. **[!UICONTROL Advanced settings]** is optional. Set **[!UICONTROL JWKS URI]** only when your signing keys are not where your authorization server's metadata advertises them; otherwise the app discovers them automatically.
 6. Select **[!UICONTROL Save]**.
 
 ![Authentication — enable authentication and complete the core settings](/help/assets/guide-authentication/auth-core-settings.png)
 
-For what each field accepts, see [Authentication settings](/help/reference/authentication-reference.md#authentication-settings).
+For field requirements, see [Authentication settings](/help/reference/authentication-reference.md#authentication-settings).
 
 ## Choose an auth mode for each action
 
@@ -103,45 +103,47 @@ When you turn on **[!UICONTROL Enable authentication]**, every action currently 
 
 | Mode | Behavior |
 |------|----------|
-| **[!UICONTROL None]** | Public. The action is callable without a token. |
-| **[!UICONTROL Required]** | Gated. The action is only callable with a valid token that carries every scope you list for it. Unauthenticated callers are challenged to sign in. |
+| **[!UICONTROL None]** | Public. Callers do not need a token. |
+| **[!UICONTROL Required]** | Protected. Callers need a valid token that carries every listed scope. The runtime challenges unauthenticated callers to sign in. |
 | **[!UICONTROL Optional]** | Callable anonymously, but the action also advertises that it supports sign-in. Your handler decides per call whether to serve a generic result or ask the user to sign in for a personalized one. |
 
 ![Authentication — set an auth mode and scopes for each action](/help/assets/guide-authentication/auth-per-action.png)
 
 Actions already set to **[!UICONTROL Required]** or **[!UICONTROL Optional]** keep their existing mode.
 
-For a **[!UICONTROL Required]** or **[!UICONTROL Optional]** action, add the **[!UICONTROL Scopes]** it needs. Every scope must already appear in **[!UICONTROL Scopes supported]** above; otherwise the app would require a permission it does not advertise to LLM platforms. Saving is blocked until the mismatch is resolved.
+For a **[!UICONTROL Required]** or **[!UICONTROL Optional]** action, add the **[!UICONTROL Scopes]** it needs. Every scope must already appear in **[!UICONTROL Scopes supported]** so the app advertises each required permission to LLM platforms. The platform blocks saving until you resolve any scope mismatch.
 
-**[!UICONTROL Scopes supported]** is the authority for this list. If you remove a scope from it, that scope is removed from every action that required it as soon as you make the change — so add a scope there first, then assign it to an action.
+**[!UICONTROL Scopes supported]** controls the available scopes. Removing a scope from that list immediately removes the scope from every action that required it. Add each scope to the list before assigning the scope to an action.
 
-**[!UICONTROL Require auth on all actions]** sets every action to **[!UICONTROL Required]**. Clearing it returns every action to **[!UICONTROL None]**.
+Selecting **[!UICONTROL Require auth on all actions]** changes **[!UICONTROL None]** actions to **[!UICONTROL Required]**, but preserves actions already set to **[!UICONTROL Optional]**. To require sign-in for every action, change any remaining **[!UICONTROL Optional]** rows to **[!UICONTROL Required]** individually. Clearing the checkbox returns every action to **[!UICONTROL None]**.
 
 Select **[!UICONTROL Save]** when you are done. Auth mode and scope changes save alongside the app-level settings.
 
 >[!IMPORTANT]
 >
->Turning **[!UICONTROL Enable authentication]** back off discards this per-action configuration for the selected environment — every action's mode and scopes are cleared, not remembered. Turning it on again starts over from all-**[!UICONTROL Required]**.
+>Turning **[!UICONTROL Enable authentication]** off clears every action's auth mode and scopes for the selected environment. The platform does not retain those settings. Turning authentication on again sets all actions to **[!UICONTROL Required]**.
 
 >[!NOTE]
 >
->Setting every action to **[!UICONTROL None]** does not disable authentication. No call is refused in that state, but the app still advertises your authorization server to LLM platforms, so a client can offer the user a sign-in that grants no additional access. To make the app fully public, turn **[!UICONTROL Enable authentication]** off and deploy.
+>Setting every action to **[!UICONTROL None]** does not disable authentication. No action requires sign-in in that state, but the app still advertises your authorization server to LLM platforms. A client may offer a sign-in that grants no additional access. To make the app fully public, turn **[!UICONTROL Enable authentication]** off and deploy.
 
-Mixing modes across one app — some actions public, others gated — is supported, and [!DNL ChatGPT] applies each action's mode individually: only the gated actions prompt the user to sign in.
+[!DNL ChatGPT] supports mixed auth modes within one app and applies each action's mode individually. Public actions do not prompt for sign-in; protected actions prompt as needed.
 
->[!IMPORTANT]
+[!DNL Claude] also supports mixed apps through **lazy authentication**. With **[!UICONTROL Sign in when needed]** selected during connector setup, public actions remain usable anonymously and the platform asks for sign-in when a **[!UICONTROL Required]** action is called. An app whose actions are all **[!UICONTROL Required]** requires sign-in before use. See [LLM platform behavior](/help/reference/authentication-reference.md#platform-behavior) for the distinction between a required action and an optional handler requesting sign-in.
+
+>[!NOTE]
 >
->[!DNL Claude] is the exception. It applies authentication per connector rather than per action, so if any action on the app is set to **[!UICONTROL Required]** or **[!UICONTROL Optional]**, [!DNL Claude] asks the user to sign in before using the connector at all, including the actions set to **[!UICONTROL None]**. To keep an action public for [!DNL Claude] users, host it on a separate app.
+>The current runtime supports this mixed-authentication behavior, verified against version 1.1.5. Older deployed apps may require a runtime update and redeployment. Some UI builds still show a legacy warning that Claude requires authentication for the whole connector. Verify the deployed runtime and use Claude's current **[!UICONTROL Sign in when needed]** option rather than relying on the warning.
 
 ## Deploy the change
 
 Authentication changes take effect on this app's next deploy. **Deploy the app again** to the environment you configured. See [Deploy your app](/help/guides/deploy-your-app.md).
 
-Your MCP server URL does not change, so any plugin or connector you already created continues to work. It is now gated, so its users are asked to sign in the next time they use it.
+Your MCP server URL does not change. Refresh the connection's metadata and verify that its authentication settings match the app's new configuration. A platform may require you to reconnect or recreate the connection when its authentication method changes.
 
 ## Read the identity in your handler
 
-A verified identity reaches your handler as the second argument. It is present whenever the caller sent a valid token, regardless of the action's auth mode, so an **[!UICONTROL Optional]** action can personalize its result when a token is present and still return a result when it is not.
+A verified identity reaches your handler as the second argument whenever the caller sends a valid token, regardless of the action's auth mode. An **[!UICONTROL Optional]** action can use that identity to personalize results when available and return an anonymous result otherwise.
 
 Use `getAuthenticatedUser` to read the signed-in user:
 
@@ -164,9 +166,9 @@ module.exports = async ({ orderId }, extra) => {
 };
 ```
 
-You do not need to verify the token yourself. For a **[!UICONTROL Required]** action, the runtime blocks every call that lacks a valid token carrying the scopes you listed, so the handler only ever runs for an authorized caller. Use `hasScope` when you want to branch on a permission rather than rely on the gate — for example, in an **[!UICONTROL Optional]** action.
+The runtime verifies the token for you. For a **[!UICONTROL Required]** action, it blocks every call that lacks a valid token with the listed scopes. The handler runs only for an authorized caller. Use `hasScope` to choose handler behavior based on a permission — for example, in an **[!UICONTROL Optional]** action.
 
-An **[!UICONTROL Optional]** action can ask the user to sign in mid-conversation by returning `extra.challengeAuth()`. This is available only on **[!UICONTROL Optional]** actions:
+To request sign-in during a conversation, return `extra.challengeAuth()` from the handler. The helper is available only on **[!UICONTROL Optional]** actions:
 
 ```javascript
 module.exports = async ({ signIn }, extra) => {
@@ -186,23 +188,23 @@ module.exports = async ({ signIn }, extra) => {
 };
 ```
 
-Decide whether to escalate from an explicit input parameter, as `signIn` does here, rather than by inspecting the user's wording.
+Use an explicit input parameter, such as `signIn` in this example, to decide when to request authentication. Do not infer that decision from the user's wording.
 
-Set `error` to match the condition you are reporting. Use `invalid_token` when the caller has no valid session and needs to sign in, as in the example above, and `insufficient_scope` when the caller is already signed in but the token lacks a scope the action needs. The LLM platform chooses the wording of the prompt the user sees, and how far that wording varies with this value differs by platform — so send the code that describes the condition accurately.
+Set `error` to match the reported condition. Use `invalid_token` when the caller has no valid session and needs to sign in, as in the example above. Use `insufficient_scope` when the caller is signed in but the token lacks a required scope. Each LLM platform chooses the prompt wording and how to respond to the error code. Send the code that accurately describes the condition.
 
-Challenge only when the identity you need is genuinely missing, as the `!extra.authInfo` check does here. A handler that challenges unconditionally cannot be satisfied by signing in, so the user is asked to authenticate again on every call.
+Request authentication only when the required identity is missing, as the `!extra.authInfo` check does in this example. Signing in does not resolve an unconditional challenge: the handler requests authentication again on every call.
 
 >[!NOTE]
 >
->On [!DNL ChatGPT], a sign-in raised this way asks the user to reconnect the connector rather than to grant an additional permission. On [!DNL Claude] the user signs in before any action runs, so an action never needs to raise one.
+>`extra.challengeAuth()` returns a tool-result challenge for [!DNL ChatGPT]. [!DNL Claude] instead needs an HTTP authentication challenge before the handler runs. For an operation that requires sign-in across supported platforms, use a **[!UICONTROL Required]** action. Keep a separate **[!UICONTROL None]** action for the public experience if needed.
 
-Keep the identity server-side. Pass only what the widget needs into `structuredContent`, and never put the access token there — see [Customize a generated handler](/help/guides/customize-handler.md).
+Keep the identity server-side. Pass only the data the widget needs into `structuredContent`. Never include an access token in `structuredContent`. See [Customize a generated handler](/help/guides/customize-handler.md).
 
 For the full contract, see [Handler auth API](/help/reference/authentication-reference.md#handler-auth-api).
 
 ## Test the protected app
 
-Your existing plugin or connector picks up the change after the deploy. To set one up from scratch:
+Your existing plugin or connector uses the updated configuration after deployment. To create a new connection, follow the instructions for your platform:
 
 ### [!DNL ChatGPT]
 
@@ -214,22 +216,21 @@ In the **[!UICONTROL New Plugin]** dialog, set **[!UICONTROL Authentication]** t
 | All set to **[!UICONTROL Required]** | **[!UICONTROL OAuth]** |
 | Any other combination | **[!UICONTROL Mixed]** |
 
-![ChatGPT — select the authentication mode for the plugin](/help/assets/guide-authentication/chatgpt-authentication-mode.png)
-
 An **[!UICONTROL Optional]** action always accepts anonymous calls, so an app that contains one is never fully gated — choose **[!UICONTROL Mixed]** even if every action is set to **[!UICONTROL Optional]**. Only **[!UICONTROL Required]** refuses unauthenticated callers.
 
 See [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) for the rest of the dialog.
 
 ### [!DNL Claude]
 
-Add the custom connector, then select **[!UICONTROL Connect]** and complete the sign-in your identity provider presents. There is no authentication choice to make — [!DNL Claude] gates the whole connector whenever any action is gated. See [Test the Claude connector](/help/guides/test-in-claude.md).
+Add the custom connector and review its authentication settings. For a mixed public/protected app, choose **[!UICONTROL Sign in when needed]** when available. To request sign-in before connector use, select **[!UICONTROL Sign in now]**. The dialog varies by account or organization; see [Test the Claude connector](/help/guides/test-in-claude.md).
 
 ### Verify
 
 - The platform redirects you to your own identity provider's sign-in page.
 - A protected action returns user-specific data after sign-in.
 - A protected action prompts you to sign in when you are signed out.
-- On [!DNL ChatGPT], an action set to **[!UICONTROL None]** still responds without signing in. On [!DNL Claude], the whole connector is gated.
+- On a mixed app, an action set to **[!UICONTROL None]** still responds without signing in. In [!DNL Claude], verify the public action with **[!UICONTROL Sign in when needed]**.
+- After sign-in, retry the protected action and confirm that the runtime enforces the expected permissions.
 
 If sign-in does not start, or a token is rejected, see [Troubleshooting](/help/reference/troubleshooting.md#authentication).
 
@@ -237,8 +238,8 @@ If sign-in does not start, or a token is rejected, see [Troubleshooting](/help/r
 
 - Grant the narrowest scope that each action needs. Do not reuse one broad scope across every action.
 - Keep your client secret in your identity provider and on the LLM platform's connector configuration. Never put it in action metadata, handler code, widget JavaScript, or source control.
-- Treat token claims as input from an external system. Validate anything you read out of `authInfo.extra` before using it in a query.
-- Authorize as well as authenticate. A valid token proves who the user is, not that they may see a particular record — check ownership in your handler before returning data.
+- Treat token claims as input from an external system. Validate values from `authInfo.extra` before using those values in a query.
+- Authorize as well as authenticate. A valid token proves the user's identity, not permission to read a particular record. Check ownership in your handler before returning data.
 - Do not log tokens, complete claim sets, or user identifiers.
 - Return safe errors. Do not surface upstream identity provider responses or stack traces to the user.
 - Set up and verify **[!UICONTROL Stage]** against a non-production identity provider tenant before enabling authentication on **[!UICONTROL Production]**.

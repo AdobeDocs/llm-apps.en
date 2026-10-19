@@ -1,9 +1,9 @@
 ---
-title: Create your first LLM App automatically
-description: Create an Adobe LLM App from your website, review the generated actions, deploy it, and test it in a supported LLM platform such as ChatGPT.
+title: Infrastructure setup
+description: Create an Adobe LLM App using Adobe managed infrastructure or provide two empty GitHub repositories for the platform to initialize.
 ---
 
-# Create Your First App Automatically {#create-first-app}
+# Infrastructure setup {#create-first-app}
 
 >[!IMPORTANT]
 >
@@ -11,198 +11,135 @@ description: Create an Adobe LLM App from your website, review the generated act
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-The platform turns your website into a fully functional app. It proposes actions, writes handler code and tests, creates EDS widgets, and sends the generated files to two [!DNL GitHub] repositories that you own.
+Infrastructure is the technical foundation for your app: the repositories that store its code and the services that run its action handlers and deliver its widgets to users.
 
-Allow approximately 15 minutes for generation. At the end of this tutorial, you will have a deployed app that you can test in a supported LLM platform such as [!DNL ChatGPT].
+As explained in the [overview](/help/overview/overview.md#key-concepts), an **action handler** performs a task, such as finding products, while a **widget** presents the result as an interactive experience in the conversation.
 
-**Journey:** Confirm requirements → create two repositories → create the app → review generated actions → deploy to Stage → test the plugin → connect production systems.
+[!DNL LLM Apps] stores handler and widget source code in two separate [!DNL GitHub] repositories:
 
-## Before you begin
+- **Action repository** — contains the server-side handlers and their tests.
+- **Widget repository** — contains the code and styles for the interactive widgets.
 
-Complete all [LLM Apps requirements](/help/overview/overview.md#requirements) before starting this tutorial.
+For example, a product-search handler retrieves matching products, and its widget displays them as product cards. The repositories store that code; Adobe I/O Runtime runs the deployed handlers, and Edge Delivery Services serves the widgets.
 
-This tutorial creates an LLM App for [Frescopa Coffee](https://frescopa.coffee/).
+The setup wizard prepares these repositories and connects the services your app needs. We recommend starting with **Adobe managed infrastructure**, the fastest way to get started. Adobe creates and hosts the repositories for your action handlers and widgets. You do not need to set up repositories yourself.
 
-## Create two empty repositories
+Alternatively, provide two empty [!DNL GitHub] repositories in your own account or organization. The platform initializes them with the required project files; you do not need to prepare action or widget code beforehand.
 
-The platform needs two empty repositories. Create both under the same [!DNL GitHub] account or organization:
+**In this guide:** Learn how to choose an infrastructure option and create your app with the setup wizard. After setup, continue to [Create actions](/help/guides/creating-actions.md).
 
-- **Handler repository** — stores action handlers and tests. For example, `my-brand-llm-app`.
-- **EDS repository** — stores generated widget blocks and styles. For example, `my-brand-llm-app-eds`.
+Creating the app does **not** start action generation. Start action generation separately from the app page.
 
-Go to [github.com/new](https://github.com/new) for each repository.
+## Open the create-app wizard
 
-Do not initialize either repository with a README, `.gitignore`, or license. The platform prepares the required project structure.
+Open [Adobe LLM Apps](https://experience.adobe.com/llm-apps). From the welcome page, select **[!UICONTROL Get started]**. If you already have an app open, use the app selector and select **[!UICONTROL Create new app]**.
 
->[!TIP]
->
->Use repository names that identify the app and the purpose of each repository. This makes them easier to recognize in the app-creation dialog.
+The **[!UICONTROL Create your LLM App]** wizard starts with **[!UICONTROL Get started]**. Choose how to set up the technical environment.
 
-## Start the app
+![Create your LLM App — choose between Adobe managed infrastructure and connecting your own repositories](/help/assets/guide-infrastructure/setup-choice.png)
 
-1. Open [Adobe LLM Apps](https://experience.adobe.com/#/@llmapps/llm-apps/) and select **[!UICONTROL Create App]**.
-2. Enter the **[!UICONTROL LLM App Name]** and an optional description.
-3. Select the **[!UICONTROL Analytics region]**.
+| Infrastructure option | Select in the wizard | What it means |
+|---|---|---|
+| **Adobe managed infrastructure** | **[!UICONTROL Let us handle it]** | Adobe creates and hosts the repositories for a trial setup. Code access is available on request, and you can move to your own repositories later. |
+| **Your own repositories** | **[!UICONTROL I'll set it up myself]** | You provide two empty GitHub repositories and grant access through the wizard. The platform initializes one for action handlers and the other for widgets. |
 
-   >[!IMPORTANT]
-   >
-   >The analytics region cannot be changed after the app is created.
+Both options support automatic action generation later. Neither option requires you to write actions manually.
 
-4. In **[!UICONTROL Build My App]**, select **[!UICONTROL Build my app automatically]**.
-5. In **[!UICONTROL your website]**, enter your website URL including the `https://` protocol. The platform analyzes this site to determine useful actions and representative sample results.
+## Use Adobe managed infrastructure {#adobe-managed-infrastructure}
 
-![Create LLM App — app details and Build My App enabled](/help/assets/guide-onboarding-agent/app-details-onboarding.png)
+Use this option to try the app without first creating repositories or installing [!DNL GitHub] Apps yourself.
 
-## Give [!DNL LLM Apps] access to the repositories
-
-The Adobe LLM Apps [!DNL GitHub] App gives [!DNL LLM Apps] access to the repositories you select.
-
->[!NOTE]
->
->Connecting a [!DNL GitHub] organization is a one-time setup. If the organization already appears in the dialog, use **[!UICONTROL Manage repos on GitHub]** instead of connecting it again.
-
-### Connected organization
-
-If the Adobe LLM Apps [!DNL GitHub] App was already installed before you created the repositories:
-
-1. Select the connected organization.
-2. Select **[!UICONTROL Manage repos on GitHub]**.
-3. Add the two repositories to the existing [!DNL GitHub] App installation.
-4. Return to [!DNL LLM Apps] and refresh the repository lists.
-
-### First-time connection only
-
-If the organization does not appear in the dialog:
-
-1. Select **[!UICONTROL Connect a GitHub org]**.
-2. Install the Adobe LLM Apps [!DNL GitHub] App.
-3. Choose **[!UICONTROL Only select repositories]** and select the two repositories.
-4. Return to the Create LLM App dialog.
-
-If you cannot install or update the [!DNL GitHub] App, ask an organization administrator.
-
-## Select the repositories
-
-1. Under **[!UICONTROL Boilerplate Repository]**, select the organization and the empty handler repository.
-2. Under **[!UICONTROL EDS Repository]**, select the organization and the empty EDS repository.
-
-   ![Build My App — select the GitHub organization, Boilerplate Repository, and EDS Repository](/help/assets/guide-onboarding-agent/repos-selected.png)
-
-3. Under **[!UICONTROL Terms & Conditions]**, check **[!UICONTROL I accept the Adobe Developer Terms]**.
+1. Select **[!UICONTROL Let us handle it]**.
+2. Select **[!UICONTROL Next step]**.
+3. Complete [App details](#app-details).
 4. Select **[!UICONTROL Create App]**.
 
-## Complete the EDS setup
+The app page shows **[!UICONTROL Setting up your app]** while Adobe prepares the repositories and connects the widget site. The UI indicates that setup usually takes 1–2 minutes; actions, testing, and deployment remain unavailable until setup is ready.
 
-When the selected EDS repository is empty, [!DNL LLM Apps] initializes it with the AEM boilerplate. The dialog then asks you to install AEM Code Sync before trying to create the app again.
+![App setup — Adobe is preparing the app infrastructure](/help/assets/guide-infrastructure/provisioning.png)
 
-1. In the message below the EDS repository, select **[!UICONTROL Install AEM Code Sync]**.
-2. On [!DNL GitHub], install AEM Code Sync and grant it access to the EDS repository.
+If setup fails, read the error and select **[!UICONTROL Retry]**. If the page cannot check progress, setup continues in the background; select **[!UICONTROL Check again]** to reconnect.
 
-   On the **AEM Code Sync registered** confirmation page, under **[!UICONTROL Site users]**, select **[!UICONTROL + Add user]** and add the email address you use to sign in to [!DNL LLM Apps] with the **[!UICONTROL admin]** role. Then select **[!UICONTROL Finish setup]** at the bottom of the page.
+When setup completes, continue with [Create actions](/help/guides/creating-actions.md).
 
-   ![AEM Code Sync registered — add yourself as a Site user with the admin role](/help/assets/guide-onboarding-agent/aem-code-sync-site-users-admin.png)
+## Connect your own repositories {#your-own-repositories}
 
-3. Return to the Create LLM App dialog.
+Select **[!UICONTROL I'll set it up myself]**, then **[!UICONTROL Next step]**. This path has four wizard steps:
 
-![Create LLM App — empty EDS repository initialized and AEM Code Sync required](/help/assets/guide-onboarding-agent/install-aem-code-sync.png)
+**Get started → Action infrastructure setup → Widget infrastructure setup → App details.**
 
-You must be an administrator for the EDS site. If the dialog reports that you are not an administrator:
+You need access to the selected repositories and permission to install or configure the required [!DNL GitHub] Apps. For organization-owned repositories, an administrator may need to approve access.
 
-![Create LLM App — EDS administrator access required](/help/assets/guide-onboarding-agent/eds-admin-required.png)
+Create two empty repositories: one for action handlers and one for widgets. Do not initialize either with a README, license, or `.gitignore`. The platform adds the required project structure when you validate each repository in the wizard.
 
-1. Select **[!UICONTROL Open AEM Live Admin]**.
-2. Add yourself as an administrator for the EDS site by clicking on the **[!UICONTROL + Add User(s)]** button.
-
-   ![Create LLM App — Add you as an EDS Admin](/help/assets/guide-onboarding-agent/add-eds-admin.png)
-
-3. Return to [!DNL LLM Apps], refresh the EDS repository, and select **[!UICONTROL Create App]** again.
-
-After the repository and administrator checks pass, [!DNL LLM Apps] creates the app and starts generating actions.
-
-## Wait for Actions generation
-
-Go to **[!UICONTROL Actions]** page, from the left. The Actions page shows **Discovering actions for your conversational experience** while the agent analyzes the website and generates the app. Generation usually takes approximately 15 minutes. You can leave this page and return later.
-
-![Actions — generating recommendations](/help/assets/guide-onboarding-agent/actions-generating.png)
-
-During generation, [!DNL LLM Apps]:
-
-1. Analyzes the website and identifies useful customer intents.
-2. Creates action metadata, including descriptions and input parameters.
-3. Generates a handler and tests for each action in the handler repository.
-4. Generates an EDS widget for each action in the EDS repository.
-5. Prepares the actions for your review.
-
-The generated handlers initially use sample data derived from the website. They demonstrate the complete experience but do not connect to your production systems.
-
-## Review the generated actions
-
-When generation finishes, the Actions page displays the generated actions and widget previews. Each action has an **[!UICONTROL AI-generated action, needs review]** badge.
-
-![Actions — generated actions ready for review](/help/assets/guide-onboarding-agent/actions-ready-for-review.png)
-
-For each action:
-
-1. Select **[!UICONTROL Review]**.
-2. Review the name, description, parameters, annotations, generated handler, and widget.
-3. Select **[!UICONTROL Mark as reviewed]**. This merges the generated pull requests.
-4. Return to the Actions page and repeat for the remaining actions.
-
-![Generated action — ready to mark as reviewed](/help/assets/guide-onboarding-agent/generated-action-review.png)
-
-When all actions are reviewed, select **[!UICONTROL Go to App page]**.
-
-![Actions — all generated actions reviewed](/help/assets/guide-onboarding-agent/actions-reviewed.png)
+If you already have compatible action and EDS projects, you can connect those instead, but existing code is not required.
 
 >[!NOTE]
 >
->Generated code is a starting point that you own. You can change action metadata, handlers, tests, widget JavaScript, and widget styles after review.
+>For an empty repository, validation writes the initial project files. Choose repositories intended for this app before selecting **[!UICONTROL Validate repository]**.
 
-## Deploy the app
+### Set up the action infrastructure
 
-1. Return to the App Detail page.
-2. Select **[!UICONTROL Deploy]**.
-3. Select **[!UICONTROL Stage]** as the target environment.
-4. Select **[!UICONTROL Deploy]**.
+The action repository contains the server-side handlers and tests that run when an LLM platform invokes an action.
 
-![Deploy — select the Stage environment](/help/assets/guide-onboarding-agent/deploy-stage.png)
+1. Under **[!UICONTROL Actions source]**, select **[!UICONTROL GitHub]**. The other code sources are not currently available.
+2. Answer **[!UICONTROL Do you have a GitHub repository already created?]**:
+   - Select **[!UICONTROL Yes, I will use a repo already created]** to connect a compatible existing project or an empty repository.
+   - Select **[!UICONTROL I don't have a repository yet]**, then **[!UICONTROL Create repositories on GitHub]**, to create an empty action repository. Return to the wizard afterward.
+3. Connect the repository to the Adobe LLM Apps [!DNL GitHub] App:
+   - If no organization is connected, select **[!UICONTROL Install on GitHub]**.
+   - If an organization is already connected, select **[!UICONTROL Connect repository]** and add the repository to that installation.
+4. On [!DNL GitHub], choose **[!UICONTROL Only select repositories]** and grant access only to the repositories used by this app.
+5. Return to the wizard. Under **[!UICONTROL Select repository]**, choose the **[!UICONTROL Organization]** and **[!UICONTROL Repository]**.
+6. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the Adobe LLM Apps boilerplate. An existing repository must contain a compatible actions project.
+7. After validation succeeds, select **[!UICONTROL Next step]**.
 
-Wait while [!DNL LLM Apps] prepares, builds, and publishes the app.
+![Action infrastructure setup — choose GitHub and connect an action repository](/help/assets/guide-infrastructure/action-repository.png)
 
-![Deploy — deployment pipeline running](/help/assets/guide-onboarding-agent/deploy-running.png)
+If an organization or repository is missing, use **[!UICONTROL Connect another org]** or **[!UICONTROL Connect another repository]** in its picker. After changing access on [!DNL GitHub], select **[!UICONTROL Refresh organizations and repositories]**.
 
-![Deploy — successful staging deployment](/help/assets/guide-onboarding-agent/deploy-successful.png)
+### Set up the widget infrastructure
 
-After deployment, the **[!UICONTROL Test the app]** section displays the staging MCP server URL. Select **[!UICONTROL Copy URL]**.
+Widgets are optional visual responses attached to actions, such as product cards or booking forms. The wizard connects an [!DNL Edge Delivery Services] (EDS) repository to host them.
 
-![App Detail — copy the staging MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
+1. Under **[!UICONTROL Widget source]**, select **[!UICONTROL Select widget repository manually]**.
+2. Under **[!UICONTROL Code source]**, select **[!UICONTROL GitHub]**.
+3. Choose whether you already have a repository. If not, select **[!UICONTROL Create repositories on GitHub]**, create an empty widget repository, and return to the wizard.
+4. Install or configure the Adobe LLM Apps [!DNL GitHub] App for this repository, as you did for the action repository.
+5. Select its **[!UICONTROL Organization]** and **[!UICONTROL Repository]**. Do not select the action repository.
+6. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the AEM boilerplate. An existing repository must be a compatible EDS project.
+7. Select **[!UICONTROL Install AEM Code Sync]** and grant AEM Code Sync access to the widget repository.
+8. On the installation confirmation page, use the setup wizard to add yourself as an administrator of the EDS site.
+9. Return to [!DNL LLM Apps] and select **[!UICONTROL Validate AEM Code Sync installation]**.
+10. When **[!UICONTROL AEM Code Sync installed]** appears, select **[!UICONTROL Next step]**.
 
-## Test in [!DNL ChatGPT]
+>[!NOTE]
+>
+>The wizard marks **[!UICONTROL Use Cloud Manager Edge Delivery Services]** as **[!UICONTROL Coming soon]** and does not allow selection. Use the manual widget-repository option.
 
-Follow [Test in ChatGPT](/help/guides/test-in-chatgpt.md) to create a plugin using the staging MCP server URL.
+If validation does not detect AEM Code Sync, confirm that AEM Code Sync has access to the selected widget repository and that you added yourself as a site administrator. Then validate again.
 
-Ask a question that matches one of the generated actions. Verify that:
+## Enter app details {#app-details}
 
-- [!DNL ChatGPT] selects the expected action.
-- The widget renders and contains the expected sample data.
-- Widget controls produce the expected follow-up behavior.
-- The text response accurately summarizes the result.
+Both infrastructure options finish with **[!UICONTROL App details]**.
 
-![ChatGPT — generated LLM App plugin response](/help/assets/guide-onboarding-agent/chatgpt-generated-app.png)
+![App details — enter an app name, select an AEM program, and choose the analytics data region](/help/assets/guide-infrastructure/app-details.png)
 
-You now have a fully functional, working end-to-end app.
+1. Enter the **[!UICONTROL LLM App Name]**. Use a name that identifies the brand or experience, such as *Frescopa Coffee*.
+2. Select the **[!UICONTROL AEM program]** the app belongs to. If you have access to only one program, the wizard selects that program automatically.
+3. Under **[!UICONTROL Analytics data region]**, choose **[!UICONTROL United States (US)]** or **[!UICONTROL Europe (EU)]**.
+4. Select **[!UICONTROL Create App]**.
 
-## Make the app production-ready
+>[!IMPORTANT]
+>
+>The AEM program and analytics data region cannot be changed after the app is created. The analytics region determines where the app's analytics data is stored.
 
-The generated app uses sample data. Before using it with customers:
+If no AEM program is available, ask your administrator for access. If loading the programs fails, select **[!UICONTROL Retry loading programs]**.
 
-1. **Connect your systems** — [customize each generated handler](/help/guides/customize-handler.md) to replace sample data with calls to your APIs or data sources.
-2. **Protect credentials** — store API URLs and credentials in managed runtime configuration, never in source code or widget JavaScript.
-3. **Validate data** — validate action arguments and API responses, add request timeouts, and return safe error messages.
-4. **Update the widgets** — keep each widget aligned with its handler's `structuredContent`, then apply your branding and accessibility requirements. See [Customize a generated widget](/help/guides/widgets.md).
-5. **Test the handlers** — cover valid input, invalid input, empty results, API failures, and the data shape expected by the widget.
-6. **Verify in Stage** — redeploy and test every action through the [!DNL ChatGPT] plugin.
-7. **Deploy to Production** — after Stage testing succeeds, deploy to Production and create or update the plugin with the production MCP server URL.
+The wizard opens the app page after creation. With Adobe managed infrastructure, wait for infrastructure setup to finish before continuing.
 
-To add a capability that the platform did not create, see [Create an action from scratch](/help/guides/create-action.md).
+## Next: create the actions
 
+Your app now has its infrastructure, but no generated actions yet. Continue with [Create actions](/help/guides/creating-actions.md) to analyze a website or choose manual action creation.
+
+For the relationship between action metadata, handlers, widgets, and the deployed MCP server, see [How an app is wired together](/help/guides/app-architecture.md).

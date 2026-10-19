@@ -40,14 +40,14 @@ The **[!UICONTROL Create your LLM App]** wizard starts with **[!UICONTROL Get st
 
 | Infrastructure option | Select in the wizard | What it means |
 |---|---|---|
-| **Adobe managed infrastructure** | **[!UICONTROL Let us handle it]** | Adobe creates and hosts the repositories for a trial setup. Code access is available on request, and you can move to your own repositories later. |
+| **Adobe managed infrastructure** | **[!UICONTROL Let us handle it]** | Adobe creates and manages the repositories and connected services for your app. Code access is available on request. |
 | **Your own repositories** | **[!UICONTROL I'll set it up myself]** | You provide two empty GitHub repositories and grant access through the wizard. The platform initializes one for action handlers and the other for widgets. |
 
 Both options support automatic action generation later. Neither option requires you to write actions manually.
 
 ## Use Adobe managed infrastructure {#adobe-managed-infrastructure}
 
-Use this option to try the app without first creating repositories or installing [!DNL GitHub] Apps yourself.
+Use this option to let Adobe set up and manage the repositories and connected services for your app. You do not need to create repositories or install [!DNL GitHub] Apps yourself.
 
 1. Select **[!UICONTROL Let us handle it]**.
 2. Select **[!UICONTROL Next step]**.

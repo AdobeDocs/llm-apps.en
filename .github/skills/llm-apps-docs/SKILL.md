@@ -37,6 +37,7 @@ only the behavior the available evidence supports.
 ## Authoring rules
 
 - Lead first-time users through **Infrastructure setup**, then **Create actions**. The create-app wizard sets up infrastructure only; **[!UICONTROL Build actions automatically]** and **[!UICONTROL Build my actions]** start website-based action generation afterward, from the app page. Use **Adobe managed infrastructure** for the option labeled **[!UICONTROL Let us handle it]** in the UI.
+- Describe Adobe managed infrastructure neutrally as infrastructure Adobe creates and manages. Do not label it as a trial, temporary setup, or non-production-only option, and do not make unconfirmed claims about production eligibility.
 - Organize navigation around user journeys and outcomes, not implementation topics.
 - Near the beginning of each guide, use **In this guide:** followed by one or two plain-language sentences that explain the task and next step. Prefer "Learn how to..." over future-tense promises. Do not use **Journey:** labels or arrow-separated step lists.
 - Do not use internal codenames (for example, "Onboarding Agent") in customer-facing docs — that capability is never exposed in the product UI. Describe it generically (for example, "the platform") and use exact current UI copy such as **[!UICONTROL Build my actions]** for controls.

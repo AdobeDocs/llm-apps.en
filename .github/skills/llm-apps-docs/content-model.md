@@ -55,7 +55,7 @@ Starts from an observable symptom.
 
 - **Adobe LLM Apps** — full product name on first mention.
 - **LLM App** — one app managed by the product.
-- **Adobe managed infrastructure** — trial infrastructure created and hosted by Adobe; select **Let us handle it** in the create-app wizard.
+- **Adobe managed infrastructure** — infrastructure created and managed by Adobe; select **Let us handle it** in the create-app wizard. Do not describe this option as trial-only or make unconfirmed claims about production eligibility.
 - **I'll set it up myself** — wizard option for connecting your own repositories, not a requirement to write actions manually. The default path starts with two empty repositories that the platform initializes; compatible existing projects are optional.
 - **Build actions automatically** — recommended action-creation choice on the app page after infrastructure setup.
 - **Build my actions** — button that starts website-based action generation.

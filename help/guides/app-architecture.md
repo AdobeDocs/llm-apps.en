@@ -1,6 +1,6 @@
 ---
 title: How an app is wired together
-description: A closer look at how the pieces you own — action metadata, handler code, and widgets — come together into one running LLM app, at build time and at runtime.
+description: Learn how action metadata, handler code, and widgets come together into one running LLM app, at build time and at runtime.
 ---
 
 # How an app is wired together {#app-architecture}
@@ -11,69 +11,47 @@ description: A closer look at how the pieces you own — action metadata, handle
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-## In one sentence
+An **LLM App** exposes actions through the **Model Context Protocol (MCP)**. A supported LLM platform discovers the actions, invokes a handler when needed, and can display an interactive widget with the result. Actions can also return text without a widget.
 
-An **LLM App** is a set of **Actions** (each one a tool exposed over the **Model Context Protocol**, or **MCP**) that you publish to a single endpoint. A chat host like [!DNL ChatGPT] discovers those tools, calls them mid-conversation, and renders an **interactive widget** with the result — right inside the chat.
+**In this guide:** You'll learn how action metadata, handler code, and separately hosted widgets work together. Use this model when you customize a handler or widget and deploy the app.
 
-## The whole wiring, build → run
+## Infrastructure and action creation
 
-**Diagram 1 — build time.** You own three separate surfaces; the platform fuses them into one deployable app.
+During [infrastructure setup](/help/guides/create-app.md), the recommended fastest trial path is **Adobe managed infrastructure**, labeled **[!UICONTROL Let us handle it]**. Adobe creates and hosts the repositories; code access is available on request.
 
-```
-┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────────────┐
-│ 1  LLM Apps UI      │   │ 2  Action Handler   │   │ 3  Widget repo      │
-│                     │   │    repo             │   │                     │
-│ Create, edit, and   │   │                     │   │ Each widget is an   │
-│ manage your action  │   │ Business logic —    │   │ EDS block,          │
-│ definitions here    │   │ built from our      │   │ published to a      │
-│ (metadata)          │   │ boilerplate         │   │ public URL on       │
-│                     │   │                     │   │ *.aem.page          │
-│                     │   │ Returns content     │   │                     │
-│                     │   │ (for the LLM) +     │   │                     │
-│                     │   │ structuredContent   │   │                     │
-│                     │   │ (for the widget)    │   │                     │
-└─────────────────────┘   └─────────────────────┘   └─────────────────────┘
-           │                         │                         │
-           └─────────────────────────┼─────────────────────────┘
-                                     ▼
-                       ┌─────────────────────────────┐
-                       │ LLM Apps deploy pipeline    │
-                       │ Combines the 3 surfaces     │
-                       │ into one running app        │
-                       └─────────────────────────────┘
-                                     │
-                                     ▼
-                 ┌─────────────────────────────────────────┐
-                 │ ONE MCP server on Adobe I/O Runtime     │
-                 │ https://<ns>.adobeioruntime.net/.../mcp │
-                 └─────────────────────────────────────────┘
-```
+For your own infrastructure, start with two empty repositories: one for handlers and one for Edge Delivery Services (EDS) widgets. The platform initializes them with the appropriate boilerplates. Compatible existing projects are an optional alternative, not a prerequisite.
 
-- **LLM Apps UI** — where you create, edit, and manage each Action's definition: its **code identifier** (a fixed slug you set once here, e.g. `my_action`, that ties this same Action together across the UI, the handler, and the widget), description, input schema, widget choice, and CSP/visibility flags. No code.
-- **Action Handler repo** — the server-side repo (scaffolded from our boilerplate) where you write the business logic. Every handler function returns two things: `content` (plain text the *LLM* reads) and `structuredContent` (the data object the *widget* reads).
-- **Widget repo** — the EDS repo where each widget lives as a block and gets published to a public `*.aem.page` URL. Each block uses [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk), the bridge between the widget and the host/server. It implements the **MCP Apps specification** — the underlying protocol — behind a simple API, and it abstracts away the LLM host itself, so the same widget works unmodified in [!DNL ChatGPT], [!DNL Claude], Gemini, or any other MCP host.
+Infrastructure setup does not generate actions. Afterward, select **[!UICONTROL Build actions automatically]** and **[!UICONTROL Build my actions]** on the app page, or create actions yourself. See [Create actions](/help/guides/creating-actions.md).
 
-**Diagram 2 — runtime.** What happens on every message the user sends, once that one server is live. Shown with [!DNL ChatGPT] as the example host — the same sequence plays out for any MCP host, such as [!DNL Claude].
+## What you configure and deploy
 
-```
-┌── ChatGPT  (the MCP host) ──────────────────────────────────────────────┐
-│  1  tools/list  >  sees `my_action` + its description + input schema    │
-│  2  user asks   >  "I need help with …"                                 │
-│  3  model picks >  the description matches -> calls this tool           │
-│  4  tools/call  >  { name: "my_action", arguments: {situation, ...} }   │
-└─────────────────────────────────────────────────────────────────────────┘
-                                     │
-                 routes by CODE IDENTIFIER  ->  my_action
-                                     ▼
-┌── Adobe I/O Runtime ────────────────────────────────────────────────────┐
-│  actions/my_action/index.js  --  your handler runs                      │
-│  returns  { content -> text for the model , structuredContent -> data } │
-└─────────────────────────────────────────────────────────────────────────┘
-                                     │
-                                     ▼
-┌── Rendered inside the conversation ─────────────────────────────────────┐
-│  5  render      >  ChatGPT renders the Widget repo's EDS block          │
-│  The EDS block reads the structuredContent the Action Handler repo      │
-│  returned, and draws the interactive card — live, inside the chat.      │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+| Surface | What it contains | How it is used |
+|---|---|---|
+| **Action metadata in LLM Apps** | Code identifier, description, input parameters, annotations, visibility, and widget configuration | Deployment writes the metadata into `actions.json` in the handler build. |
+| **Handler repository** | Server-side functions under `actions/`, supporting data, and tests | Webpack bundles the handlers and metadata into the MCP server deployed to Adobe I/O Runtime. |
+| **EDS repository** | Widget blocks, styles, page content, and SDK scripts | The widget is loaded from its configured HTTPS URLs. EDS content remains separately hosted; it is not bundled into the handler deployment. |
+
+The action's immutable **code identifier**, not its display name, identifies the action in MCP calls and links it to handler code. For example, `search_products` can resolve to `actions/search_products/index.js`; generated code uses the hyphenated folder `actions/search-products/index.js`, which the runtime also recognizes.
+
+An EDS block is likewise commonly stored under `blocks/search-products/`. Its page URL is configured separately and does not have to match the action identifier. Automatically generated widgets use a page such as `/eds-widgets/search-products-demo`. Use the actual **[!UICONTROL Script URL]** and **[!UICONTROL Widget URL]** configured for your action.
+
+>[!NOTE]
+>
+>When metadata defines an action but no matching handler exists, the runtime registers a default handler with empty text and an empty data object. Seeing an action in the action list does not prove that its business logic is implemented.
+
+## What happens when an action runs
+
+1. The LLM platform discovers actions through MCP `tools/list`, including their names, descriptions, and input schemas. Discovery does not have to happen on every user message.
+2. When an action is needed, the platform sends a `tools/call` request using its code identifier and arguments.
+3. The server validates the supported input-schema rules and invokes the matching handler on Adobe I/O Runtime.
+4. The handler returns `content` and, when needed, `structuredContent`. `content` provides a model-readable response; `structuredContent` provides an object the widget can render. Both are part of the action result, so neither is a place for secrets.
+5. For an EDS widget, the host loads the widget resource. Its `scripts/aem-embed.js` entry point fetches the configured EDS page's `.plain.html` content and loads the scripts, styles, and blocks.
+6. The SDK calls the block's `decorate(block, bridge)` function. The block reads `await bridge.toolResult` and renders the result's `structuredContent`.
+
+The [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk) bridge uses the MCP Apps protocol to connect a widget to its host. Widget rendering and interactive capabilities depend on the supported LLM platform; an MCP connection alone does not guarantee widget support.
+
+## Summary
+
+Action metadata defines the capability, the handler implements its server-side behavior, and the separately hosted widget displays its result. Keep these contracts aligned when you change the app.
+
+Generated handlers use representative data, not a production integration. Before going live, [customize the handler](/help/guides/customize-handler.md), [customize the widget](/help/guides/widgets.md), and [deploy and test](/help/guides/deploy-your-app.md) the complete experience.

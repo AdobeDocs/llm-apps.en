@@ -8,7 +8,68 @@ Source filenames do not need to match final filenames. The skill maps screenshot
 
 Each guide below declares its own output directory. Use the one for the section the capture belongs to.
 
-# Onboarding guide
+# Infrastructure setup and creating actions
+
+Current articles: `help/guides/create-app.md` and `help/guides/creating-actions.md`.
+
+Captured from the user-requested running local UI on 2026-10-19, with the matching
+UI/API source checked. These captures are not a claim of Production parity.
+Raw captures and locally archived obsolete assets remain under
+`docs-captures/2026-10-19/`.
+
+| Output directory | Filename | State |
+|---|---|---|
+| `help/assets/guide-infrastructure/` | `setup-choice.png` | Get started, with both infrastructure choices visible |
+| `help/assets/guide-infrastructure/` | `app-details.png` | Adobe managed path, blank app name and unselected AEM program, analytics region visible |
+| `help/assets/guide-infrastructure/` | `action-repository.png` | Own-repository path, GitHub chosen and repository connection instructions visible |
+| `help/assets/guide-infrastructure/` | `provisioning.png` | Adobe managed infrastructure being prepared |
+| `help/assets/guide-creating-actions/` | `build-choice.png` | Automatic action creation selected and public Frescopa website entered |
+| `help/assets/guide-creating-actions/` | `generating.png` | Generation running, time estimate and Go to actions visible |
+
+Crop wizard captures below their content to remove empty canvas. Capture the action
+choice and progress as standalone regions, excluding app IDs, account navigation,
+program names, repository names, and runtime URLs. The action-choice crop excludes
+the start button because the original frame caught its disabled-to-enabled transition.
+Do not repaint controls to change their state.
+
+The earlier app-creation and action-review capture entries below describe the
+retired combined flow, not required checkpoints for the current split journey.
+Refresh review screenshots from the documentation fixture when generation completes;
+do not approve or deploy it without permission.
+
+## Full documentation review, 2026-10-19
+
+The generated fixture reached the review stage. No actions were approved, no
+pull requests were merged, no deployment was started, and sample authentication
+and variable edits were discarded without saving.
+
+Raw captures: `docs-captures/2026-10-19/full-review/`.
+Prior versions and obsolete screenshots: its `retired/` subdirectory.
+
+Refreshed or added:
+
+- `guide-create-action/action-basic-info.png`: current creation form with Search Products, its derived identifier, and read-only annotations.
+- `guide-create-action/action-analytics-user-intent.png`: collection enabled with the default anonymized-summary instructions.
+- `guide-create-action/widget-metadata.png`: current EDS block type and a non-sensitive example sandbox domain.
+- `guide-create-action/widget-template-urls.png`: example script and widget URLs, not live repository URLs.
+- `guide-create-action/widget-permissions.png` and `widget-csp.png`: current capability and domain controls.
+- `guide-creating-actions/actions-ready-for-review.png`: generated action cards, cropped above sample personal/contact data and below account navigation.
+- `guide-creating-actions/generated-action-review.png`: current three-tab saved editor; repository link masked, shell/account navigation cropped.
+- `guide-authentication/auth-core-settings.png`: unsaved `https://auth.example.com`, `catalog:read`, and `profile:read`.
+- `guide-authentication/auth-per-action.png`: table-only crop showing None, Required, Optional, and one assigned scope. The legacy Claude warning is excluded; the guide explains that UI/runtime discrepancy.
+- `guide-app-variables/variables-empty.png` and `add-variable-dialog.png`: current empty workspace and an unsaved GREETING_PREFIX example.
+- `guide-onboarding-agent/deploy-stage.png`: current target selector, app name removed; no deployment triggered.
+- `guide-onboarding-agent/app-mcp-url.png`: current test card, all runtime URLs masked.
+- `guide-deploy/deployment-history.png`: current history table without app identifiers.
+
+The three retained variable row/update/delete screenshots were visually reviewed
+against the current implementation; their fields and controls still match. The
+retained ChatGPT product-result image is illustrative, not a setup-screen claim.
+Outdated ChatGPT/Claude setup screenshots were removed instead of presented as
+current. Their instructions now link to the vendors' current public documentation;
+authenticated third-party setup was not re-run.
+
+# Legacy onboarding captures
 
 Output directory: `help/assets/guide-onboarding-agent/`
 

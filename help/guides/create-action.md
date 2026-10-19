@@ -3,7 +3,7 @@ title: Create an action from scratch
 description: Define action metadata, implement its handler, connect an EDS widget, test it, and deploy it with Adobe LLM Apps.
 ---
 
-# Create an Action from Scratch {#create-action-from-scratch}
+# Create an action from scratch {#create-action-from-scratch}
 
 >[!IMPORTANT]
 >
@@ -17,9 +17,9 @@ description: Define action metadata, implement its handler, connect an EDS widge
 
 Use this guide to add a capability that the platform did not create. You will define the action in [!DNL LLM Apps], write its handler in the linked repository, add a widget if needed, test it, and deploy it.
 
-**Journey:** Plan the action → create its metadata → write the handler → connect the widget → test locally → deploy and test the plugin.
+**In this guide:** You'll define an action, write its handler, and connect a widget if needed. Then you'll test it locally, deploy the app, and try the action in a supported LLM platform.
 
-For your first app, start with [Create your first app automatically](/help/guides/create-app.md).
+For your first app, start with [Infrastructure setup](/help/guides/create-app.md), then [Create actions](/help/guides/creating-actions.md). The latter explains automatic generation from a website and how to choose manual creation.
 
 ## Before you begin
 
@@ -62,7 +62,7 @@ Keep related but different tasks separate. Product search and product purchase s
 
 Open the app and select **[!UICONTROL Actions]**, then select **[!UICONTROL Create Action]**.
 
-The editor contains **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs.
+The creation dialog contains **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs. Expand each section to configure its fields.
 
 ### Enter basic information
 
@@ -72,6 +72,8 @@ Enter:
 
 - **[!UICONTROL Action name]** — a short task name, such as *Search Products*.
 - **[!UICONTROL Description]** — explain when to use the action and what it returns.
+
+The dialog derives a **[!UICONTROL Code identifier]** from the name, such as `search-products`. It is fixed after creation and must be unique within the app. Use this exact identifier for the handler folder.
 
 A useful description is specific:
 
@@ -114,7 +116,7 @@ For actions with widgets, add **[!UICONTROL Widget description]**. This is diffe
 - **[!UICONTROL Expose to AI model]** lets the model select the action.
 - **[!UICONTROL Show as widget in app surface]** displays the configured widget.
 
-Disable widget visibility when the action returns text only.
+For a text-only action, also select **[!UICONTROL No widget]** under **[!UICONTROL Widget Metadata]** > **[!UICONTROL Type]**. Visibility controls do not choose the action's widget type.
 
 ### Add input parameters
 
@@ -145,13 +147,15 @@ Use stable parameter names. Changing a name also requires changing the handler a
 
 Enable **[!UICONTROL Collect user intent]** when you want analytics to include a summary of the conversation that led to the action.
 
+It is enabled by default. Review **[!UICONTROL User intent description]**, which contains the instructions used to request that summary. Keep the instructions limited to non-sensitive, anonymized intent and reflect your data collection in your privacy policy. The description accepts up to 2,000 characters.
+
 ![Create Action — user intent analytics](/help/assets/guide-create-action/action-analytics-user-intent.png)
 
 For complete field definitions, see [Action and widget fields](/help/reference/reference-docs.md).
 
 ## Configure the widget
 
-Skip this section for a text-only action.
+For a text-only action, open **[!UICONTROL Widget Metadata]** and set **[!UICONTROL Type]** to **[!UICONTROL No widget]**. You can then skip the remaining widget settings.
 
 Open **[!UICONTROL Widget Metadata]**.
 
@@ -159,11 +163,16 @@ Open **[!UICONTROL Widget Metadata]**.
 
 Configure:
 
-- **Type** — select EDS.
-- **Widget domain** — the EDS origin hosting the widget.
+- **[!UICONTROL Type]** — select **[!UICONTROL Edge Delivery Services block]** for an interactive widget.
+- **[!UICONTROL Widget domain]** — the widget's sandbox origin. The UI identifies it as required for app submission and unique per app; it is not the same as the EDS page URL.
 - **Prefers border** — requests a bordered container in the host.
-- **Script URL** — the EDS widget entry point.
-- **Widget URL** — the published EDS page for this action.
+
+Expand **[!UICONTROL Template URLs]** and enter:
+
+- **[!UICONTROL Script URL]** — the EDS widget entry point.
+- **[!UICONTROL Widget URL]** — the published EDS page for this action.
+
+![Create new action — script and widget URLs for an EDS widget](/help/assets/guide-create-action/widget-template-urls.png)
 
 Typical URLs are:
 
@@ -177,7 +186,13 @@ https://main--<repo>--<owner>.aem.live/<widget-page>
 
 Grant only required browser permissions and CSP domains.
 
-![Create Action — permissions and CSP](/help/assets/guide-create-action/widget-permissions-csp.png)
+Expand **[!UICONTROL Permissions (MCP specific)]** only if the widget needs browser capabilities such as geolocation. Leave unused permissions off.
+
+![Create new action — optional browser permissions](/help/assets/guide-create-action/widget-permissions.png)
+
+Under **[!UICONTROL CSP Configuration]**, add the origins required for assets and network requests. A widget that loads external resources may not render if its CSP is incomplete.
+
+![Create new action — content security policy domain lists](/help/assets/guide-create-action/widget-csp.png)
 
 If the EDS project or widget page does not exist yet, complete [Bring your own EDS project](/help/guides/bring-your-own-eds.md), then return to the action.
 
@@ -186,6 +201,8 @@ If the EDS project or widget page does not exist yet, complete [Bring your own E
 Select **[!UICONTROL Create new action]**. The action appears on the Actions page with a **Not deployed** badge.
 
 At this point, the metadata exists, but the action still needs a handler.
+
+When you reopen the saved action, the editor has **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]**, and **[!UICONTROL Analytics]** tabs. Use **[!UICONTROL Save changes]** to save later edits. The creation dialog and saved-action editor have different layouts.
 
 ## Implement the handler
 
@@ -255,35 +272,43 @@ The shape must match what the EDS block reads from `bridge.toolResult`.
 
 ### Connect an API
 
-Keep protected API access in the server-side handler. Load configuration from the runtime environment and use a fixed HTTPS origin.
+Keep API calls in the server-side handler. This example calls a public product API whose HTTPS origin is stored in an [app variable](/help/guides/app-variables.md) named `PRODUCT_API_ORIGIN`. It accepts the `query` and `category` parameters defined above, requires at least one of them, and does not require credentials.
 
 ```javascript
-const API_ORIGIN = process.env.PRODUCT_API_ORIGIN;
-const API_TOKEN = process.env.PRODUCT_API_TOKEN;
+const { getVariable } = require('@adobe/llm-apps-runtime');
 
-module.exports = async ({ query = '' } = {}) => {
-  const normalizedQuery = String(query).trim();
-  if (!normalizedQuery || normalizedQuery.length > 200) {
+module.exports = async ({ query = '', category = '' } = {}, extra) => {
+  const normalizedQuery = typeof query === 'string' ? query.trim() : '';
+  const normalizedCategory = typeof category === 'string' ? category.trim() : '';
+  if (typeof query !== 'string' || typeof category !== 'string'
+      || (!normalizedQuery && !normalizedCategory)
+      || normalizedQuery.length > 200 || normalizedCategory.length > 100) {
     return {
+      isError: true,
       content: [{ type: 'text', text: 'Enter a valid product search.' }],
       structuredContent: { products: [], total: 0 }
     };
   }
 
-  if (!API_ORIGIN || !API_TOKEN) {
+  const apiOrigin = getVariable(extra, 'PRODUCT_API_ORIGIN');
+  if (!apiOrigin) {
     throw new Error('Product API configuration is unavailable.');
   }
 
-  const origin = new URL(API_ORIGIN);
+  const origin = new URL(apiOrigin);
   if (origin.protocol !== 'https:') {
     throw new Error('Product API configuration must use HTTPS.');
   }
 
   const url = new URL('/v1/products', origin);
-  url.searchParams.set('query', normalizedQuery);
+  if (normalizedQuery) {
+    url.searchParams.set('query', normalizedQuery);
+  }
+  if (normalizedCategory) {
+    url.searchParams.set('category', normalizedCategory);
+  }
 
   const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${API_TOKEN}` },
     signal: AbortSignal.timeout(8000)
   });
 
@@ -319,7 +344,7 @@ module.exports = async ({ query = '' } = {}) => {
 };
 ```
 
-Do not put API credentials in source code, action metadata, widget JavaScript, logs, or user-facing errors.
+Do not put API credentials in source code, action metadata, widget JavaScript, logs, or user-facing errors. The **[!UICONTROL Variables & Secrets]** UI currently supports only non-sensitive variables, not secrets. Do not store an API token in a variable. If your upstream API requires credentials, arrange an approved server-side credential mechanism before connecting it.
 
 For production code, validate the complete upstream response before mapping approved fields into `structuredContent`.
 
@@ -383,9 +408,8 @@ See [Bring your own EDS project](/help/guides/bring-your-own-eds.md).
 
 1. Commit and push the handler and widget changes.
 2. [Deploy the app](/help/guides/deploy-your-app.md) to Stage.
-3. [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md).
+3. Test the app in [ChatGPT](/help/guides/test-in-chatgpt.md) or [Claude](/help/guides/test-in-claude.md).
 4. Verify prompts that should and should not invoke the action.
 5. After Stage succeeds, deploy to Production.
 
 If metadata exists without a matching handler, deployment registers the action with a default stub. Add the handler before making the action available to users.
-- [Guide: Set Up the Widget (EDS)](/help/guides/widgets.md)

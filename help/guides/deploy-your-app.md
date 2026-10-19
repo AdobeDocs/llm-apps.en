@@ -3,7 +3,7 @@ title: Deploy your app
 description: Learn how to deploy your Adobe LLM App to staging and production using the LLM Apps UI.
 ---
 
-# Deploy Your App {#deploy-your-app}
+# Deploy your app {#deploy-your-app}
 
 >[!IMPORTANT]
 >
@@ -11,9 +11,9 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Once you have written your handler code and pushed it to your linked repository, you can deploy the app from the [!DNL LLM Apps] UI.
+Once you have reviewed generated actions or pushed your own handler code to the linked repository, deploy the app from [!DNL LLM Apps]. For generated actions, review and merge the generated work before deploying.
 
-This is a shared step for every journey. After deployment, continue to [test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) or [test the Claude connector](/help/guides/test-in-claude.md).
+**In this guide:** You'll deploy your app to Stage, follow the deployment result, and copy its MCP server URL for testing. After testing succeeds, you can deploy to Production.
 
 ## Start the deployment
 
@@ -32,8 +32,6 @@ The deployment runs four steps:
 3. **Build app** — installs dependencies and builds the latest repository code.
 4. **Publish** — publishes the app to [!DNL Adobe I/O Runtime].
 
-![Deploy — deployment pipeline running](/help/assets/guide-onboarding-agent/deploy-running.png)
-
 >[!NOTE]
 >
 >If an action has metadata in the UI but no matching handler file in the repository, it is still registered. Invocations use a default stub handler until you add the real code.
@@ -42,13 +40,11 @@ The deployment runs four steps:
 
 When all steps complete, the dialog shows **Deploy successful**.
 
-![Deploy — successful deployment](/help/assets/guide-onboarding-agent/deploy-successful.png)
-
 Click **Close** to dismiss the dialog. Scroll down to the **[!UICONTROL Test the app]** section on the App Detail page:
 
 ![App Detail — copy the MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 
-Each deployed environment shows an MCP server URL. Select **[!UICONTROL Copy URL]** and use it to create a plugin in the target LLM platform.
+Each deployed environment shows an MCP server URL. Select **[!UICONTROL Copy URL]** and use it to create a plugin or connector in the target LLM platform.
 
 The **Deployment history** section shows the last 10 deployments:
 
@@ -56,6 +52,12 @@ The **Deployment history** section shows the last 10 deployments:
 
 Each row shows the target **Environment** (Stage or Production), **Status** (Success or Failed), and the **Deployed at** date. You can use this table to track when deployments happened and verify that the
 latest deployment succeeded.
+
+## Deploy configuration changes
+
+Changes to action metadata, the **[!UICONTROL Enabled]** or **[!UICONTROL Visibility]** controls, authentication, and app variables take effect on the next deployment to that environment. Saving a setting does not update the deployed MCP server by itself.
+
+Check the target environment every time. Deploying to Stage does not deploy the same changes to Production.
 
 ## Next step
 

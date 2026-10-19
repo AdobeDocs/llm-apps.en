@@ -28,10 +28,10 @@ If Production conflicts with source or plans, document Production and report the
 
 ## Authoring rules
 
-- Lead first-time users through automatic app creation (the **[!UICONTROL Build my app automatically]** flow).
+- Lead first-time users through **Infrastructure setup**, then **Create actions**. The create-app wizard sets up infrastructure only; **[!UICONTROL Build actions automatically]** and **[!UICONTROL Build my actions]** start website-based action generation afterward, from the app page. Use **Adobe managed infrastructure** for the option labeled **[!UICONTROL Let us handle it]** in the UI.
 - Organize navigation around user journeys and outcomes, not implementation topics.
-- State the journey sequence near the beginning of each guide and provide the next shared step.
-- Do not use internal codenames (for example, "Onboarding Agent") in customer-facing docs — that capability is never exposed in the product UI. Describe it generically (for example, "the platform") and use exact UI copy such as **[!UICONTROL Build my app automatically]** for controls.
+- Near the beginning of each guide, use **In this guide:** followed by one or two plain-language sentences explaining what the reader will do and the next step. Do not use **Journey:** labels or arrow-separated step lists.
+- Do not use internal codenames (for example, "Onboarding Agent") in customer-facing docs — that capability is never exposed in the product UI. Describe it generically (for example, "the platform") and use exact current UI copy such as **[!UICONTROL Build my actions]** for controls.
 - [!DNL Adobe LLM Apps] is platform-agnostic — its MCP server works with any supported LLM platform, not only [!DNL ChatGPT]. Do not phrase general or illustrative claims as if [!DNL ChatGPT] were the only target (for example, prefer "a supported LLM platform such as [!DNL ChatGPT]" over "ChatGPT" alone). Only name [!DNL ChatGPT] explicitly in content that is genuinely and currently [!DNL ChatGPT]-specific: the dedicated [Test in ChatGPT guide](/help/guides/test-in-chatgpt.md), its direct cross-links/procedural steps, and [!DNL ChatGPT]-specific reference or troubleshooting content.
 - Explain a technical concept when the user first encounters it; link to deeper concept or reference material.
 - Keep tutorials linear, how-to guides task-focused, and reference pages factual.

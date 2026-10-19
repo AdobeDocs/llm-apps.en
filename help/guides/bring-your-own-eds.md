@@ -1,9 +1,10 @@
 ---
 title: Bring your own Edge Delivery Services project
 description: Connect an existing Adobe Edge Delivery Services project to an Adobe LLM Apps action.
+hidefromtoc: true
 ---
 
-# Bring Your Own EDS Project {#bring-your-own-eds}
+# Bring your own EDS project {#bring-your-own-eds}
 
 >[!IMPORTANT]
 >
@@ -11,20 +12,22 @@ description: Connect an existing Adobe Edge Delivery Services project to an Adob
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-Use this guide when you already have an Edge Delivery Services (EDS) project or when you created an app without building it automatically.
+Use this guide to connect a compatible existing Edge Delivery Services (EDS) project or to add a widget to an action you created yourself. An existing project is optional: the default own-infrastructure path starts with two empty repositories that the platform initializes during [infrastructure setup](/help/guides/create-app.md).
 
 If the platform created your widget automatically, follow [Customize a generated widget](/help/guides/widgets.md) instead. The generated project already includes the SDK files, block, content, and action configuration described here.
 
-**Journey:** Prepare the EDS project → install the SDK → build and publish the block → configure the action → deploy and test.
+**In this guide:** You'll prepare your EDS project, install the SDK, and build and publish a widget. Then you'll connect it to an action and test it in your deployed app.
 
 ## Before you begin
 
 You need:
 
-- An EDS repository with [AEM Code Sync](https://github.com/apps/aem-code-sync) installed.
+- An AEM boilerplate-compatible EDS repository with [AEM Code Sync](https://github.com/apps/aem-code-sync) installed and a configured content source.
 - Permission to add dependencies and create blocks in that repository.
 - Permission to configure response headers for the EDS site.
 - An action in [!DNL LLM Apps] with a handler that returns `structuredContent`.
+
+When linking an existing repository, the platform checks for `scripts/aem.js`, `blocks/`, `styles/styles.css`, and `head.html`. The embed also imports `scripts/scripts.js` and calls its exported `decorateMain` function to prepare blocks. Keep that EDS block-loading contract intact; the presence of the required files alone does not prove that a heavily customized project will render correctly.
 
 ## Install the LLM Apps SDK
 
@@ -34,15 +37,17 @@ From the EDS project root:
 npm install @adobe/llmapps-sdk
 ```
 
-The package copies the widget entry point and bridge implementation into the project:
+The package's postinstall hook copies the widget entry point, bridge implementation, and supporting Adobe libraries into the project:
 
 ```text
 scripts/
 ├── aem-embed.js
-└── llmapps-sdk.js
+├── llmapps-sdk.js
+├── alloy-base.min.js
+└── alloy-standalone.min.js
 ```
 
-The Script URL used by the action points to `scripts/aem-embed.js`.
+The Script URL used by the action points to `scripts/aem-embed.js`, not `scripts/llmapps-sdk.js`. Verify that installation copied these files, then commit and push them with the project. The hook overwrites them when the SDK is installed or updated; do not customize the copied SDK files.
 
 ## Create the widget block
 
@@ -58,24 +63,43 @@ blocks/
 Export the standard EDS `decorate` function with the connected bridge as its second argument:
 
 ```javascript
+const PREVIEW_RESULT = {
+  records: [{ id: 'P-100', name: 'Frescopa House Blend' }]
+};
+
 export default async function decorate(block, bridge) {
-  if (bridge) {
+  if (bridge?.isConnected) {
     bridge.applyHostStyles();
   }
 
-  const result = bridge ? await bridge.toolResult : null;
-  const products = result?.structuredContent?.products ?? [];
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  const result = live ? await bridge.toolResult : null;
+  const data = live ? result?.structuredContent : PREVIEW_RESULT;
+  const records = Array.isArray(data?.records) ? data.records : [];
+
+  if (result?.isError) {
+    const message = document.createElement('p');
+    message.textContent = 'Product search is unavailable. Try again later.';
+    block.replaceChildren(message);
+    bridge.autoResize(block);
+    return;
+  }
 
   const list = document.createElement('ul');
-  products.forEach((product) => {
+  records.forEach((product) => {
     const item = document.createElement('li');
-    item.textContent = String(product.name ?? 'Product');
+    item.textContent = String(product?.name ?? 'Product');
     list.append(item);
   });
 
+  if (records.length === 0) {
+    const item = document.createElement('li');
+    item.textContent = 'No matching products were found.';
+    list.append(item);
+  }
   block.replaceChildren(list);
 
-  if (bridge) {
+  if (bridge?.isConnected) {
     bridge.autoResize(block);
   }
 }
@@ -83,17 +107,21 @@ export default async function decorate(block, bridge) {
 
 Use DOM APIs that encode text values. Do not concatenate external data into HTML.
 
+This example expects `structuredContent.records`. Match the property names and record fields returned by your handler. Check `bridge.isConnected`, not just whether a bridge exists: `toolResult` never resolves in standalone mode. In the LLM Apps preview, `bridge.hostContext.preview` indicates that the block should use its sample data.
+
 ## Author and publish the widget page
 
 Create one EDS page for the widget and add the block to that page. Publish the page.
 
-The live page URL becomes the action's Widget URL:
+The page URL becomes the action's Widget URL. For example, the default generated configuration uses the EDS preview origin:
 
 ```text
-https://main--<repo>--<owner>.aem.live/<widget-page>
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
 ```
 
-The page path does not need to match the action name, but a consistent convention makes the project easier to maintain.
+An EDS live origin such as `https://main--<repo>--<owner>.aem.live` is also usable when the page and assets are published there. Use the actual site origin; configured EDS sites can have site and organization names that differ from the GitHub repository and owner.
+
+Verify that appending `.plain.html` to the Widget URL returns the page fragment, and that the page contains the `search-products` block. The page path does not need to match the action identifier, but a consistent convention makes the project easier to maintain.
 
 ## Configure CORS
 
@@ -110,29 +138,33 @@ The widget loads the EDS page plus scripts, styles, blocks, and media across ori
 }
 ```
 
-Use the specific host origin required by your supported LLM platform. Use `*` only when the widget is intentionally public, does not use credentialed cross-origin requests, and your security requirements allow it.
+Use the actual widget sandbox origin required by the supported LLM platform, not merely the chat website's origin. Verify CORS on the `.plain.html` response and on imported JavaScript, styles, fonts, and media.
+
+The platform's automatic EDS setup configures `access-control-allow-origin: *` for public widget delivery and can replace a narrower existing value. Use that policy only for intentionally public resources without credentialed cross-origin requests and when your security requirements allow it. If you manage a restricted existing site, review its policy before connecting it; do not expose private site content to make a widget work.
 
 For EDS configuration details, see the [Configuration Service](https://aem.live/docs/config-service-setup).
 
 ## Configure the action
 
-In [!DNL LLM Apps], open the action and select **[!UICONTROL Widget Metadata]**.
+In [!DNL LLM Apps], open the action and select **[!UICONTROL LLM Widget details]**. Under **[!UICONTROL Widget information]**, set **[!UICONTROL Widget type]** to **[!UICONTROL EDS]**, then expand **[!UICONTROL Template URLs]**.
 
 Enter:
 
 - **[!UICONTROL Script URL]**
 
   ```text
-  https://main--<repo>--<owner>.aem.live/scripts/aem-embed.js
+  https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
   ```
 
 - **[!UICONTROL Widget URL]**
 
   ```text
-  https://main--<repo>--<owner>.aem.live/<widget-page>
+  https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
   ```
 
-Configure CSP domains and browser permissions using least privilege. Add only origins and capabilities required by the widget.
+Replace the examples with the same working site origin and page you verified above. Configure CSP domains and browser permissions using least privilege. The EDS origin must be allowed for both connections, such as the page-fragment fetch, and resources, such as block scripts and styles. Add other origins only when required by the widget.
+
+Select **[!UICONTROL Save changes]**, then redeploy to the environment you are testing. Saved widget configuration does not update the running MCP server until deployment.
 
 For field definitions, see [Action and widget fields](/help/reference/reference-docs.md).
 
@@ -140,8 +172,8 @@ For field definitions, see [Action and widget fields](/help/reference/reference-
 
 1. Preview the EDS page directly and verify its sample-data fallback.
 2. Test the handler locally and compare its `structuredContent` with the shape expected by the block.
-3. Deploy the app to staging.
-4. Invoke the action from [!DNL ChatGPT].
+3. Deploy the handler and action metadata to Stage. EDS code and content publication is a separate step.
+4. Invoke the action from a supported LLM platform. See [Test in ChatGPT](/help/guides/test-in-chatgpt.md) or [Test in Claude](/help/guides/test-in-claude.md).
 5. Verify loading, success, empty, and error states.
 
 If the page works directly but not in the LLM platform, check CORS, CSP, HTTPS URLs, and the `structuredContent` shape. See [Troubleshooting](/help/reference/troubleshooting.md).

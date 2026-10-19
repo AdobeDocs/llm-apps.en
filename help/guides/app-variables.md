@@ -19,14 +19,14 @@ Variables hold non-sensitive settings. Secrets are intended for sensitive values
 >
 >Currently, **only variables** are supported. Secret support is planned for a future release. Until then, **DO NOT store** passwords, API keys, access tokens, or other sensitive information **in variables**: their values are visible and copyable in the settings table.
 
-**Journey:** Add a variable or secret → read it in your handler → deploy → test.
+**In this guide:** You'll add an app variable and read it in an action handler. Then you'll deploy the app and check that the handler uses the expected value.
 
 ## Before you begin {#before-you-begin}
 
 You need:
 
 - **Access to your app's handler repository**, so you can update the handlers to read your variables if necessary.
-- **`@adobe/llm-apps-runtime` 1.1.0 or later** in that repository. Apps created since August 2026 already include it.
+- **`@adobe/llm-apps-runtime` 1.1.0 or later** in that repository. Check the version before using the helper below.
 
 To check the version, run this in your handler repository:
 
@@ -52,9 +52,6 @@ This guide uses a variable named `GREETING_PREFIX` with the value `Good day` as 
 
 1. Open your app and select **[!UICONTROL Settings]** in the left navigation.
 2. Open the **[!UICONTROL Variables & Secrets]** tab.
-
-
-
 3. In **[!UICONTROL Workspace]**, select **[!UICONTROL Stage]** or **[!UICONTROL Production]**.
 4. Select **[!UICONTROL Add]**.
 
@@ -72,8 +69,6 @@ This guide uses a variable named `GREETING_PREFIX` with the value `Good day` as 
 The variable appears in the table with its **[!UICONTROL Name]**, **[!UICONTROL Type]**, **[!UICONTROL Value]**, and **[!UICONTROL Last updated]** date. Use the copy control beside the value if you need to copy it.
 
 ![Variables & Secrets — GREETING_PREFIX saved in the Stage workspace](/help/assets/guide-app-variables/variable-added.png)
-
-
 
 >[!IMPORTANT]
 >
@@ -112,7 +107,6 @@ When your handler changes are ready, commit and push them to your app's handler 
 3. Confirm the response is `Good day, Ada!`. This confirms that the handler reads your configured variable and overrides its default greeting.
 
 To configure the other environment, select it in **[!UICONTROL Workspace]**, repeat the setup with the appropriate value, then deploy and verify there.
-
 
 >[!NOTE]
 >

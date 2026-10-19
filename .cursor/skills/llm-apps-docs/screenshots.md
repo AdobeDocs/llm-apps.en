@@ -68,9 +68,9 @@ The user should capture the relevant states from the manifest, including:
 
 1. Create App before GitHub is connected.
 2. GitHub App repository-access selection.
-3. **Build my app automatically** enabled with both repositories selected.
-4. App creation or automatic app-build startup.
-5. Actions being generated.
+3. Infrastructure choice and app details in the create-app wizard; capture action and widget repository setup separately when using your own repositories.
+4. Adobe managed infrastructure provisioning, followed by **Build actions automatically** and the public website entered on the app page.
+5. Actions being generated after selecting **Build my actions**.
 6. Generated actions ready for review.
 7. One representative action's metadata, handler, and widget.
 8. Per-action review and the all-actions-reviewed state.

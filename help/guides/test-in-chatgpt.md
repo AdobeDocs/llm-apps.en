@@ -3,7 +3,7 @@ title: Test your LLM App as a ChatGPT plugin
 description: Create a ChatGPT plugin from your Adobe LLM Apps MCP server URL and test it in a conversation.
 ---
 
-# Test Your LLM App as a [!DNL ChatGPT] Plugin {#test-in-chatgpt}
+# Test your LLM App as a [!DNL ChatGPT] plugin {#test-in-chatgpt}
 
 >[!IMPORTANT]
 >
@@ -13,20 +13,15 @@ description: Create a ChatGPT plugin from your Adobe LLM Apps MCP server URL and
 
 After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL ChatGPT] as a plugin, then test the generated actions and widgets.
 
-This is the final verification step after building, customizing, or extending an app.
+**In this guide:** You'll connect your deployed app to [!DNL ChatGPT] and test its actions and widgets in a conversation. You'll also refresh the connection after changing the app.
 
 ## Plan requirements
 
-Developer mode is available on the web for Pro, Plus, Business, Enterprise, and Education accounts. Workspace administrators can restrict access.
+Use an account and workspace that permit adding custom MCP servers. Availability and administrator controls can vary. See OpenAI's current [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt) documentation.
 
-## Enable developer mode
+## Check access to custom MCP servers
 
-In [!DNL ChatGPT]:
-
-1. Open **[!UICONTROL Settings] → [!UICONTROL Security and login]**.
-2. Turn on **[!UICONTROL Developer mode]**.
-
-The plus button on the Plugins page creates MCP-backed plugins only after developer mode is enabled. See [ChatGPT Developer mode](https://developers.openai.com/api/docs/guides/developer-mode).
+Open [ChatGPT Plugins](https://chatgpt.com/plugins) and check that you can add a custom MCP server. If your account requires developer mode, enable it using the controls available to your account. If the option is missing or blocked, ask your workspace administrator.
 
 ## Copy the MCP server URL
 
@@ -34,41 +29,35 @@ In [!DNL LLM Apps]:
 
 1. Open the App Detail page.
 2. Find **[!UICONTROL Test the app]**.
-3. Under **[!UICONTROL Staging environment]**, select **[!UICONTROL Copy URL]**.
+3. Under **[!UICONTROL Stage environment]**, select **[!UICONTROL Copy URL]**.
 
 ## Create the plugin
 
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. On the **[!UICONTROL Plugins]** tab, select **+** beside the search field.
-
-    ![ChatGPT — Plugins page](/help/assets/guide-onboarding-agent/chatgpt-plugins-page.png)
-
-3. In **[!UICONTROL New Plugin]**, enter:
+2. Select **+**, then **[!UICONTROL Add custom MCP server]**.
+3. Enter:
    - **[!UICONTROL Name]** — the plugin name.
    - **[!UICONTROL Description]** — optional.
-   - **[!UICONTROL Connection]** — select **[!UICONTROL Server URL]** and paste the MCP server URL.
-   - **[!UICONTROL Authentication]** — select **[!UICONTROL No Auth]**.
+   - The public server connection method and your app's full HTTPS MCP server URL.
+   - The authentication method that matches your app. For a public app with authentication disabled, use **[!UICONTROL No Auth]** where offered.
 
    >[!NOTE]
    >
-   >**[!UICONTROL No Auth]** applies while every action on the app is public. If you have turned on end-user authentication, select **[!UICONTROL OAuth]** when every action is set to **[!UICONTROL Required]**, and **[!UICONTROL Mixed]** for any other combination — see [Authenticate end users with your own identity provider](/help/guides/authentication.md).
+   >If you have turned on end-user authentication, select **[!UICONTROL OAuth]** when every action is set to **[!UICONTROL Required]**, or **[!UICONTROL Mixed]** for a combination of public and protected actions, where those choices are offered. See [Authenticate end users with your own identity provider](/help/guides/authentication.md).
 
 4. Select **[!UICONTROL I understand and want to continue]**.
-5. Select **[!UICONTROL Create]**.
+5. Select **[!UICONTROL Create as a plugin]**.
+6. Review the discovered tools and metadata, then install or connect the resulting plugin. Complete sign-in if your app requires it.
 
-    ![ChatGPT — create a plugin with the MCP server URL](/help/assets/guide-onboarding-agent/chatgpt-new-plugin.png)
-
-6. In the confirmation dialog, select **[!UICONTROL Connect]**.
-
-    ![ChatGPT — connect the new plugin](/help/assets/guide-onboarding-agent/chatgpt-plugin-connect.png)
+The setup UI is owned by OpenAI and can vary by account. Follow its current [connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt) if the displayed labels differ.
 
 ## Test the plugin
 
 1. Start a new chat.
-2. From the Plus menu, choose **[!UICONTROL Developer mode]** and select the plugin.
+2. Type `@` in the prompt box and select the installed plugin.
 3. Ask a question that matches one of the generated actions. For example: *Show me some coffee.*
 
-![ChatGPT — generated LLM App plugin response](/help/assets/guide-onboarding-agent/chatgpt-generated-app.png)
+![Illustrative ChatGPT response — a Frescopa action returns product cards in the conversation](/help/assets/guide-onboarding-agent/chatgpt-generated-app.png)
 
 Verify that:
 
@@ -76,6 +65,17 @@ Verify that:
 - The widget displays the expected sample data.
 - The text response matches the widget.
 - Widget controls work as expected.
+
+Also test invalid input, empty results, prompts that should not invoke the app, and any action that changes data. Review confirmation and authentication prompts rather than granting blanket approval.
+
+## Refresh after app changes
+
+After changing action descriptions, inputs, authentication, or widget configuration:
+
+1. Deploy the updated app to the same environment.
+2. Open its connection on [ChatGPT Plugins](https://chatgpt.com/plugins) and select **[!UICONTROL Refresh]**.
+3. Verify that the advertised actions changed.
+4. Start a new conversation and repeat the affected tests.
 
 ## What's next
 

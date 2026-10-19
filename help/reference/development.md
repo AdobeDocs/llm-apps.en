@@ -3,7 +3,7 @@ title: Local handler development and testing
 description: Handler project structure, local server commands, MCP testing, and unit testing for Adobe LLM Apps.
 ---
 
-# Local Handler Development and Testing {#development}
+# Local handler development and testing {#development}
 
 >[!IMPORTANT]
 >
@@ -19,9 +19,11 @@ Use this reference while developing handlers locally. For the handler result con
 - npm.
 - A local clone of the linked handler repository.
 
+For Adobe managed infrastructure, request repository access before following this reference. Local handler execution does not require Adobe credentials, but protected upstream services still require their own authorized access.
+
 ## Project structure
 
-Your linked repository follows this layout:
+The current handler boilerplate follows this layout:
 
 ```
 your-llm-app/
@@ -49,7 +51,9 @@ Key points:
 
 - **`entry.js`** is the webpack entry point. At build time it discovers every `actions/*/index.js` file and bundles them into a single `dist/index.js`. Do not modify.
 - **`actions.json`** is gitignored. The deployment pipeline writes it automatically from the action metadata in [!DNL LLM Apps].
-- **Tests** live under `test/actions/`, **not** inside `actions/`. Webpack bundles everything under `actions/` into the deployed artifact — co-locating tests would ship them to [!DNL Adobe I/O Runtime].
+- **Tests** live under `test/actions/`, **not** inside `actions/`. The build discovers handler entry points and bundles their imports; keep tests outside that discovery tree.
+- **Action paths** use the code identifier or its hyphenated form. For example, `search_products` resolves to `actions/search_products/index.js` or, for generated code, `actions/search-products/index.js`. The display name is not the lookup key.
+- **Supporting data** such as a generated `data.json` is bundled when the handler imports it.
 
 ## Local development
 
@@ -60,15 +64,60 @@ npm install
 npm run dev:local
 ```
 
-This builds the project with webpack and starts a plain Node.js HTTP server on `http://localhost:9080`. The server auto-discovers your handler files under `actions/` and registers them as MCP tools.
+This builds the project with webpack and starts a plain Node.js HTTP server on `http://localhost:9080`. Stop and rerun `npm run dev:local` after handler or local metadata changes; this command does not watch files.
+
+To use a different port:
+
+```bash
+PORT=9081 npm run dev:local
+```
 
 ### Local metadata behavior
 
-The current UI does not provide an `actions.json` download. You can run the local server without this file; it discovers handlers under `actions/` and registers them with minimal metadata.
+The current UI does not provide an `actions.json` download, even though the boilerplate README and runtime startup banner mention one. You can start the local server without a populated file: the build creates `{"actions":[]}` when it is missing, and the runtime falls back to handler discovery.
 
-Without `actions.json`, local action arguments are not validated against the UI input schema. Unit and integration tests use `test/fixtures/actions.json` for representative metadata.
+Discovery is useful for listing handlers, but it is not a complete argument-testing mode. Without an input schema, the MCP SDK calls the handler with runtime context as its first argument instead of the normal `(args, extra)` signature; supplied action arguments are not forwarded as expected.
+
+For MCP calls with arguments, create a **local-only** `actions.json` with representative metadata matching the action editor. For the boilerplate `echo` handler:
+
+```json
+{
+  "actions": [
+    {
+      "name": "echo",
+      "description": "Echo the supplied message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string" }
+        },
+        "required": ["message"]
+      }
+    }
+  ]
+}
+```
+
+When the `actions` array is nonempty, only its named actions are registered. Use each action's code identifier as `name`. Even an action with no parameters needs an object schema with `"properties": {}` to retain the normal handler signature.
+
+Local metadata does not update the UI or deployment configuration. The runtime validates supported types, required fields, enums, and array items, but not every JSON Schema constraint; validate lengths, ranges, nested objects, and business rules in the handler. The boilerplate integration tests use `test/fixtures/actions.json` as representative metadata.
+
+### Local app variables
+
+App variables reach the handler through `extra.variables`, not `process.env`. Read them with `getVariable(extra, name)` from `@adobe/llm-apps-runtime`. To simulate a non-sensitive setting after building:
+
+```bash
+npm run build
+node server/local.js \
+  --param 'LLMA_VARIABLE_NAMES=["GREETING_PREFIX"]' \
+  --param GREETING_PREFIX=Howdy
+```
+
+Both the JSON manifest and the named value are required. Include the handler in local `actions.json` with an input schema when testing its normal `(args, extra)` contract. These flags do not load app settings from the platform. See [Configure app variables and secrets](/help/guides/app-variables.md) for environment-specific deployment settings.
 
 ### Test with curl
+
+With the local `echo` metadata above, build and start the server, then run:
 
 ```bash
 # List all registered tools
@@ -77,7 +126,7 @@ curl -sX POST "http://localhost:9080" \
   -H 'accept: application/json;q=1.0, text/event-stream;q=0.5' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 
-# Call the boilerplate echo action
+# Call the boilerplate echo action (returns "Echo: hello")
 curl -sX POST "http://localhost:9080" \
   -H 'content-type: application/json' \
   -H 'accept: application/json;q=1.0, text/event-stream;q=0.5' \
@@ -94,7 +143,7 @@ Set **Transport Type** to `streamable-http` and **URL** to `http://localhost:908
 
 ## Testing
 
-Handler unit tests live under `test/actions/` and mirror the `actions/` layout:
+Handler unit tests live under `test/actions/` and call the exported function directly, without MCP schema validation:
 
 ```javascript
 // test/actions/echo.test.js
@@ -114,9 +163,12 @@ test('always returns content parts', async () => {
 Run tests with:
 
 ```bash
-npm test                                      # all tests
-npx jest test/actions/echo                   # one action only
+npm test                                 # configured Jest suite
+npm test -- --runInBand test/actions/echo.test.js  # one boilerplate action
 ```
 
-After local tests pass, push the changes and follow [Deploy changes](/help/guides/deploy-your-app.md).
+Some generated tests use Node's built-in test runner instead of Jest. Check the test imports and use the matching runner, for example `node --test test/actions/search-products.test.js` for a file importing `node:test`. Verify generated relative imports after the file is placed under `test/actions/`.
 
+Unit tests alone do not verify metadata, MCP validation, widget loading, or host behavior. Test the local endpoint with representative metadata, then test the deployed app in a supported LLM platform.
+
+After local tests pass, push the changes and follow [Deploy changes](/help/guides/deploy-your-app.md).

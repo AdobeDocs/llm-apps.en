@@ -3,7 +3,7 @@ title: Authenticate end users with your own identity provider
 description: Turn on end-user authentication for your Adobe LLM App so a supported LLM platform signs the user in with your identity provider before calling protected actions.
 ---
 
-# Authenticate End Users with Your Own Identity Provider {#authentication}
+# Authenticate end users with your own identity provider {#authentication}
 
 >[!IMPORTANT]
 >
@@ -15,9 +15,9 @@ By default every action on your app is public: any LLM platform that has your MC
 
 Turn on authentication when an action needs to know which end user is asking — for example, to return their orders, entitlements, or account details. The LLM platform signs the user in with **your** identity provider (IdP), sends the resulting access token with every call, and your handler receives the verified identity.
 
-**Journey:** Copy the resource identifier → configure your identity provider → turn on authentication → set an auth mode for each action → deploy → read the identity in your handler → test the protected app.
+**In this guide:** You'll connect your identity provider and choose which actions require users to sign in. Then you'll use the verified identity in your handlers, deploy the app, and test sign-in and protected actions.
 
-This is an advanced branch, not part of the first-run journey. Complete [Create your first app automatically](/help/guides/create-app.md) and [Deploy your app](/help/guides/deploy-your-app.md) first.
+This is an advanced branch, not part of the first-run journey. Complete [Infrastructure setup](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
 
 ## How it works
 
@@ -76,7 +76,7 @@ Exact steps differ by provider, but every provider needs the same four things.
 1. **Register your app as an API (resource).** Set its identifier — the value the provider puts in the token's `aud` claim — to the MCP server URL you copied. Providers label this field variously, commonly *Identifier* or *Audience*. Do not use a generic value such as `api`; the identifier must be unique to this app, or a token issued for another service can be replayed against it.
 2. **Define the scopes** you want to gate actions with, for example `orders:read` or `profile:read`. Use one scope per meaningful permission, so an action only asks for what it needs.
 3. **Support PKCE.** LLM platforms send a `code_challenge` with `code_challenge_method=S256` on every authorization request, so your authorization server must support S256 PKCE and advertise `"code_challenge_methods_supported": ["S256"]` in its metadata.
-4. **Allow the LLM platform to register as a client.** Supported LLM platforms create their own OAuth client against your authorization server, so enable dynamic client registration if your provider offers it. Otherwise create a public client manually and supply its client ID — and secret, only if your provider requires confidential-client authentication — during connector setup on the platform. Register the redirect URI the platform documents; for [!DNL Claude]'s hosted surfaces that is `https://claude.ai/api/mcp/auth_callback`. Some platforms issue a distinct redirect URI for each connector the user creates, [!DNL ChatGPT] among them, so read the value from the connector setup screen and register it before the first sign-in. An unregistered redirect URI causes your authorization server to reject the authorization request outright.
+4. **Choose how the LLM platform identifies its OAuth client.** Use Client ID Metadata Documents (CIMD) if your provider supports the platform's requirements, dynamic client registration (DCR), or a pre-registered OAuth client. Supply a client ID and secret only when your chosen method requires them. Register the exact redirect URI documented or displayed by the platform; for [!DNL Claude]'s hosted surfaces that is `https://claude.ai/api/mcp/auth_callback`. [!DNL ChatGPT] may use a stable or connector-specific callback depending on the provider's advertised capabilities, so copy its displayed URI rather than guessing. See the current [ChatGPT authentication documentation](https://developers.openai.com/plugins/build/auth) and [Claude authentication documentation](https://claude.com/docs/connectors/building/authentication).
 
 >[!IMPORTANT]
 >
@@ -115,7 +115,7 @@ For a **[!UICONTROL Required]** or **[!UICONTROL Optional]** action, add the **[
 
 **[!UICONTROL Scopes supported]** is the authority for this list. If you remove a scope from it, that scope is removed from every action that required it as soon as you make the change — so add a scope there first, then assign it to an action.
 
-**[!UICONTROL Require auth on all actions]** sets every action to **[!UICONTROL Required]**. Clearing it returns every action to **[!UICONTROL None]**.
+Selecting **[!UICONTROL Require auth on all actions]** changes **[!UICONTROL None]** actions to **[!UICONTROL Required]**, but preserves actions already set to **[!UICONTROL Optional]**. To require sign-in for every action, change any remaining **[!UICONTROL Optional]** rows to **[!UICONTROL Required]** individually. Clearing the checkbox returns every action to **[!UICONTROL None]**.
 
 Select **[!UICONTROL Save]** when you are done. Auth mode and scope changes save alongside the app-level settings.
 
@@ -129,15 +129,17 @@ Select **[!UICONTROL Save]** when you are done. Auth mode and scope changes save
 
 Mixing modes across one app — some actions public, others gated — is supported, and [!DNL ChatGPT] applies each action's mode individually: only the gated actions prompt the user to sign in.
 
->[!IMPORTANT]
+[!DNL Claude] also supports mixed apps through **lazy authentication**. With **[!UICONTROL Sign in when needed]** selected during connector setup, public actions remain usable anonymously and the platform asks for sign-in when a **[!UICONTROL Required]** action is called. An app whose actions are all **[!UICONTROL Required]** requires sign-in before use. See [LLM platform behavior](/help/reference/authentication-reference.md#platform-behavior) for the distinction between a required action and an optional handler requesting sign-in.
+
+>[!NOTE]
 >
->[!DNL Claude] is the exception. It applies authentication per connector rather than per action, so if any action on the app is set to **[!UICONTROL Required]** or **[!UICONTROL Optional]**, [!DNL Claude] asks the user to sign in before using the connector at all, including the actions set to **[!UICONTROL None]**. To keep an action public for [!DNL Claude] users, host it on a separate app.
+>This behavior is supported by the current runtime, verified against version 1.1.5. Older deployed apps may require a runtime update and redeployment. Some UI builds still show a legacy warning that Claude requires authentication for the whole connector; verify the deployed runtime and use Claude's current **[!UICONTROL Sign in when needed]** option rather than relying on that warning.
 
 ## Deploy the change
 
 Authentication changes take effect on this app's next deploy. **Deploy the app again** to the environment you configured. See [Deploy your app](/help/guides/deploy-your-app.md).
 
-Your MCP server URL does not change, so any plugin or connector you already created continues to work. It is now gated, so its users are asked to sign in the next time they use it.
+Your MCP server URL does not change. Refresh the connection's metadata and verify that its authentication settings match the app's new configuration. A platform may require you to reconnect or recreate the connection when its authentication method changes.
 
 ## Read the identity in your handler
 
@@ -194,7 +196,7 @@ Challenge only when the identity you need is genuinely missing, as the `!extra.a
 
 >[!NOTE]
 >
->On [!DNL ChatGPT], a sign-in raised this way asks the user to reconnect the connector rather than to grant an additional permission. On [!DNL Claude] the user signs in before any action runs, so an action never needs to raise one.
+>`extra.challengeAuth()` returns a tool-result challenge used by [!DNL ChatGPT]. It is not a portable way to start sign-in in [!DNL Claude], which needs an HTTP authentication challenge before the handler runs. For an operation that must sign a user in across supported platforms, expose it as a **[!UICONTROL Required]** action. You can keep a separate **[!UICONTROL None]** action for the public experience.
 
 Keep the identity server-side. Pass only what the widget needs into `structuredContent`, and never put the access token there — see [Customize a generated handler](/help/guides/customize-handler.md).
 
@@ -214,22 +216,21 @@ In the **[!UICONTROL New Plugin]** dialog, set **[!UICONTROL Authentication]** t
 | All set to **[!UICONTROL Required]** | **[!UICONTROL OAuth]** |
 | Any other combination | **[!UICONTROL Mixed]** |
 
-![ChatGPT — select the authentication mode for the plugin](/help/assets/guide-authentication/chatgpt-authentication-mode.png)
-
 An **[!UICONTROL Optional]** action always accepts anonymous calls, so an app that contains one is never fully gated — choose **[!UICONTROL Mixed]** even if every action is set to **[!UICONTROL Optional]**. Only **[!UICONTROL Required]** refuses unauthenticated callers.
 
 See [Test the ChatGPT plugin](/help/guides/test-in-chatgpt.md) for the rest of the dialog.
 
 ### [!DNL Claude]
 
-Add the custom connector, then select **[!UICONTROL Connect]** and complete the sign-in your identity provider presents. There is no authentication choice to make — [!DNL Claude] gates the whole connector whenever any action is gated. See [Test the Claude connector](/help/guides/test-in-claude.md).
+Add the custom connector and review its authentication settings. For a mixed public/protected app, choose **[!UICONTROL Sign in when needed]** when available. Use **[!UICONTROL Sign in now]** if users should sign in before using the connector. The dialog varies by account or organization; see [Test the Claude connector](/help/guides/test-in-claude.md).
 
 ### Verify
 
 - The platform redirects you to your own identity provider's sign-in page.
 - A protected action returns user-specific data after sign-in.
 - A protected action prompts you to sign in when you are signed out.
-- On [!DNL ChatGPT], an action set to **[!UICONTROL None]** still responds without signing in. On [!DNL Claude], the whole connector is gated.
+- On a mixed app, an action set to **[!UICONTROL None]** still responds without signing in. In [!DNL Claude], verify this with **[!UICONTROL Sign in when needed]**.
+- After sign-in, retry the protected action and confirm the expected permissions are enforced.
 
 If sign-in does not start, or a token is rejected, see [Troubleshooting](/help/reference/troubleshooting.md#authentication).
 

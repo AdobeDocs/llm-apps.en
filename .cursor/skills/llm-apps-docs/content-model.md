@@ -11,7 +11,7 @@ Teaches a new user through one complete, successful journey.
 - Explain only concepts needed at each step.
 - End with a working result and clear next steps.
 
-Primary tutorial: `help/guides/create-app.md`.
+First-run journey: `help/guides/create-app.md` (infrastructure setup), then `help/guides/creating-actions.md` (action generation and review).
 
 ### Concept
 
@@ -52,14 +52,18 @@ Starts from an observable symptom.
 
 - **Adobe LLM Apps** — full product name on first mention.
 - **LLM App** — one app managed by the product.
-- **Build My App** — UI section in the create-app dialog.
-- **Build my app automatically** — exact checkbox label.
+- **Adobe managed infrastructure** — trial infrastructure created and hosted by Adobe; select **Let us handle it** in the create-app wizard.
+- **I'll set it up myself** — wizard option for connecting your own repositories, not a requirement to write actions manually. The default path starts with two empty repositories that the platform initializes; compatible existing projects are optional.
+- **Build actions automatically** — recommended action-creation choice on the app page after infrastructure setup.
+- **Build my actions** — button that starts website-based action generation.
 - **Action** — capability exposed to the LLM platform.
 - **Action metadata** — name, description, schema, annotations, visibility, and widget configuration stored by LLM Apps.
 - **Action handler** — server-side function in the handler repository.
-- **Handler repository** — repository containing handlers and tests. Use the UI label **Boilerplate Repository** only when describing that control.
+- **Code identifier** — immutable action identifier used in MCP calls, distinct from the display name. Generated handler and block folder names use a hyphenated form; the runtime also resolves underscores in the identifier to hyphens in handler paths.
+- **Handler repository** — repository containing handlers and tests, selected during **Action infrastructure setup** when connecting your own repositories.
 - **EDS repository** — repository containing widget blocks and content.
 - **Widget** — visual response rendered in the LLM platform.
+- **`structuredContent`** — structured action-result data used by the widget. Do not describe it as private, model-invisible, or token-free; it is part of the MCP result delivered to the host.
 - **MCP server URL** — deployed endpoint registered with an LLM platform.
 - **ChatGPT plugin** — the ChatGPT integration created from an MCP server URL.
 - **Staging** and **Production** — deployment environments.
@@ -71,9 +75,9 @@ The product is platform-agnostic: its MCP server works with any supported LLM pl
 ## Recommended reader journey
 
 1. Overview and prerequisites.
-2. Create an app automatically.
-3. Review the generated actions.
-4. Deploy to Stage and test the ChatGPT plugin.
+2. Create an app using Adobe managed infrastructure or your own repositories.
+3. Start website-based action generation from the app page and review the generated actions.
+4. Deploy to Stage and test in a supported LLM platform.
 5. Customize generated handlers and widgets.
 6. Deploy the customized app to Production.
 

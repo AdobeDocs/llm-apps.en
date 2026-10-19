@@ -3,7 +3,7 @@ title: Authentication reference
 description: Field definitions, token requirements, discovery endpoints, handler API, and LLM platform behavior for end-user authentication in Adobe LLM Apps.
 ---
 
-# Authentication Reference {#authentication-reference}
+# Authentication reference {#authentication-reference}
 
 >[!IMPORTANT]
 >
@@ -78,7 +78,7 @@ Your identity provider must issue access tokens that satisfy all of the followin
 | `iss` | Must match **[!UICONTROL Issuer]** |
 | `aud` | Must contain the app's resource identifier — its MCP server URL for that environment |
 | `exp` | Must be in the future |
-| `scope` or `scp` | Space-delimited string, or an array of strings. Supplies the scopes checked against each action's requirements |
+| `scope` or `scp` | The runtime reads a space-delimited `scope` string, or falls back to an array of strings in `scp`. Use one of these shapes for scopes checked against each action's requirements |
 | `sub` | The user identifier your handler reads through `getAuthenticatedUser` |
 | Transport | `Authorization: Bearer <token>` request header |
 
@@ -92,9 +92,9 @@ You must provide discovery on your own side:
 
 | Requirement | Detail |
 |-------------|--------|
-| Authorization server metadata | Your issuer must serve its own [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) metadata, or [!DNL OpenID Connect] Discovery, at its `/.well-known/` path. Your app reads it to locate your signing keys |
+| Authorization server metadata | Your authorization server must publish discovery metadata for LLM clients. Unless **[!UICONTROL JWKS URI]** is set, this app's runtime looks specifically for [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) OAuth authorization-server metadata to locate `jwks_uri`; it does not fall back to the OIDC discovery path |
 | An issuer with a path | The well-known segment goes before the path, not after it. An issuer at `https://auth.example.com/oauth2/default` serves its metadata at `https://auth.example.com/.well-known/oauth-authorization-server/oauth2/default` |
-| Keys hosted elsewhere | Set **[!UICONTROL JWKS URI]** when your signing keys are not where that metadata advertises them |
+| Direct signing-key URL | Set **[!UICONTROL JWKS URI]** when the keys are hosted elsewhere or the provider exposes only OIDC discovery. This bypasses runtime discovery of the keys, not the discovery required by LLM clients |
 
 ## Handler auth API {#handler-auth-api}
 
@@ -118,6 +118,8 @@ The raw verified token information is on `extra.authInfo`, which is `undefined` 
 
 `extra.challengeAuth(options)` is available only on **[!UICONTROL Optional]** actions. Return its result from your handler to ask the user to sign in instead of returning content.
 
+This helper returns a tool-result challenge for [!DNL ChatGPT]. [!DNL Claude] requires a transport-level HTTP challenge, which the runtime supplies for **[!UICONTROL Required]** actions, not from this optional-handler helper.
+
 | Option | Description |
 |--------|-------------|
 | `error` | An [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750) Bearer error code: `invalid_token`, `insufficient_scope`, or `invalid_request`. Defaults to `insufficient_scope` |
@@ -130,14 +132,17 @@ The raw verified token information is on `extra.authInfo`, which is `undefined` 
 
 ## LLM platform behavior {#platform-behavior}
 
-Support for authenticating individual actions varies by platform. Configure the same way for both; the difference is what the user experiences.
+Both platforms can use public and protected actions in the same app, but their sign-in triggers differ.
 
 | Behavior | [!DNL ChatGPT] | [!DNL Claude] |
 |----------|----------------|---------------|
-| Granularity | Per action | Per connector |
-| Mixed authentication, where the app is not fully gated | Supported. Only the **[!UICONTROL Required]** actions prompt for sign-in | Not supported. The whole connector prompts for sign-in, including the ungated actions |
-| Connector setup | Set **[!UICONTROL Authentication]** to **[!UICONTROL No Auth]** when every action is **[!UICONTROL None]**, **[!UICONTROL OAuth]** when every action is **[!UICONTROL Required]**, and **[!UICONTROL Mixed]** otherwise | No auth choice to make; sign-in starts on **[!UICONTROL Connect]** |
-| Re-authentication | Prompted in the conversation when a gated action is called | Prompted for the connector |
+| Mixed authentication | Public actions work anonymously; **[!UICONTROL Required]** actions request sign-in | With **[!UICONTROL Sign in when needed]**, public actions work anonymously and a protected call starts sign-in |
+| App with every action **[!UICONTROL Required]** | Configure OAuth authentication | Requires authentication before use |
+| Connector setup | Use **[!UICONTROL No Auth]** for a public app, **[!UICONTROL OAuth]** when every action is **[!UICONTROL Required]**, and **[!UICONTROL Mixed]** otherwise, where those choices are offered | Review the detected settings. Choose **[!UICONTROL Sign in when needed]** for mixed apps, or **[!UICONTROL Sign in now]** for up-front sign-in |
+| Missing identity or required scope | Runtime returns the platform's authentication challenge | Runtime returns HTTP 401 for missing/invalid identity, or HTTP 403 with an insufficient-scope challenge for a valid token missing a required scope |
+| Optional handler's `extra.challengeAuth()` | Can start re-authentication | A successful HTTP tool-result response does not start sign-in. Use a **[!UICONTROL Required]** action for a portable sign-in gate |
+
+See [Claude lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication) and [ChatGPT authentication](https://developers.openai.com/plugins/build/auth) for current client behavior. Connector UI and policy can vary by account and organization.
 
 
 ## Related

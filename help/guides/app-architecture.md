@@ -1,6 +1,6 @@
 ---
 title: How an app is wired together
-description: Learn how action metadata, handler code, and widgets work together when you build and run an LLM app.
+description: Understand the three parts of an LLM App, how they work in a conversation, and where to make changes.
 ---
 
 # How an app is wired together {#app-architecture}
@@ -11,47 +11,66 @@ description: Learn how action metadata, handler code, and widgets work together 
 >
 >Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
 
-An **LLM App** exposes actions through the **Model Context Protocol (MCP)**. A supported LLM platform discovers the actions, invokes a handler when needed, and can display an interactive widget with the result. Actions can also return text without a widget.
+An **LLM App** brings your brand's services into an AI conversation. For example, a customer asks for coffee recommendations, your app finds matching products, and the assistant shows the results.
 
-**In this guide:** Learn how action metadata, handler code, and separately hosted widgets work together. Use this model when you customize a handler or widget and deploy the app.
+**In this guide:** Learn what each part of your app does, where to make changes, and how those parts work together when someone uses the app.
 
-## Infrastructure and action creation
+## The three parts of an app
 
-During [infrastructure setup](/help/guides/create-app.md), **Adobe managed infrastructure** is the recommended option for the fastest trial setup. Select **[!UICONTROL Let us handle it]** to use this option. Adobe creates and hosts the repositories; code access is available on request.
+One app can group several related actions, such as *Browse products*, *Compare products*, and *Find a store*. Each action has its own settings, handler, and optional widget. Adding an action does not require another pair of repositories.
 
-For your own infrastructure, start with two empty repositories: one for handlers and one for Edge Delivery Services (EDS) widgets. The platform initializes them with the appropriate boilerplates. Compatible existing projects are an optional alternative, not a prerequisite.
+An app with interactive widgets has three parts: action settings, handler code, and widget code. You manage the settings in [!DNL LLM Apps]. The handler and widget code live in two separate [!DNL GitHub] repositories.
 
-Infrastructure setup does not generate actions. Afterward, select **[!UICONTROL Build actions automatically]** and **[!UICONTROL Build my actions]** on the app page, or create actions yourself. See [Create actions](/help/guides/creating-actions.md).
+```text
+┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐
+│ 1. LLM Apps UI        │   │ 2. Handler repository │   │ 3. Widget repository  │
+│                       │   │                       │   │                       │
+│ Action descriptions   │   │ Connects to your APIs │   │ Widget layout         │
+│ Required information  │   │ Runs the task         │   │ Branding and styles   │
+│ When to use an action │   │ Returns results       │   │ Interactive controls  │
+└───────────────────────┘   └───────────────────────┘   └───────────────────────┘
+            │                           │                           │
+            └───────────────────────────┼───────────────────────────┘
+                                        ▼
+                    ┌───────────────────────────────────────┐
+                    │ Your app in an AI conversation        │
+                    │ The action runs and the widget        │
+                    │ shows the result.                     │
+                    └───────────────────────────────────────┘
+```
 
-## What you configure and deploy
+- **Action settings describe the task.** They tell the assistant when to use an action and what information it needs. For product search, that information might be a category or search term.
+- **The handler does the work.** It gets data from your systems or carries out a task. A product-search handler, for example, retrieves matching products from your catalog.
+- **The widget presents the result.** It controls what the customer sees and interacts with, such as product cards with names, prices, and buttons.
 
-| Surface | What it contains | How it is used |
-|---|---|---|
-| **Action metadata in LLM Apps** | Code identifier, description, input parameters, annotations, visibility, and widget configuration | Deployment writes the metadata into `actions.json` in the handler build. |
-| **Handler repository** | Server-side functions under `actions/`, supporting data, and tests | Webpack bundles the handlers and metadata into the MCP server deployed to Adobe I/O Runtime. |
-| **EDS repository** | Widget blocks, styles, page content, and SDK scripts | The host loads the widget from its configured HTTPS URLs. EDS content remains separately hosted; the platform does not bundle it into the handler deployment. |
+Not every action needs a widget. An action can return a text response instead.
 
-The action's immutable **code identifier**, not its display name, identifies the action in MCP calls and links it to handler code. For example, `search_products` can resolve to `actions/search_products/index.js`; generated code uses the hyphenated folder `actions/search-products/index.js`, which the runtime also recognizes.
+## Where to make changes
 
-An EDS block typically lives under `blocks/search-products/`. The page URL is a separate setting and does not have to match the action identifier. Automatically generated widgets use a page such as `/eds-widgets/search-products-demo`. Use the actual **[!UICONTROL Script URL]** and **[!UICONTROL Widget URL]** configured for your action.
+| What you want to change | Where to edit |
+|---|---|
+| When the assistant uses an action, or what information the action asks for | [Action settings in LLM Apps](/help/reference/reference-docs.md) |
+| Where the results come from, or what happens when an action runs | [Handler code in the handler repository](/help/guides/customize-handler.md) |
+| How the results look, including layout, branding, and interactions | [Widget code in the widget repository](/help/guides/widgets.md) |
 
->[!NOTE]
->
->When metadata defines an action but no matching handler exists, the runtime registers a default handler with empty text and an empty data object. An action's presence in the action list does not confirm that its business logic is implemented.
+Keep the three parts consistent. For example, if you change the information a handler returns, update the widget to display the new result.
 
-## What happens when an action runs
+## What happens in a conversation
 
-1. The LLM platform discovers actions through MCP `tools/list`, including their names, descriptions, and input schemas. Discovery does not have to happen for every user message.
-2. When an action is needed, the platform sends a `tools/call` request using its code identifier and arguments.
-3. The server validates the supported input-schema rules and invokes the matching handler on Adobe I/O Runtime.
-4. The handler returns `content` and, when needed, `structuredContent`. `content` provides a model-readable response; `structuredContent` provides an object the widget can render. Both fields are part of the action result. Do not include secrets in either field.
-5. For an EDS widget, the host loads the widget resource. Its `scripts/aem-embed.js` entry point fetches the configured EDS page's `.plain.html` content and loads the scripts, styles, and blocks.
-6. The SDK calls the block's `decorate(block, bridge)` function. The block reads `await bridge.toolResult` and renders the result's `structuredContent`.
+After deployment, your app has a connection URL called the **MCP server URL**. Add this URL to a supported AI platform so the assistant can discover and use your app's actions.
 
-The [`@adobe/llmapps-sdk`](https://www.npmjs.com/package/@adobe/llmapps-sdk) bridge uses the MCP Apps protocol to connect a widget to its host. Widget rendering and interactive capabilities depend on the supported LLM platform; an MCP connection alone does not guarantee widget support.
+For an app with a product-search action and widget:
 
-## Summary
+1. A customer asks the assistant, *Show me coffee pods.*
+2. The assistant uses the action's description to choose the product-search action.
+3. The handler gets matching products from the catalog.
+4. The widget displays the products as cards in the conversation.
+5. The customer explores the results or asks a follow-up question.
 
-Action metadata defines the capability, the handler implements its server-side behavior, and the separately hosted widget displays its result. Keep the metadata, handler, and widget contracts aligned when you change the app.
+The customer stays in the conversation while your app provides the information or service. Widget support depends on the LLM platform.
 
-Generated handlers use representative data, not a production integration. Before going live, [customize the handler](/help/guides/customize-handler.md), [customize the widget](/help/guides/widgets.md), and [deploy and test](/help/guides/deploy-your-app.md) the complete experience.
+## Apply and test your changes
+
+Publish widget changes and deploy action changes before testing the updated experience. Follow [Deploy your app](/help/guides/deploy-your-app.md) to deploy to Stage and test the app in a supported LLM platform.
+
+Automatically generated actions start with sample data. Connect the handlers to your real systems and test the app before making it available to customers.

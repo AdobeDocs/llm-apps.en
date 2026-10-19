@@ -30,7 +30,7 @@ Start with the observable symptom. Do not share credentials, tokens, private MCP
 
 | Symptom | What to try |
 |---------|-------------|
-| Action is not invoked | Enable the app's plugin or connector in the conversation, confirm **Expose to AI model** and the action's **Enabled** control are on, improve the description, and redeploy metadata changes |
+| Action is not invoked | Enable the app's plugin or connector in the conversation. Confirm **Expose to AI model** in the action settings and the action's **Visibility** switch on the app page are on. Improve the description and redeploy metadata changes |
 | Empty or error response | Run `npm test`, then call the handler with MCP Inspector or `curl`. See [Local handler development and testing](/help/reference/development.md) |
 | Handler works locally but not after deployment | Check the latest pushed commit, confirm the runtime configuration, and verify that the action code identifier matches `actions/<code-identifier>/index.js` |
 | Generated action cannot be marked as reviewed | Confirm handler and widget generation succeeded. Check the generated pull requests for merge conflicts, reload the action, and select **Mark as reviewed** again |

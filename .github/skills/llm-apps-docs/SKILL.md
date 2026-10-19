@@ -12,7 +12,7 @@ This repository-local Copilot skill lives at `.github/skills/llm-apps-docs/`.
 ## Source-of-truth order
 
 Use the running UI and environment the user specifies. Otherwise, default to
-Production at `https://experience.adobe.com/#/@llmapps/llm-apps/`.
+Production at `https://experience.adobe.com/llm-apps`.
 Verify product claims in this order for that environment:
 
 1. The current UI, observed through browser automation.

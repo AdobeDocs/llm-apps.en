@@ -18,7 +18,10 @@ First-run journey: `help/guides/create-app.md` (infrastructure setup), then `hel
 Explains how parts relate without becoming a procedure or field catalog.
 
 - Focus on mental models and ownership boundaries.
+- Explain what each part does, how the user experiences it, and where to make changes.
+- Keep build tools, file paths, protocol calls, and code contracts in the linked technical guides or reference, not the general overview.
 - Use a small diagram when it improves understanding.
+- Preserve useful existing diagrams when simplifying a page; simplify the labels rather than removing the visual explanation.
 - Link to tutorials, how-to guides, and reference.
 
 ### How-to guide
@@ -58,6 +61,7 @@ Starts from an observable symptom.
 - **Build my actions** — button that starts website-based action generation.
 - **Action** — capability exposed to the LLM platform.
 - **Action metadata** — name, description, schema, annotations, visibility, and widget configuration stored by LLM Apps.
+- **Visibility** — the app page's action on/off switch. It controls whether the next deployment includes the action. The action editor has no separate Enabled switch; its model and widget exposure settings serve a different purpose.
 - **Action handler** — server-side function in the handler repository.
 - **Code identifier** — immutable action identifier used in MCP calls, distinct from the display name. Generated handler and block folder names use a hyphenated form; the runtime also resolves underscores in the identifier to hyphens in handler paths.
 - **Handler repository** — repository containing handlers and tests, selected during **Action infrastructure setup** when connecting your own repositories.

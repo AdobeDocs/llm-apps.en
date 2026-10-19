@@ -76,12 +76,16 @@ The action description controls when the model selects the action. The widget de
 
 ### Visibility
 
+To turn an action on or off, use its **[!UICONTROL Visibility]** switch on the app page. The switch controls whether the next deployment includes the action. The action editor has no separate on/off switch.
+
+The following action-editor settings control model and widget exposure, not the app-level on/off state:
+
 | Toggle | Description |
 |--------|-------------|
 | **Expose to AI model** | The action can be invoked by the AI model during conversations |
 | **Show as widget in app surface** | The action renders a visual widget in the app |
 
-The saved-action editor also has an **[!UICONTROL Enabled]** switch. The switch controls whether the action is included the next time the app is deployed. It is separate from model and widget visibility and does not replace choosing a widget type.
+Model and widget exposure settings do not replace choosing a widget type.
 
 ### Analytics
 

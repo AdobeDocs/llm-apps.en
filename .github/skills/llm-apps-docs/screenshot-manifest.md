@@ -147,3 +147,12 @@ source checks. It does not establish Production parity.
 For each new refresh, update the date, source environment, verified states,
 sanitization, and any remaining verification limits. Do not copy old provenance
 forward as evidence of a new capture.
+
+### Action editor switch removal, 2026-10-19
+
+Refreshed `guide-creating-actions/generated-action-review.png` from the running
+local UI after removing the editor's Enabled switch. The app page's Visibility
+switch remains the action on/off control; model and widget exposure settings
+remain in the editor. The repository link is masked and account navigation is
+excluded. No action was saved, approved, toggled, or deployed during this refresh.
+Raw capture: `docs-captures/2026-10-19/remove-enabled/`.

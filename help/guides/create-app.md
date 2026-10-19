@@ -32,7 +32,7 @@ Creating the app does **not** start action generation. Start action generation s
 
 ## Open the create-app wizard
 
-Open [Adobe LLM Apps](https://experience.adobe.com/#/@llmapps/llm-apps/). From the welcome page, select **[!UICONTROL Get started]**. If you already have an app open, use the app selector and select **[!UICONTROL Create new app]**.
+Open [Adobe LLM Apps](https://experience.adobe.com/llm-apps). From the welcome page, select **[!UICONTROL Get started]**. If you already have an app open, use the app selector and select **[!UICONTROL Create new app]**.
 
 The **[!UICONTROL Create your LLM App]** wizard starts with **[!UICONTROL Get started]**. Choose how to set up the technical environment.
 

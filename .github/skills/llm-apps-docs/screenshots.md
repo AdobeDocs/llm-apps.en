@@ -9,7 +9,7 @@ screenshot pack before starting.
 
 Use the URL the user supplies. Otherwise, use Production:
 
-`https://experience.adobe.com/#/@llmapps/llm-apps/`
+`https://experience.adobe.com/llm-apps`
 
 Record the capture date, environment, and observed state in
 [screenshot-manifest.md](screenshot-manifest.md). A local or Stage capture does not

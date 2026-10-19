@@ -54,7 +54,7 @@ Each row shows the target **Environment** (Stage or Production), **Status** (Suc
 
 ## Deploy configuration changes
 
-Changes to action metadata, the **[!UICONTROL Enabled]** or **[!UICONTROL Visibility]** controls, authentication, and app variables take effect on the next deployment to that environment. Saving a setting does not update the deployed MCP server by itself.
+Changes to action metadata, the app page's **[!UICONTROL Visibility]** switches, authentication, and app variables take effect on the next deployment to that environment. Saving a setting does not update the deployed MCP server by itself.
 
 Check the target environment every time. Deploying to Stage does not deploy the same changes to Production.
 

@@ -46,7 +46,7 @@ The server-side function that runs when the LLM platform invokes an action. Use 
 
 ### Widget {#widgets-eds}
 
-The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With Adobe managed infrastructure, Adobe prepares and hosts the repository for a trial. Alternatively, connect your own repository.
+The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With Adobe managed infrastructure, Adobe prepares and hosts the repository for you. Alternatively, connect your own repository.
 
 ### MCP server
 
@@ -72,7 +72,7 @@ For technical details about what to build and how the components work together, 
 
 Creating an app and creating its actions are separate steps:
 
-1. [Set up the infrastructure](/help/guides/create-app.md). Use Adobe managed infrastructure for a trial, or provide two empty [!DNL GitHub] repositories through the create-app wizard. The platform initializes one for action handlers and the other for widgets.
+1. [Set up the infrastructure](/help/guides/create-app.md). Use Adobe managed infrastructure for a quick setup, or choose to use your own [!DNL GitHub] repositories.
 2. [Create your actions](/help/guides/creating-actions.md). Have the platform analyze your website and generate actions, or create them yourself.
 3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
 

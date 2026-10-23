@@ -77,3 +77,5 @@ Creating an app and creating its actions are separate steps:
 3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
 
 Automatic generation gives you a starting point with sample behavior. Before making the app available to customers, [connect your handlers to your systems](/help/guides/customize-handler.md) and [customize the widgets](/help/guides/widgets.md).
+
+To report on your app in your own [!DNL Adobe Analytics] or [!DNL Customer Journey Analytics], see [Set up Adobe Analytics and Customer Journey Analytics](/help/guides/analytics-setup.md).

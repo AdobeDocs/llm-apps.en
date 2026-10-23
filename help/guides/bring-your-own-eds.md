@@ -29,7 +29,7 @@ You need:
 
 When you link an existing repository, the platform checks for `scripts/aem.js`, `blocks/`, `styles/styles.css`, and `head.html`. The embed also imports `scripts/scripts.js` and calls its exported `decorateMain` function to prepare blocks. Keep the EDS block-loading contract intact. The required files alone do not confirm that a heavily customized project renders correctly.
 
-## Install the LLM Apps SDK
+## Install the LLM Apps SDK {#install-the-llm-apps-sdk}
 
 From the EDS project root:
 

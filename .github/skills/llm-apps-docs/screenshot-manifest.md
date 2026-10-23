@@ -129,6 +129,28 @@ response. It does not verify the current setup UI. New ChatGPT or Claude setup
 screenshots require current authenticated access; otherwise use official vendor
 instructions and omit unverified images.
 
+## Analytics setup
+
+Article: `/help/guides/analytics-setup.md`
+
+Output directory: `help/assets/guide-analytics/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `analytics-settings.png` | App settings, Analytics tab, Enable Analytics on, empty Datastream ID, Requirements expanded, Save changes disabled | App settings, Analytics tab - Enable Analytics turned on, an empty Datastream ID field, and the expanded Requirements list |
+| `datastream-analytics-service.png` | Data Collection, Add Service, Adobe Analytics enabled with a dummy report suite ID | Add Service - Adobe Analytics enabled with an example report suite ID |
+| `datastream-platform-service.png` | Data Collection, Adobe Experience Platform service with only the event dataset selected | Adobe Experience Platform service - the event dataset selected and the other options cleared |
+| `datastream-services.png` | Datastream details with both services enabled, a dummy Datastream ID, and the mapping schema | Datastream details - both services enabled, with the example Datastream ID and the mapping schema |
+
+Never capture a real datastream ID. Do not select **Save changes**: after a save,
+only an admin can change the datastream. Show Experience Platform, Adobe Analytics,
+and Customer Journey Analytics screens only where they show a setting specific to
+LLM Apps; link to Experience League for everything else. Replace organization
+names, report suite IDs, datastream IDs, dataset IDs, emails, and personal names
+with these dummy values: `example-org`, `demo.<suffix>` report suites,
+`00000000-0000-0000-0000-000000000000`, `0000…0001`, `user@example.com`, and
+`Example User`.
+
 ## Existing capture provenance
 
 The 2026-10-19 capture run used the user-requested local UI, with matching UI/API
@@ -156,3 +178,25 @@ switch remains the action on/off control; model and widget exposure settings
 remain in the editor. The repository link is masked and account navigation is
 excluded. No action was saved, approved, toggled, or deployed during this refresh.
 Raw capture: `docs-captures/2026-10-19/remove-enabled/`.
+
+### Analytics settings, 2026-10-21
+
+Refreshed `guide-analytics/analytics-settings.png` from the user-supplied
+`Screenshot 2026-10-21 at 11.48.36.png`, not an agent-driven run. Source
+environment: not recorded and not visible on the image; Production parity is not
+verified. Visual review confirmed Enable Analytics is on, the Datastream ID field
+is empty, Requirements is expanded, and Save changes is disabled. The image was
+copied without edits; no identifiers or account details are visible.
+
+### Datastream screenshots, 2026-10-19
+
+Added `guide-analytics/datastream-analytics-service.png`,
+`datastream-platform-service.png`, and `datastream-services.png` from existing
+internal Data Collection captures (2026-07-29 and 2026-10-19). The report suite ID
+and the Datastream ID were replaced with dummy text overlays (`demo.aem.llm` and
+`00000000-0000-0000-0000-000000000000`); the overlay font is San Francisco, so it
+differs slightly from the product font. The platform-service image needed no
+changes. The Analytics-service image still shows the mouse pointer from the
+original capture. An OCR pass over the final images found no original identifiers.
+Replace these with fresh captures that use dummy values typed into the UI when
+the article is next refreshed.

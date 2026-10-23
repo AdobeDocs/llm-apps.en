@@ -54,11 +54,14 @@ Each row shows the target **Environment** (Stage or Production), **Status** (Suc
 
 ## Deploy configuration changes
 
-Changes to action metadata, the app page's **[!UICONTROL Visibility]** switches, authentication, and app variables take effect on the next deployment to that environment. Saving a setting does not update the deployed MCP server by itself.
+Changes to action metadata, the app page's **[!UICONTROL Visibility]** switches, authentication, app variables, and Analytics settings take effect on the next deployment to that environment. Saving a setting does not update the deployed MCP server by itself.
 
 Check the target environment every time. Deploying to Stage does not deploy the same changes to Production.
+
+If your app does not meet the analytics runtime or SDK requirements, follow [Upgrade an existing app](/help/guides/upgrade-existing-app.md) before redeploying.
 
 ## Next step
 
 - [Test the deployed app as a ChatGPT plugin](/help/guides/test-in-chatgpt.md).
 - [Test the deployed app as a Claude connector](/help/guides/test-in-claude.md).
+- [Send your app's events to Adobe Analytics or Customer Journey Analytics](/help/guides/analytics-setup.md).

@@ -143,9 +143,11 @@ query
 
 Use stable parameter names. Changing a name also requires changing the handler and its tests.
 
-### Configure analytics
+### Configure analytics {#configure-analytics}
 
 Enable **[!UICONTROL Collect user intent]** when you want analytics to include a summary of the conversation that led to the action.
+
+If you set up your own [!DNL Adobe Analytics] or [!DNL Customer Journey Analytics], the user intent is sent there too. See [Set up Adobe Analytics and Customer Journey Analytics](/help/guides/analytics-setup.md).
 
 User intent collection is enabled by default. Review **[!UICONTROL User intent description]**, which contains the instructions for requesting the summary. Limit the instructions to non-sensitive, anonymized intent and describe your data collection in your privacy policy. The description accepts up to 2,000 characters.
 

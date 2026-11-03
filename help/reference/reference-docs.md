@@ -15,15 +15,16 @@ Use this page to look up fields in the action editor. For the creation steps, se
 
 ## Find the settings
 
-The **[!UICONTROL Create new action]** dialog has **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs.
+The **[!UICONTROL Create new action]** dialog has **[!UICONTROL Action]**, **[!UICONTROL Widget Metadata]**, and **[!UICONTROL ChatGPT Extensions]** tabs.
 
-After creation, the saved-action editor uses three tabs:
+After creation, the saved-action editor uses four tabs:
 
 | Tab | Settings |
 |---|---|
 | **[!UICONTROL LLM Widget details]** | Widget type, sandbox domain, widget description, template URLs, and CSP |
 | **[!UICONTROL Action details]** | Code identifier, description, input parameters, and **[!UICONTROL LLM settings]**, including annotations, invocation status text, and visibility |
 | **[!UICONTROL Analytics]** | User intent collection and instructions |
+| **[!UICONTROL ChatGPT Extensions]** | Direct-opening entrypoints, global quick actions, display preferences, and composer mentions |
 
 To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
 
@@ -34,13 +35,15 @@ Input parameters are the values the LLM platform sends to your action handler. T
 | Property | Description |
 |----------|-------------|
 | **Name** | The parameter identifier (for example, `category`, `query`) |
-| **Type** | `String`, `Number`, `Integer`, or `Boolean` |
+| **Type** | `String`, `Number`, `Integer`, `Boolean`, or `Object`; the saved editor also offers `File` for uploaded-file parameters |
 | **Description** | A human-readable explanation — the LLM platform uses the explanation to extract the right value |
 | **Required** | If checked, the model must provide this parameter before invoking the action |
 
 ### File parameters
 
 File parameters are input field names configured in the action editor. When a user uploads a file, the host supplies a file object for those arguments, typically including `download_url` and `file_id`.
+
+Uploaded-file parameters are different from [File entrypoints](/help/guides/chatgpt-extensions.md#file-entrypoint). A File entrypoint uses an Object parameter named `file`, containing the opened file's `name` and `resourceUri`.
 
 ## Metadata fields
 
@@ -122,6 +125,38 @@ Content Security Policy controls which external domains the widget iframe may co
 | **Frame domains** | Origins allowed for nested iframes; triggers stricter app review |
 | **Redirect domains** | Trusted targets for `openExternal` redirect links ([!DNL ChatGPT]-specific) |
 | **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not [!DNL ChatGPT]) |
+
+## ChatGPT extension fields {#chatgpt-extension-fields}
+
+These optional settings are ChatGPT-only; they do not configure Claude or other LLM platforms. Availability varies by ChatGPT client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
+
+### Entrypoints and quick actions
+
+Entrypoints require a widget. Global and Thread invoke the action without inputs; File supplies only the `file` object. Other required inputs prevent the corresponding entrypoint from working.
+
+| Field | Description |
+|---|---|
+| **Entrypoints** | Global opens the app fullscreen from navigation; Thread opens a conversation-side content tab; File offers a custom viewer for matching file extensions |
+| **File extensions** | At least one extension, such as `.csv`, for a File entrypoint. The editor adds a leading dot when omitted |
+| **Add a global quick action** | Adds a shortcut to a Global entrypoint |
+| **Quick-action title** | Required title for the shortcut |
+| **Quick-action icons** | At least one icon with a valid source URL or data URI. MIME type, sizes, and theme are optional. Prefer public HTTPS sources |
+| **Quick-action target** | An enabled action in the same app, including the current action, with a unique code identifier |
+| **Quick-action JSON arguments** | Optional JSON object passed to the target action |
+
+### Display preferences
+
+These widget settings are separate from entrypoints. The host chooses the final presentation.
+
+| Field | Choices and default behavior |
+|---|---|
+| **Display when launched by the model** | `inline`, `fullscreen`, or **No preference** |
+| **Supported resource display modes** | **Inline**, **Fullscreen**, or both. Neither selected leaves host defaults in effect |
+| **Initial resource display** | **Host default**, **Inline**, or **Fullscreen**. When supported modes are selected, the initial mode must be included |
+
+### Composer mentions
+
+**Enable composer mentions** designates the app's resource-search action. Only one action per app can provide mention search. The action must be read-only and app-visible, with a String parameter named `query` that accepts empty text and no other required inputs. A provider can be text-only; enabling app visibility does not require configuring a widget for the search provider.
 
 ## Permissions
 

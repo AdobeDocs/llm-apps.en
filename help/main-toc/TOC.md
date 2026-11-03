@@ -15,6 +15,7 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
   + [Customize a generated handler](/help/guides/customize-handler.md)
   + [Customize a generated widget](/help/guides/widgets.md)
   + [Configure app variables and secrets](/help/guides/app-variables.md)
+  + [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md)
 + Add a new action {#add-new-action}
   + [Create an action from scratch](/help/guides/create-action.md)
 + Authenticate end users {#authenticate-end-users}

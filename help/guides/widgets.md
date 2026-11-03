@@ -68,6 +68,8 @@ The embed fetches the widget page's `.plain.html` content and imports its blocks
 
 This guide covers the common bridge methods. See the [`@adobe/llmapps-sdk` package](https://www.npmjs.com/package/@adobe/llmapps-sdk) for the complete API.
 
+To let people open a prepared widget directly, beside a conversation, or as a file viewer on supported OpenAI clients, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md). That guide explains the UI setup and requirements. File handling, selection context, deep links, and rich-message controls need widget implementation; enabling an extension does not add that behavior automatically. Check host capabilities before using optional APIs. The separate `bridge.chatgpt` vendor API is available only in ChatGPT and is `null` elsewhere; it is not the same as the standard bridge API.
+
 ## Understand the data contract
 
 The action handler returns `structuredContent`, and the block reads it from `bridge.toolResult`.

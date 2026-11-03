@@ -68,6 +68,10 @@ Verify that:
 
 Also test invalid input, empty results, unrelated prompts that do not call for the app, and actions that change data. Review each confirmation and authentication prompt rather than approving all requests in advance.
 
+### Test optional extensions
+
+If you configured [ChatGPT extensions](/help/guides/chatgpt-extensions.md), test each enabled entrypoint, quick action, display setting, and composer search using the guide's [verification checklist](/help/guides/chatgpt-extensions.md#deploy-and-test). Connecting the app or invoking an action in a conversation does not verify these features. File entrypoints require a supported desktop client; OpenAI's extension web support refers to the Work browser, not classic ChatGPT. Check [client requirements](/help/guides/chatgpt-extensions.md#before-you-begin) before testing.
+
 ## Refresh after app changes
 
 After changing action descriptions, inputs, authentication, or widget configuration:

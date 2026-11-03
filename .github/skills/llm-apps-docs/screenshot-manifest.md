@@ -63,8 +63,10 @@ Output directory: `help/assets/guide-create-action/`
 | `widget-permissions.png` | Optional browser permissions, with unused permissions off | Create new action - browser permissions |
 | `widget-csp.png` | Resource, connect, frame, redirect, and base URI domain controls | Create new action - content security policy domains |
 
-The creation dialog has **Action** and **Widget Metadata** tabs. The saved editor
-has **LLM Widget details**, **Action details**, and **Analytics** tabs. Capture the
+The existing captures show **Action** and **Widget Metadata** in the creation
+dialog, and **LLM Widget details**, **Action details**, and **Analytics** in the
+saved editor. The current implementation also has **ChatGPT Extensions** in both
+flows; verify that tab in the running UI when refreshing the images. Capture the
 layout the procedure actually uses. Fill example fields without saving, then
 discard the edits.
 
@@ -107,6 +109,45 @@ replacement value. Never capture a real configuration value.
 Opening a dialog does not authorize a save or deletion. Reuse a safe existing
 fixture variable or ask before creating one. Retain an older image only after
 verifying that its fields and controls still match the current UI.
+
+## ChatGPT extensions
+
+Article: `/help/guides/chatgpt-extensions.md`
+
+Planned output directory: `help/assets/guide-chatgpt-extensions/`
+
+Screenshots are deferred at the user's request. The following filenames are
+planned checkpoints, not existing assets. Do not add article image links until
+real captures have been sanitized and visually reviewed.
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `extensions-tab.png` | Saved, widget-backed action with ChatGPT Extensions selected | ChatGPT Extensions - entrypoints, display mode, and composer mentions |
+| `global-thread-entrypoints.png` | Unsaved example Global and Thread entrypoints | Entrypoints - open the catalog from navigation or beside a conversation |
+| `file-entrypoint.png` | Unsaved File entrypoint with .csv | File entrypoint - offer a custom viewer for CSV files |
+| `global-quick-action.png` | Unsaved title, icon fields, and an available target | Global quick action - Browse products with an icon and target action |
+| `display-settings.png` | Model-launch preference, supported resource modes, and initial display | Display mode - choose separate model-launch and resource display preferences |
+| `composer-mentions.png` | Prepared search action with the mention toggle selected | Composer mentions - enable a prepared resource-search action |
+
+Use an approved, non-sensitive catalog fixture. Confirm forms do not autosave
+before entering example values; discard unsaved changes afterward. Do not save,
+approve generated actions, or deploy solely to complete this checklist.
+Third-party results need authenticated access to a compatible client. File
+entrypoints require desktop; the Work browser is not classic ChatGPT.
+
+### Text draft provenance, 2026-11-03
+
+- Source environment: local UI/API/runtime/SDK implementation, not a completed
+  Production action-editor walkthrough.
+- Published-package verification confirmed extension APIs in runtime 1.3.0 and
+  SDK 0.2.1. These are the documented baseline versions, not a claim that every
+  feature was introduced in those exact releases.
+- OpenAI's public extension specification was checked for platform restrictions.
+- Production sign-in succeeded in a separate agent-controlled browser. No app
+  settings were saved, no fixture was selected, and no deployment was started.
+- The user deferred screenshots. No new images were captured or substituted.
+  Exact Production control labels and end-to-end host behavior still require a
+  live walkthrough before publication.
 
 ## Deployment and testing
 

@@ -126,7 +126,12 @@ Replace `<org>` and `<site>` with your AEM organization and site names. Your sit
 For both new and existing sites, ask a DA organization administrator to:
 
 1. Open DA configuration at `https://da.live/config#/<org>/`, replacing `<org>` with the DA organization that stores your site's content.
-2. Grant your Adobe account write access to all content in the site and save the configuration.
+2. Open the **permissions** sheet. If it does not exist, select **[!UICONTROL Add sheet]**, name it `permissions`, and add the column headers **path**, **groups**, and **actions**. You can also add a **comments** column to describe each rule.
+3. Add a row granting your Adobe account write access to all content in the site: use the site's content path in **path**, your Adobe account email in **groups**, and `write` in **actions**. Save the configuration.
+
+   ![DA permissions sheet showing example accounts in the groups column and write access in the actions column](/help/assets/guide-infrastructure/da-write-permissions.png)
+
+   The screenshot uses fictional accounts. Replace `widget-author@example.com` with your Adobe account email and use your site's content path instead of the organization-wide `/ + **` example. The `CONFIG` row is for configuration administrators; you do not need to change it to grant content access.
 
 AEM site roles do not grant DA write access. You do not need organization-wide write access.
 

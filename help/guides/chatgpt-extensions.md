@@ -1,6 +1,6 @@
 ---
 title: Configure ChatGPT extensions
-description: Configure ChatGPT-only entrypoints, quick actions, display preferences, and composer mentions, with requirements and troubleshooting.
+description: Configure ChatGPT-only entrypoints, action icons, display preferences, and composer mentions, with requirements and troubleshooting.
 ---
 
 # Configure ChatGPT extensions {#chatgpt-extensions}
@@ -30,7 +30,9 @@ You need:
 >
 >Availability varies by client. File entrypoints are **desktop-only**; composer mentions require **desktop or the Work browser**. OpenAI's web-support column excludes classic [!DNL ChatGPT]. Check [platform support](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support) before testing.
 
-The settings do **not** build a file viewer or implement search. Have your maintainer prepare the required [action](/help/guides/customize-handler.md) and [widget](/help/guides/widgets.md) first.
+>[!IMPORTANT]
+>
+>The settings do **not** build a file viewer or implement search. Have your maintainer prepare the required [action](/help/guides/customize-handler.md) and [widget](/help/guides/widgets.md) first.
 
 ## Open ChatGPT Extensions {#open-extensions}
 
@@ -46,8 +48,12 @@ Select **[!UICONTROL Save changes]** after editing. For publishing the configura
 
 An **entrypoint** is a place where people open your app without asking the model to invoke it.
 
-1. Under **[!UICONTROL Entrypoints]**, select **[!UICONTROL Add]**.
-1. Choose where the app should open:
+>[!NOTE]
+>
+>You can select multiple entrypoints for the same widget. Entrypoints provide additional ways to open it; they do not replace normal chat invocation. When the action is available to the model, people can still ask for it in chat and receive its widget.
+
+1. Under **[!UICONTROL Entrypoints]**, optionally enter a public HTTPS image URL in **[!UICONTROL Icon URL]**. The icon is shared by this action's entrypoints; use an image you are permitted to publish.
+1. Under **[!UICONTROL Where users can open this app]**, select any combination of the following checkboxes for the same widget. Leave all unchecked if the action does not need direct opening.
 
    | Type | Result |
    |---|---|
@@ -58,14 +64,16 @@ An **entrypoint** is a place where people open your app without asking the model
 1. For Global or Thread, confirm that the action works without required inputs.
 1. For File, complete the setup below.
 
+For example, select both Global and Thread to open the same catalog widget from navigation or beside a conversation. You can also select File if the widget supports file viewing. When File is combined with Global or Thread, the `file` input must be optional, and the handler and widget must work without it.
+
 **Expected result:** Open the catalog from navigation for Global, or as a conversation-side tab for Thread.
 
 ### Open a supported file in your app {#file-entrypoint}
 
 For a prepared CSV catalog viewer:
 
-1. Choose **[!UICONTROL File]**, select **[!UICONTROL Add extension]**, and enter `.csv`. Add each supported extension in its own field.
-1. Under **[!UICONTROL Action details]** > **[!UICONTROL Input parameters]**, confirm an **Object** parameter named `file` that accepts `name` and `resourceUri`. No other inputs can be required.
+1. Select the **[!UICONTROL File]** checkbox, select **[!UICONTROL Add extension]**, and enter `.csv`. Add each supported extension in its own field.
+1. Under **[!UICONTROL Action details]** > **[!UICONTROL Input parameters]**, confirm an **Object** parameter named `file` that accepts `name` and `resourceUri`. Selecting File adds an optional Object input if no `file` parameter exists; check any existing definition. No other inputs can be required. Keep `file` optional if Global or Thread is also selected.
 1. In a supported desktop client, open a non-sensitive `.csv` file with your app.
 
 **Expected result:** Your widget displays the file. Saving edits additionally requires implemented editing support and a writable file.
@@ -73,18 +81,6 @@ For a prepared CSV catalog viewer:
 >[!IMPORTANT]
 >
 >File entrypoints are different from uploaded-file parameters. They receive an opened-file resource reference, not an upload download URL or file ID.
-
-## Add a global quick action {#global-quick-action}
-
-A quick action is a named shortcut on a Global entrypoint.
-
-1. On a **[!UICONTROL Global]** entrypoint, turn on **[!UICONTROL Add a global quick action]**.
-1. In **[!UICONTROL Quick-action title]**, enter `Browse products`.
-1. Select **[!UICONTROL Add quick-action icon]** and enter a public HTTPS image URL in **[!UICONTROL Icon 1 source]**. At least one icon is required; use an image you are permitted to publish.
-1. In **[!UICONTROL Quick-action target]**, select **[!UICONTROL This action]** or another enabled action that performs the intended task.
-1. Leave **[!UICONTROL Quick-action JSON arguments]** empty unless your maintainer supplies the required inputs as a JSON object.
-
-**Expected result:** Selecting **Browse products** calls the chosen action.
 
 ## Choose how the app is displayed {#display-settings}
 
@@ -126,7 +122,7 @@ Basic widget messaging and other standard SDK APIs are not ChatGPT-only. Ask you
 
 ## Change or remove an extension {#change-or-remove}
 
-In the same tab, remove the entrypoint or turn off its quick-action/mention switch. Remove a File entrypoint if no extensions remain. To restore display defaults, select **[!UICONTROL No preference]**, clear the supported modes, and select **[!UICONTROL Host default]**.
+In the same tab, clear the entrypoint's checkbox or turn off **[!UICONTROL Enable composer mentions]**. Clear File if no extensions remain. To remove the shared icon, select **[!UICONTROL Clear icon]**. To restore display defaults, select **[!UICONTROL No preference]**, clear the supported modes, and select **[!UICONTROL Host default]**.
 
 Removing an entrypoint does not delete the action or user files. See [field definitions and rules](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -138,14 +134,14 @@ Removing an entrypoint does not delete the action or user files. See [field defi
 | Save reports an incompatible required input | Global/Thread supply no inputs, File supplies `file`, and mentions supply `query`. Ask the maintainer to resolve the mismatch; do not remove an input the action needs |
 | File setup or viewing fails | Add a supported extension, confirm the Object `file` input, and use a compatible desktop client. The widget must implement that file format |
 | File saving fails | Confirm editing support and write permission. Reconcile conflicts instead of overwriting newer content; reduce oversized content |
-| Quick action cannot be saved | Check the title, icon source, enabled target, and JSON arguments. The target must be uniquely identifiable |
+| Icon URL cannot be saved | Enter a valid image URL or data URI, or clear the optional icon. Prefer a public HTTPS image URL |
 | Display setting is rejected or ignored | Include the initial mode among supported modes. ChatGPT controls the final presentation |
 | Mentions cannot be enabled | Check read-only behavior, app visibility, and the `query` input. Save removal of the old provider before enabling its replacement |
 | Search returns no items or an error | Try a known item. Empty results can be valid; report missing known items or errors to the search maintainer |
 | Actions cannot be loaded | Use **[!UICONTROL Retry loading app actions]** or **[!UICONTROL Refresh app actions]** when offered |
 | Draft creation fails | Check client support. Do not automatically send a message that was intended as a draft |
 | Saved changes are missing | Deploy to the tested environment, refresh the connection, and confirm widget changes are published |
-| Unsupported Settings entrypoint blocks saving | Remove it or change it to Global, Thread, or File |
+| Unsupported Settings entrypoint blocks saving | Select the supported Global, Thread, or File checkboxes, or leave all unchecked |
 
 For support, record the app, environment, client, failed step, and visible error. Do not include tokens, private URLs, or sensitive data.
 

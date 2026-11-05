@@ -24,7 +24,7 @@ After creation, the saved-action editor uses four tabs:
 | **[!UICONTROL LLM Widget details]** | Widget type, sandbox domain, widget description, template URLs, and CSP |
 | **[!UICONTROL Action details]** | Code identifier, description, input parameters, and **[!UICONTROL LLM settings]**, including annotations, invocation status text, and visibility |
 | **[!UICONTROL Analytics]** | User intent collection and instructions |
-| **[!UICONTROL ChatGPT Extensions]** | Direct-opening entrypoints, global quick actions, display preferences, and composer mentions |
+| **[!UICONTROL ChatGPT Extensions]** | Direct-opening entrypoints, action icons, display preferences, and composer mentions |
 
 To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
 
@@ -130,19 +130,17 @@ Content Security Policy controls which external domains the widget iframe may co
 
 These optional settings are ChatGPT-only; they do not configure Claude or other LLM platforms. Availability varies by ChatGPT client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
-### Entrypoints and quick actions
+### Entrypoints and action icons
 
-Entrypoints require a widget. Global and Thread invoke the action without inputs; File supplies only the `file` object. Other required inputs prevent the corresponding entrypoint from working.
+Entrypoints require a widget. Select any combination of Global, Thread, and File for the same widget, or leave all unchecked. Global and Thread invoke the action without inputs; File supplies only the `file` object. Other required inputs prevent the corresponding entrypoint from working. If File is combined with Global or Thread, `file` must be optional.
 
 | Field | Description |
 |---|---|
-| **Entrypoints** | Global opens the app fullscreen from navigation; Thread opens a conversation-side content tab; File offers a custom viewer for matching file extensions |
+| **Where users can open this app** | Checkboxes for Global (fullscreen from navigation), Thread (a conversation-side content tab), and File (a custom viewer for matching file extensions). Multiple types can be selected |
+| **Icon URL** | Optional action icon shared by its entrypoints. Accepts an HTTP(S) URL or data URI; prefer a public HTTPS image URL. Changing or clearing the URL replaces any saved icon variants |
 | **File extensions** | At least one extension, such as `.csv`, for a File entrypoint. The editor adds a leading dot when omitted |
-| **Add a global quick action** | Adds a shortcut to a Global entrypoint |
-| **Quick-action title** | Required title for the shortcut |
-| **Quick-action icons** | At least one icon with a valid source URL or data URI. MIME type, sizes, and theme are optional. Prefer public HTTPS sources |
-| **Quick-action target** | An enabled action in the same app, including the current action, with a unique code identifier |
-| **Quick-action JSON arguments** | Optional JSON object passed to the target action |
+
+Selecting File adds an optional Object input named `file` if it is missing. Existing definitions are preserved and must accept the opened file's `name` and `resourceUri`.
 
 ### Display preferences
 

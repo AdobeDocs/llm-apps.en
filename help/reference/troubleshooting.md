@@ -49,7 +49,7 @@ Do not log complete `bridge.toolResult` values when they can contain personal or
 
 ## ChatGPT extensions
 
-For missing entrypoints, file-viewer problems, unavailable quick-action targets, display settings, or composer mention errors, see [ChatGPT extensions troubleshooting](/help/guides/chatgpt-extensions.md#troubleshooting). Check client support before changing the app: a working connection does not mean every extension is supported in that client.
+For missing entrypoints, file-viewer problems, invalid icon URLs, display settings, or composer mention errors, see [ChatGPT extensions troubleshooting](/help/guides/chatgpt-extensions.md#troubleshooting). Check client support before changing the app: a working connection does not mean every extension is supported in that client.
 
 ## Deployment
 

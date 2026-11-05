@@ -70,7 +70,7 @@ Also test invalid input, empty results, unrelated prompts that do not call for t
 
 ### Test optional extensions
 
-If you configured [ChatGPT extensions](/help/guides/chatgpt-extensions.md), try each enabled entrypoint, quick action, display setting, and composer search, and compare the result with the expected behavior in that guide. Connecting the app or invoking an action in a conversation does not verify these features. Check [client requirements](/help/guides/chatgpt-extensions.md#before-you-begin) first: file entrypoints require desktop, and OpenAI's extension web support excludes classic ChatGPT.
+If you configured [ChatGPT extensions](/help/guides/chatgpt-extensions.md), try each selected entrypoint, display setting, and composer search, and compare the result with the expected behavior in that guide. If multiple entrypoints use the same widget, test every selected way of opening it, including without a file for Global or Thread. Connecting the app or invoking an action in a conversation does not verify these features. Check [client requirements](/help/guides/chatgpt-extensions.md#before-you-begin) first: file entrypoints require desktop, and OpenAI's extension web support excludes classic ChatGPT.
 
 ## Refresh after app changes
 

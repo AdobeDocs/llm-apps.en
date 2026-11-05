@@ -123,9 +123,9 @@ real captures have been sanitized and visually reviewed.
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
 | `extensions-tab.png` | Saved, widget-backed action with ChatGPT Extensions selected | ChatGPT Extensions - entrypoints, display mode, and composer mentions |
-| `global-thread-entrypoints.png` | Unsaved example Global and Thread entrypoints | Entrypoints - open the catalog from navigation or beside a conversation |
+| `global-thread-entrypoints.png` | Unsaved Global and Thread checkboxes selected together for one widget | Entrypoints - open the same catalog from navigation or beside a conversation |
 | `file-entrypoint.png` | Unsaved File entrypoint with .csv | File entrypoint - offer a custom viewer for CSV files |
-| `global-quick-action.png` | Unsaved title, icon fields, and an available target | Global quick action - Browse products with an icon and target action |
+| `entrypoint-icon.png` | Unsaved optional Icon URL shared by the action's selected entrypoints | Entrypoint icon - set an optional shared action icon |
 | `display-settings.png` | Model-launch preference, supported resource modes, and initial display | Display mode - choose separate model-launch and resource display preferences |
 | `composer-mentions.png` | Prepared search action with the mention toggle selected | Composer mentions - enable a prepared resource-search action |
 
@@ -134,6 +134,18 @@ before entering example values; discard unsaved changes afterward. Do not save,
 approve generated actions, or deploy solely to complete this checklist.
 Third-party results need authenticated access to a compatible client. File
 entrypoints require desktop; the Work browser is not classic ChatGPT.
+
+### Entrypoint documentation update, 2026-11-05
+
+- Source: current local `llm-apps-ui` components and input validation, not a
+  Production UI walkthrough.
+- Quick-action controls have been removed. Global, Thread, and File use
+  checkboxes that support multiple selections for one widget. Icon URL is an
+  optional action-level setting shared by entrypoints.
+- Selecting File adds an optional Object input named `file` when absent.
+  Combining File with Global or Thread requires that input to remain optional.
+- Browser inspection was blocked because both automation browser profiles were
+  already in use. No new screenshots were captured.
 
 ### Text draft provenance, 2026-11-03
 

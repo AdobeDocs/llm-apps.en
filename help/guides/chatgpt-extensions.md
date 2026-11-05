@@ -1,6 +1,6 @@
 ---
 title: Configure ChatGPT extensions
-description: Configure ChatGPT-only entrypoints, quick actions, display preferences, and composer mentions, then deploy and test your app.
+description: Configure ChatGPT-only entrypoints, quick actions, display preferences, and composer mentions, with requirements and troubleshooting.
 ---
 
 # Configure ChatGPT extensions {#chatgpt-extensions}
@@ -15,7 +15,7 @@ description: Configure ChatGPT-only entrypoints, quick actions, display preferen
 
 Use **[!UICONTROL ChatGPT Extensions]** to let people open your app directly, keep it beside a conversation, view supported files, or find items while composing a message.
 
-**In this guide:** Learn how to configure these optional features, then deploy and test them. A product catalog is the example; enable only the features your app needs.
+**In this guide:** Learn how to configure these optional features and what people can do with them. A product catalog is the example; enable only the features your app needs.
 
 ## Before you begin {#before-you-begin}
 
@@ -40,6 +40,8 @@ The settings do **not** build a file viewer or implement search. Have your maint
 
 The tab is also available during action creation. This guide uses an existing, reviewed action.
 
+Select **[!UICONTROL Save changes]** after editing. For publishing the configuration, follow [Deploy your app](/help/guides/deploy-your-app.md) and [refresh the ChatGPT connection](/help/guides/test-in-chatgpt.md#refresh-after-app-changes).
+
 ## Choose where people open your app {#configure-entrypoints}
 
 An **entrypoint** is a place where people open your app without asking the model to invoke it.
@@ -55,7 +57,8 @@ An **entrypoint** is a place where people open your app without asking the model
 
 1. For Global or Thread, confirm that the action works without required inputs.
 1. For File, complete the setup below.
-1. [Save, deploy, and test](#deploy-and-test).
+
+**Expected result:** Open the catalog from navigation for Global, or as a conversation-side tab for Thread.
 
 ### Open a supported file in your app {#file-entrypoint}
 
@@ -63,7 +66,7 @@ For a prepared CSV catalog viewer:
 
 1. Choose **[!UICONTROL File]**, select **[!UICONTROL Add extension]**, and enter `.csv`. Add each supported extension in its own field.
 1. Under **[!UICONTROL Action details]** > **[!UICONTROL Input parameters]**, confirm an **Object** parameter named `file` that accepts `name` and `resourceUri`. No other inputs can be required.
-1. After deployment, open a non-sensitive `.csv` file with your app on a supported desktop client.
+1. In a supported desktop client, open a non-sensitive `.csv` file with your app.
 
 **Expected result:** Your widget displays the file. Saving edits additionally requires implemented editing support and a writable file.
 
@@ -80,7 +83,6 @@ A quick action is a named shortcut on a Global entrypoint.
 1. Select **[!UICONTROL Add quick-action icon]** and enter a public HTTPS image URL in **[!UICONTROL Icon 1 source]**. At least one icon is required; use an image you are permitted to publish.
 1. In **[!UICONTROL Quick-action target]**, select **[!UICONTROL This action]** or another enabled action that performs the intended task.
 1. Leave **[!UICONTROL Quick-action JSON arguments]** empty unless your maintainer supplies the required inputs as a JSON object.
-1. [Save, deploy, and test](#deploy-and-test).
 
 **Expected result:** Selecting **Browse products** calls the chosen action.
 
@@ -91,9 +93,10 @@ Under **[!UICONTROL Display mode]**:
 1. Set **[!UICONTROL Display when launched by the model]** to `inline`, `fullscreen`, or **[!UICONTROL No preference]**.
 1. Select the widget's **[!UICONTROL Supported resource display modes]**: Inline, Fullscreen, or both. Leave both unchecked to use host defaults.
 1. Choose **[!UICONTROL Initial resource display]**. If you selected supported modes, the initial mode must be included.
-1. [Save, deploy, and test](#deploy-and-test) each selected mode.
 
 These are preferences; [!DNL ChatGPT] chooses the final presentation. Fullscreen does not create a side-panel tab: use a Thread entrypoint for that.
+
+Check that the widget remains usable in each mode you advertise.
 
 ## Let people find resources in the composer {#composer-mentions}
 
@@ -104,7 +107,6 @@ Composer mentions let people search and select catalog items while writing a mes
 1. Under **[!UICONTROL LLM settings]**, enable **[!UICONTROL Read only hint]** and **[!UICONTROL Show as widget in app surface]**. The search action must actually be read-only.
 1. In **[!UICONTROL ChatGPT Extensions]**, turn on **[!UICONTROL Enable composer mentions]**.
 1. Only one provider is allowed per app. If replacing one, disable mentions on the old provider and save it before enabling the new provider.
-1. [Save, deploy, and test](#deploy-and-test) in a supported desktop or Work-browser client.
 
 **Expected result:** Search for a known product in the app's composer mention search, select it, and confirm the intended resource is referenced in the message.
 
@@ -122,23 +124,11 @@ The SDK also supports ChatGPT-specific deep links, extended selection context, e
 
 Basic widget messaging and other standard SDK APIs are not ChatGPT-only. Ask your maintainer which extensions your widget implements; see the [SDK documentation](https://www.npmjs.com/package/@adobe/llmapps-sdk).
 
-## Save, deploy, and test {#deploy-and-test}
-
-1. Select **[!UICONTROL Save changes]**. If the action instead shows **[!UICONTROL Mark as reviewed]**, complete the [generated-action review](/help/guides/creating-actions.md) first; that control can merge pull requests.
-1. Have the maintainer publish any required handler or widget changes, and confirm the affected actions are enabled.
-1. [Deploy to Stage](/help/guides/deploy-your-app.md), then [refresh the ChatGPT connection](/help/guides/test-in-chatgpt.md#refresh-after-app-changes).
-1. In a compatible client, try each feature you enabled: open the app, use the shortcut, view a sample file, or search for a known item. Confirm the expected result described above.
-1. After testing succeeds, deploy to Production and verify that connection.
-
->[!IMPORTANT]
->
->Saving does **not** update a deployment. Deploy and refresh the tested connection. Widget publication is separate; shared EDS URLs can make a widget change affect both Stage and Production.
-
 ## Change or remove an extension {#change-or-remove}
 
 In the same tab, remove the entrypoint or turn off its quick-action/mention switch. Remove a File entrypoint if no extensions remain. To restore display defaults, select **[!UICONTROL No preference]**, clear the supported modes, and select **[!UICONTROL Host default]**.
 
-Save, deploy, and refresh the connection. Removing an entrypoint does not delete the action or user files. See [field definitions and rules](/help/reference/reference-docs.md#chatgpt-extension-fields).
+Removing an entrypoint does not delete the action or user files. See [field definitions and rules](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
 ## Troubleshooting {#troubleshooting}
 

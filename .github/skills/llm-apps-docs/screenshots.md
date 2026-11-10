@@ -101,6 +101,13 @@ Use descriptive filenames such as `setup-choice.png`, `action-basic-info.png`,
 and `generated-action-review.png`. Preserve source captures unchanged. Keep raw
 captures and browser profiles out of commits and review archives.
 
+Before editing screenshots, ask the user which non-sensitive details to blur
+and whether to add red outline callouts around relevant fields or controls.
+Reuse preferences already provided rather than asking again. Confirm whether
+to retain the full window or crop it, preserving navigation needed for the task.
+Keep callouts clear of labels and explain that they are annotations, not UI
+errors. Do not store the editing conversation or iteration history in the skill.
+
 Create final copies under the output directories in the manifest:
 
 - Crop out browser chrome, account navigation, unrelated apps, and empty canvas.

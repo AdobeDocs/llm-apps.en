@@ -17,6 +17,8 @@ Use **[!UICONTROL ChatGPT Extensions]** to let people open your app directly, ke
 
 **In this guide:** Learn how to configure these optional features and what people can do with them. A product catalog is the example; enable only the features your app needs.
 
+Red outlines in the screenshots highlight controls used in the steps. They are documentation annotations, not UI error indicators.
+
 ## Before you begin {#before-you-begin}
 
 You need:
@@ -64,9 +66,27 @@ An **entrypoint** is a place where people open your app without asking the model
 1. For Global or Thread, confirm that the action works without required inputs.
 1. For File, complete the setup below.
 
-For example, select both Global and Thread to open the same catalog widget from navigation or beside a conversation. You can also select File if the widget supports file viewing. When File is combined with Global or Thread, the `file` input must be optional, and the handler and widget must work without it.
+For example, select both Global and Thread to open the same catalog widget from navigation or beside a conversation. You can also select File if the widget supports file viewing. When File is combined with Global or Thread, leave **[!UICONTROL Required]** unchecked for the `file` input: File launches still supply the file object, but Global and Thread launch with no inputs. The handler and widget must support both cases. A File-only action can require `file`.
+
+![ChatGPT Extensions - Global and Thread selected for the Home action, with File unchecked and a shared optional Icon URL](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
 **Expected result:** Open the catalog from navigation for Global, or as a conversation-side tab for Thread.
+
+### Open from navigation or a conversation {#test-global-thread}
+
+The following user-supplied screenshots illustrate the **Home** dashboard rather than the catalog example. Navigation and menu placement can vary by client.
+
+For **Global**, open the navigation menu and select your app's entrypoint. In this example, the entrypoint is **Home**.
+
+![Full ChatGPT window with the navigation menu open and Home highlighted as the global entrypoint](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
+
+Confirm that the dashboard opens fullscreen, with the navigation rail still available.
+
+![Full ChatGPT window showing the Home dashboard opened from the global entrypoint](/help/assets/guide-chatgpt-extensions/global-entrypoint-open.png)
+
+For **Thread**, open the conversation menu, select **[!UICONTROL Plugins]**, and choose the entrypoint. Confirm that the widget opens beside the conversation without needing a new prompt.
+
+![Full ChatGPT window with the sidebar, blurred conversation, and Home dashboard open beside it](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
 ### Open a supported file in your app {#file-entrypoint}
 
@@ -92,6 +112,8 @@ Under **[!UICONTROL Display mode]**:
 
 These are preferences; [!DNL ChatGPT] chooses the final presentation. Fullscreen does not create a side-panel tab: use a Thread entrypoint for that.
 
+![Display mode - Inline and Fullscreen unchecked, initial resource display set to Host default, and model launch set to No preference](/help/assets/guide-chatgpt-extensions/display-settings.png)
+
 Check that the widget remains usable in each mode you advertise.
 
 ## Let people find resources in the composer {#composer-mentions}
@@ -107,6 +129,18 @@ Composer mentions let people search and select catalog items while writing a mes
 **Expected result:** Search for a known product in the app's composer mention search, select it, and confirm the intended resource is referenced in the message.
 
 The visibility setting makes the search action available to the app. The provider does not need its own visual widget.
+
+The following example uses **Search Mentions**, a text-only action that searches synthetic documents rather than the catalog. Its `query` input is a **String** with **Required** unchecked.
+
+![Search Mentions action details - optional String input named query](/help/assets/guide-chatgpt-extensions/composer-mentions-query.png)
+
+In the same action's **[!UICONTROL ChatGPT Extensions]** tab, **[!UICONTROL Enable composer mentions]** is on.
+
+![Search Mentions - composer mentions enabled for a text-only action](/help/assets/guide-chatgpt-extensions/composer-mentions.png)
+
+If another action already provides mention search, the toggle is unavailable and a warning identifies that action. Disable mentions on the existing provider and save before enabling a replacement.
+
+![Composer mentions unavailable because Search Mentions already provides mention search for the app](/help/assets/guide-chatgpt-extensions/composer-mentions-conflict.png)
 
 ## Additional ChatGPT widget features {#additional-widget-features}
 

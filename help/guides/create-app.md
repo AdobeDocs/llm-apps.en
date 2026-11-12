@@ -102,22 +102,51 @@ If an organization or repository is missing, use **[!UICONTROL Connect another o
 
 Widgets are optional visual responses attached to actions, such as product cards or booking forms. The wizard connects an [!DNL Edge Delivery Services] (EDS) repository to host them.
 
+Use the same Adobe account for [!DNL LLM Apps], AEM site access, and DA write access.
+
+#### Connect the widget repository {#connect-widget-repository}
+
 1. Under **[!UICONTROL Widget source]**, select **[!UICONTROL Select widget repository manually]**.
 2. Under **[!UICONTROL Code source]**, select **[!UICONTROL GitHub]**.
 3. Choose whether you already have a repository. If not, select **[!UICONTROL Create repositories on GitHub]**, create an empty widget repository, and return to the wizard.
 4. Install or configure the Adobe LLM Apps [!DNL GitHub] App for this repository, as you did for the action repository.
 5. Select its **[!UICONTROL Organization]** and **[!UICONTROL Repository]**. Do not select the action repository.
 6. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the AEM boilerplate. An existing repository must be a compatible EDS project.
-7. Select **[!UICONTROL Install AEM Code Sync]** and grant AEM Code Sync access to the widget repository.
-8. On the installation confirmation page, use the setup wizard to add yourself as an administrator of the EDS site.
-9. Return to [!DNL LLM Apps] and select **[!UICONTROL Validate AEM Code Sync installation]**.
-10. When **[!UICONTROL AEM Code Sync installed]** appears, select **[!UICONTROL Next step]**.
+
+#### 7. Set up AEM site access {#aem-site-access}
+
+**New installation:** Select **[!UICONTROL Install AEM Code Sync]** and grant it access to the widget repository. Complete the setup wizard on the installation confirmation page to add yourself as a site administrator.
+
+**Existing EDS site:** Keep your AEM Code Sync installation and confirm that it covers the selected widget repository. Ask an existing site administrator to open AEM User Admin at `https://tools.aem.live/tools/user-admin/index.html/?org=<org>&site=<site>` and add your Adobe account with the `admin` role. You do not need to reinstall Code Sync.
+
+Replace `<org>` and `<site>` with your AEM organization and site names. Your site administrator can confirm these values.
+
+#### 8. Grant DA write access {#da-write-access}
+
+For both new and existing sites, ask a DA organization administrator to:
+
+1. Open DA configuration at `https://da.live/config#/<org>/`, replacing `<org>` with the DA organization that stores your site's content.
+2. Open the **permissions** sheet. If it does not exist, select **[!UICONTROL Add sheet]**, name it `permissions`, and add the column headers **path**, **groups**, and **actions**. You can also add a **comments** column to describe each rule.
+3. Add a row granting your Adobe account write access to all content in the site: use the site's content path in **path**, your Adobe account email in **groups**, and `write` in **actions**. Save the configuration.
+
+   ![DA permissions sheet showing example accounts in the groups column and write access in the actions column](/help/assets/guide-infrastructure/da-write-permissions.png)
+
+   The screenshot uses fictional accounts. Replace `widget-author@example.com` with your Adobe account email and use your site's content path instead of the organization-wide `/ + **` example. The `CONFIG` row is for configuration administrators; you do not need to change it to grant content access.
+
+AEM site roles do not grant DA write access. You do not need organization-wide write access.
+
+For details on configuring DA permissions, see [Permissions and security](https://www.aem.live/docs/ew/administering/permissions).
+
+#### 9. Validate the AEM setup {#validate-aem-setup}
+
+1. Return to [!DNL LLM Apps] and select **[!UICONTROL Validate AEM setup]**.
+2. When **[!UICONTROL AEM setup verified]** appears, select **[!UICONTROL Next step]**.
+
+If validation fails, follow the message to check [AEM site access](#aem-site-access) or [DA write access](#da-write-access), then validate again.
 
 >[!NOTE]
 >
 >The wizard marks **[!UICONTROL Use Cloud Manager Edge Delivery Services]** as **[!UICONTROL Coming soon]** and does not allow selection. Use the manual widget-repository option.
-
-If validation does not detect AEM Code Sync, confirm that AEM Code Sync has access to the selected widget repository and that you added yourself as a site administrator. Then validate again.
 
 ## Enter app details {#app-details}
 

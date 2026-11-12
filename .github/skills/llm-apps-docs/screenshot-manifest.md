@@ -63,8 +63,10 @@ Output directory: `help/assets/guide-create-action/`
 | `widget-permissions.png` | Optional browser permissions, with unused permissions off | Create new action - browser permissions |
 | `widget-csp.png` | Resource, connect, frame, redirect, and base URI domain controls | Create new action - content security policy domains |
 
-The creation dialog has **Action** and **Widget Metadata** tabs. The saved editor
-has **LLM Widget details**, **Action details**, and **Analytics** tabs. Capture the
+The existing captures show **Action** and **Widget Metadata** in the creation
+dialog, and **LLM Widget details**, **Action details**, and **Analytics** in the
+saved editor. The current implementation also has **ChatGPT Extensions** in both
+flows; verify that tab in the running UI when refreshing the images. Capture the
 layout the procedure actually uses. Fill example fields without saving, then
 discard the edits.
 
@@ -107,6 +109,65 @@ replacement value. Never capture a real configuration value.
 Opening a dialog does not authorize a save or deletion. Reuse a safe existing
 fixture variable or ask before creating one. Retain an older image only after
 verifying that its fields and controls still match the current UI.
+
+## ChatGPT extensions
+
+Article: `/help/guides/chatgpt-extensions.md`
+
+Output directory: `help/assets/guide-chatgpt-extensions/`
+
+Global and Thread entrypoint screenshots, display settings, and composer-mention
+configuration screenshots were supplied on 2026-11-10 and are published as
+recorded below. Other checkpoints remain planned, not existing assets. Do not
+add article image links until real captures have been sanitized and visually
+reviewed.
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `extensions-tab.png` | Saved, widget-backed action with ChatGPT Extensions selected | ChatGPT Extensions - entrypoints, display mode, and composer mentions |
+| `global-thread-entrypoints.png` | Global and Thread selected together for the Home widget, with File unchecked | ChatGPT Extensions - Global and Thread selected for the Home action |
+| `global-entrypoint-menu.png` | Home entrypoint in the client's navigation menu | ChatGPT navigation menu showing the Home global entrypoint |
+| `global-entrypoint-open.png` | Full client window with Home opened fullscreen and navigation rail visible | Home dashboard opened from the global entrypoint |
+| `thread-entrypoint-menu.png` | Conversation menu with Plugins expanded | Conversation menu - choose the Home thread entrypoint |
+| `thread-entrypoint-open.png` | Home dashboard beside a conversation | Home dashboard open beside a ChatGPT conversation |
+| `file-entrypoint.png` | Unsaved File entrypoint with .csv | File entrypoint - offer a custom viewer for CSV files |
+| `entrypoint-icon.png` | Unsaved optional Icon URL shared by the action's selected entrypoints | Entrypoint icon - set an optional shared action icon |
+| `display-settings.png` | Model-launch preference, supported resource modes, and initial display at host defaults | Display mode - resource and model-launch preferences at defaults |
+| `composer-mentions.png` | Search Mentions text-only action with the mention toggle on | Search Mentions - composer mentions enabled |
+| `composer-mentions-query.png` | Search Mentions action details with an optional String query input | Search Mentions - optional String input named query |
+| `composer-mentions-conflict.png` | Disabled mention toggle and warning naming the existing provider | Composer mentions unavailable because Search Mentions is already the provider |
+
+Use an approved, non-sensitive catalog fixture. Confirm forms do not autosave
+before entering example values; discard unsaved changes afterward. Do not save,
+approve generated actions, or deploy solely to complete this checklist.
+Third-party results need authenticated access to a compatible client. File
+entrypoints require desktop; the Work browser is not classic ChatGPT.
+
+### Entrypoint documentation update, 2026-11-05
+
+- Source: current local `llm-apps-ui` components and input validation, not a
+  Production UI walkthrough.
+- Quick-action controls have been removed. Global, Thread, and File use
+  checkboxes that support multiple selections for one widget. Icon URL is an
+  optional action-level setting shared by entrypoints.
+- Selecting File adds an optional Object input named `file` when absent.
+  Combining File with Global or Thread requires that input to remain optional.
+- Browser inspection was blocked because both automation browser profiles were
+  already in use. No new screenshots were captured.
+
+### Text draft provenance, 2026-11-03
+
+- Source environment: local UI/API/runtime/SDK implementation, not a completed
+  Production action-editor walkthrough.
+- Published-package verification confirmed extension APIs in runtime 1.3.0 and
+  SDK 0.2.1. These are the documented baseline versions, not a claim that every
+  feature was introduced in those exact releases.
+- OpenAI's public extension specification was checked for platform restrictions.
+- Production sign-in succeeded in a separate agent-controlled browser. No app
+  settings were saved, no fixture was selected, and no deployment was started.
+- The user deferred screenshots. No new images were captured or substituted.
+  Exact Production control labels and end-to-end host behavior still require a
+  live walkthrough before publication.
 
 ## Deployment and testing
 

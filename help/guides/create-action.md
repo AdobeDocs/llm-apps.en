@@ -62,7 +62,9 @@ Keep related but different tasks separate. Use separate actions for product sear
 
 Open the app and select **[!UICONTROL Actions]**, then select **[!UICONTROL Create Action]**.
 
-The creation dialog contains **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs. Expand each section to configure its fields.
+The creation dialog contains **[!UICONTROL Action]**, **[!UICONTROL Widget Metadata]**, and **[!UICONTROL ChatGPT Extensions]** tabs. Expand each section to configure its fields.
+
+The optional **[!UICONTROL ChatGPT Extensions]** settings let people open the app directly, use a custom file viewer, or find resources in the composer on supported clients. Configure these after the corresponding action and widget behavior is ready. See [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
 ### Enter basic information
 

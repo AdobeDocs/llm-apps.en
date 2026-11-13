@@ -5,10 +5,6 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 # Adobe LLM Apps - An Overview {#adobe-llm-apps-an-overview}
 
->[!IMPORTANT]
->
->LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
-
 ## What is [!DNL Adobe LLM Apps]?
 
 [!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].

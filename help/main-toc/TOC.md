@@ -23,6 +23,7 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
 + Deploy and test {#deploy-and-test}
   + [Deploy your app](/help/guides/deploy-your-app.md)
   + [Test your LLM App as a ChatGPT plugin](/help/guides/test-in-chatgpt.md)
+  + [Prepare your app for ChatGPT submission](/help/guides/prepare-submission.md)
   + [Test your LLM App as a Claude connector](/help/guides/test-in-claude.md)
   + [Upgrade an existing app](/help/guides/upgrade-existing-app.md)
 + Measure your app {#measure-your-app}

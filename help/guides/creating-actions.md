@@ -77,9 +77,9 @@ Review each suggested action before deployment. Confirm that it represents a use
 5. When the action is ready, select **[!UICONTROL Mark as reviewed]**.
 6. Return to the action list and repeat for the remaining actions.
 
-The saved-action editor separates **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]**, and **[!UICONTROL Analytics]**. Review the generated widget and handler changes in their respective tabs.
+The saved-action editor separates **[!UICONTROL Action details]**, **[!UICONTROL LLM Widget details]**, **[!UICONTROL Application Insights]**, and **[!UICONTROL ChatGPT Extensions]**. Review the generated widget and handler changes in their respective tabs.
 
-![Generated action — current editor tabs and Mark as reviewed, with the repository link hidden](/help/assets/guide-creating-actions/generated-action-review.png)
+![Generated action review — Branch pushed explains how the branch is merged, with the editor tabs and Mark as reviewed](/help/assets/guide-creating-actions/generated-action-review.png)
 
 Selecting **[!UICONTROL Mark as reviewed]** merges the generated changes if no merge blockers remain: pull requests with [!DNL LLM Apps] managed infrastructure, branches with your own repositories. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
 

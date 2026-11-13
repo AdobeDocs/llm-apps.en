@@ -5,12 +5,6 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 # Adobe LLM Apps - An Overview {#adobe-llm-apps-an-overview}
 
->[!IMPORTANT]
->
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
-
 ## What is [!DNL Adobe LLM Apps]?
 
 [!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].

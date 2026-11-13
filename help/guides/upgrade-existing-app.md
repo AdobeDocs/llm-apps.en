@@ -7,9 +7,7 @@ description: Update an older Adobe LLM App's runtime and EDS SDK before enabling
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this guide only if your app uses `@adobe/llm-apps-runtime` earlier than 1.2.0 or its EDS widgets use the LLM Apps SDK earlier than 0.1.13. Apps that already meet both requirements can proceed directly to [Set up Adobe Analytics and Customer Journey Analytics](/help/guides/analytics-setup.md).
 
@@ -17,7 +15,7 @@ Use this guide only if your app uses `@adobe/llm-apps-runtime` earlier than 1.2.
 
 ## Before you begin {#before-you-begin}
 
-You need access to the handler repository and, for apps with EDS widgets, the EDS repository linked to your app. If your app uses Adobe managed infrastructure, request code access before making updates. See [Use Adobe managed infrastructure](/help/guides/create-app.md#adobe-managed-infrastructure).
+You need access to the handler repository and, for apps with EDS widgets, the EDS repository linked to your app. If your app uses [!DNL LLM Apps] managed infrastructure, request code access before making updates. See [Use [!DNL LLM Apps] managed infrastructure](/help/guides/create-app.md#adobe-managed-infrastructure).
 
 Creating another app is not required. Update only the components that are below the supported versions. You can reuse existing Adobe configuration that meets the [analytics setup requirements](/help/guides/analytics-setup.md#setup-checklist).
 
@@ -59,7 +57,7 @@ For apps with EDS widgets, publish and verify the SDK update first, then merge t
 
 1. Commit the dependency update and its lockfile, then push and merge the update into the handler repository's default branch, usually `main`. Deployment clones that branch. An update that exists only locally or on an unmerged feature branch is not included in the deployment.
 
-   When a lockfile exists, deployment installs dependencies with `npm ci`, which uses the recorded versions. Redeploying does not upgrade the runtime automatically. Before redeploying, confirm the upgraded dependency and resolved version on the default branch in GitHub.
+   When a lockfile exists, deployment installs dependencies with `npm ci`, which uses the recorded versions. Redeploying does not upgrade the runtime automatically. Before redeploying, confirm the upgraded dependency and resolved version on the repository's default branch.
 
 ## Check and update the LLM Apps Widget Repository {#upgrade-sdk}
 

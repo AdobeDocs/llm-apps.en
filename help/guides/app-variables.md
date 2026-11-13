@@ -7,9 +7,7 @@ description: Add environment-specific variables to your Adobe LLM Apps app, read
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use variables and secrets to configure your app without hardcoding values in its action handlers. For example, configure the product catalog API URL to use a test service in Stage and the live service in Production without changing the handler code.
 

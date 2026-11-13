@@ -17,10 +17,19 @@ Output directory: `help/assets/guide-infrastructure/`
 
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
-| `setup-choice.png` | Get started with both infrastructure options visible | Create your LLM App - choose Adobe managed infrastructure or your own repositories |
-| `app-details.png` | App name, AEM program, analytics region, and immutable-setting warning | App details - enter a name, select an AEM program, and choose an analytics region |
-| `action-repository.png` | Own-repository path with GitHub selected and repository connection instructions | Action infrastructure setup - connect an empty or compatible action repository |
-| `provisioning.png` | Approved Adobe managed setup in progress | App setup - Adobe is preparing the infrastructure |
+| `setup-choice.png` | Get started with **Let us handle it** and **Use my Cloud Manager setup**, callout on the own-repository option | Create your LLM App - Get started with Let us handle it and Use my Cloud Manager setup |
+| `action-repository.png` | Cloud Manager program and repository selected, **Repository validated** | Action infrastructure setup - Cloud Manager program and repository selected |
+| `widget-source.png` | Widget source with **Select widget repository manually** (Cloud Manager EDS marked Coming soon) | Widget infrastructure setup - Widget source |
+| `widget-repository.png` | Non-GitHub widget repository validated, **Edge Delivery Services site** note | Widget infrastructure setup - widget repository validated and its linked EDS site |
+| `app-details.png` | App name, AEM program set from the repository, Application Insights data region | App details - name, AEM program, and Application Insights data region |
+| `settings-repositories.png` | Settings > Repository with both Cloud Manager repository cards and the linked site | App settings - Repository section |
+| `provisioning.png` | Approved LLM Apps managed setup in progress | App setup - Adobe is preparing the infrastructure |
+
+Last capture (all but `provisioning.png` and `da-write-permissions.png`): 2026-11-13, Stage
+(`experience-stage.adobe.com/llm-apps`), GitLab action and widget repositories with Bring Your
+Own Git. Program, repository, site, and origin values are masked; red outlines are callouts.
+Not captured: the GitHub widget path (Install AEM Code Sync, Validate AEM setup). Not yet
+verified in Production.
 
 Exclude account details, organization IDs, real program names, repository
 identifiers, and app IDs. Use empty fields or a neutral fixture name where

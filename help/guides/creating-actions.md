@@ -7,13 +7,11 @@ description: Generate Adobe LLM App actions from a public website, follow genera
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Actions are the capabilities your app offers inside an LLM conversation, such as finding products, checking availability, or booking a service. Each action's handler performs the task, and an optional widget presents the result.
 
-After [infrastructure setup](/help/guides/create-app.md), choose how to create actions from the app page. Automatic generation is available with both Adobe managed infrastructure and your own repositories.
+After [infrastructure setup](/help/guides/create-app.md), choose how to create actions from the app page. Automatic generation is available with both [!DNL LLM Apps] managed infrastructure and your own repositories.
 
 **In this guide:** Learn how to generate actions from your website or create them yourself. For automatic generation, start the process and review the results before deploying and testing the app.
 
@@ -75,15 +73,17 @@ Review each suggested action before deployment. Confirm that it represents a use
 1. On the **[!UICONTROL Actions]** page, select **[!UICONTROL Review]** for an action that is ready.
 2. Review the action's description, input parameters, annotations, visibility, and generated handler.
 3. Review the widget configuration and preview, if the action has a widget.
-4. Inspect the generated code and tests, including any linked pull requests. Check what is sample behavior and what must be replaced with real integrations.
+4. Inspect the generated code and tests. With [!DNL LLM Apps] managed infrastructure, the platform opens pull requests; with your own repositories, it pushes a branch to each repository. Check what is sample behavior and what must be replaced with real integrations.
 5. When the action is ready, select **[!UICONTROL Mark as reviewed]**.
 6. Return to the action list and repeat for the remaining actions.
 
-The saved-action editor separates **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]**, and **[!UICONTROL Analytics]**. Review the widget and handler pull requests in their respective tabs.
+The saved-action editor separates **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]**, and **[!UICONTROL Analytics]**. Review the generated widget and handler changes in their respective tabs.
 
 ![Generated action — current editor tabs and Mark as reviewed, with the repository link hidden](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Selecting **[!UICONTROL Mark as reviewed]** merges the action's generated pull requests if no merge blockers remain. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
+Selecting **[!UICONTROL Mark as reviewed]** merges the generated changes if no merge blockers remain: pull requests with [!DNL LLM Apps] managed infrastructure, branches with your own repositories. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
+
+With your own repositories, your team can also merge the branch with its own process, such as a pull or merge request, before selecting **[!UICONTROL Mark as reviewed]**. If the platform cannot merge the branch itself, for example because the target branch is protected or the branch has conflicts, the review shows which branch to merge into which base. Merge it, then select **[!UICONTROL Mark as reviewed]** again.
 
 After you review all generated actions, the Actions page shows **[!UICONTROL All actions are reviewed!]**. To return to the app, select **[!UICONTROL Go to App page]**.
 

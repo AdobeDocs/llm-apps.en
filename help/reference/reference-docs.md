@@ -7,9 +7,7 @@ description: Field definitions for action metadata, parameters, widgets, CSP, an
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this page to look up fields in the action editor. For the creation steps, see [Create an action from scratch](/help/guides/create-action.md).
 
@@ -26,7 +24,7 @@ After creation, the saved-action editor uses four tabs:
 | **[!UICONTROL Analytics]** | User intent collection and instructions |
 | **[!UICONTROL ChatGPT Extensions]** | Direct-opening entrypoints, action icons, display preferences, and composer mentions |
 
-To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
+To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also merges their generated pull requests or branches.
 
 ## Action parameters
 

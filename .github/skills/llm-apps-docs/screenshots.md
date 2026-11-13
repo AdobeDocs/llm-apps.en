@@ -62,7 +62,7 @@ browser handle login without extracting its state.
 
 When new resources are necessary, confirm the target organization, website,
 infrastructure option, AEM program, and fixture name before creating them. For
-Adobe managed infrastructure, let the platform create the repositories. For the
+LLM Apps managed infrastructure, let the platform create the repositories. For the
 own-repository path, use two empty repositories and obtain approval before
 validation initializes them.
 

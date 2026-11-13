@@ -19,7 +19,7 @@ To list your app in the [!DNL ChatGPT] plugin directory, you submit a package to
 
 ## Before you begin
 
-- [Deploy your app](/help/guides/deploy-your-app.md) to **Production**. Preparation tests the Production deployment.
+- [Deploy your app](/help/guides/deploy-your-app.md) to **Production**. [!DNL LLM Apps] runs the review cases against your Production deployment, so you don't need to run them yourself.
 - Review and enable the actions you want to submit.
 - Have your publisher details ready: publisher name, support page, privacy policy, and terms of service URLs.
 - Have two approved icons: a logo and a composer icon. Use square, non-animated PNGs, 64–4096 pixels per side, no larger than 1 MiB. Use images you have permission to publish.

@@ -62,7 +62,7 @@ browser handle login without extracting its state.
 
 When new resources are necessary, confirm the target organization, website,
 infrastructure option, AEM program, and fixture name before creating them. For
-Adobe managed infrastructure, let the platform create the repositories. For the
+LLM Apps managed infrastructure, let the platform create the repositories. For the
 own-repository path, use two empty repositories and obtain approval before
 validation initializes them.
 
@@ -100,6 +100,13 @@ docs-captures/<run-id>/
 Use descriptive filenames such as `setup-choice.png`, `action-basic-info.png`,
 and `generated-action-review.png`. Preserve source captures unchanged. Keep raw
 captures and browser profiles out of commits and review archives.
+
+Before editing screenshots, ask the user which non-sensitive details to blur
+and whether to add red outline callouts around relevant fields or controls.
+Reuse preferences already provided rather than asking again. Confirm whether
+to retain the full window or crop it, preserving navigation needed for the task.
+Keep callouts clear of labels and explain that they are annotations, not UI
+errors. Do not store the editing conversation or iteration history in the skill.
 
 Create final copies under the output directories in the manifest:
 

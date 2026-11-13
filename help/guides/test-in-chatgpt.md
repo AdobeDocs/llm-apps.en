@@ -7,9 +7,7 @@ description: Create a ChatGPT plugin from your Adobe LLM Apps MCP server URL and
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL ChatGPT] as a plugin, then test the generated actions and widgets.
 
@@ -67,6 +65,10 @@ Verify that:
 - Widget controls work as expected.
 
 Also test invalid input, empty results, unrelated prompts that do not call for the app, and actions that change data. Review each confirmation and authentication prompt rather than approving all requests in advance.
+
+### Test optional extensions
+
+If you configured [ChatGPT extensions](/help/guides/chatgpt-extensions.md), try each selected entrypoint, display setting, and composer search, and compare the result with the expected behavior in that guide. If multiple entrypoints use the same widget, test every selected way of opening it, including without a file for Global or Thread. Connecting the app or invoking an action in a conversation does not verify these features. Check [client requirements](/help/guides/chatgpt-extensions.md#before-you-begin) first: file entrypoints require desktop, and OpenAI's extension web support excludes classic ChatGPT.
 
 ## Refresh after app changes
 

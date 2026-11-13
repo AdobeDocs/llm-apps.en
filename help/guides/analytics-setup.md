@@ -7,9 +7,7 @@ description: Forward Adobe LLM Apps events to your own Adobe Analytics report su
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Send your app's events to [!DNL Adobe Analytics], [!DNL Customer Journey Analytics], or both. [!DNL LLM Apps] forwards the events to the [!DNL Adobe Experience Platform] Edge Network through a datastream that you own. The datastream routes the events to each service that you add to it.
 

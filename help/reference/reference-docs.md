@@ -7,25 +7,22 @@ description: Field definitions for action metadata, parameters, widgets, CSP, an
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this page to look up fields in the action editor. For the creation steps, see [Create an action from scratch](/help/guides/create-action.md).
 
 ## Find the settings
 
-The **[!UICONTROL Create new action]** dialog has **[!UICONTROL Action]** and **[!UICONTROL Widget Metadata]** tabs.
-
-After creation, the saved-action editor uses three tabs:
+The **[!UICONTROL Create new action]** dialog and the saved-action editor use the same four tabs:
 
 | Tab | Settings |
 |---|---|
+| **[!UICONTROL Action details]** | Action name, code identifier, description, input parameters, and **[!UICONTROL LLM settings]**, including annotations, invocation status text, and visibility |
 | **[!UICONTROL LLM Widget details]** | Widget type, sandbox domain, widget description, template URLs, and CSP |
-| **[!UICONTROL Action details]** | Code identifier, description, input parameters, and **[!UICONTROL LLM settings]**, including annotations, invocation status text, and visibility |
-| **[!UICONTROL Analytics]** | User intent collection and instructions |
+| **[!UICONTROL Application Insights]** | User intent collection and instructions |
+| **[!UICONTROL ChatGPT Extensions]** | Direct-opening entrypoints, action icons, display preferences, and composer mentions |
 
-To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also handles their generated pull requests.
+To save your edits, select **[!UICONTROL Save changes]**. Generated actions awaiting review instead show **[!UICONTROL Mark as reviewed]**, which also merges their generated pull requests or branches.
 
 ## Action parameters
 
@@ -34,13 +31,15 @@ Input parameters are the values the LLM platform sends to your action handler. T
 | Property | Description |
 |----------|-------------|
 | **Name** | The parameter identifier (for example, `category`, `query`) |
-| **Type** | `String`, `Number`, `Integer`, or `Boolean` |
+| **Type** | `String`, `Number`, `Integer`, `Boolean`, `Object`, or `File` for uploaded-file parameters |
 | **Description** | A human-readable explanation — the LLM platform uses the explanation to extract the right value |
 | **Required** | If checked, the model must provide this parameter before invoking the action |
 
 ### File parameters
 
-File parameters are input field names configured in the action editor. When a user uploads a file, the host supplies a file object for those arguments, typically including `download_url` and `file_id`.
+File parameters are input parameters with the `File` type. When a user uploads a file, the host supplies a file object for those arguments, typically including `download_url` and `file_id`.
+
+Uploaded-file parameters are different from [File entrypoints](/help/guides/chatgpt-extensions.md#file-entrypoint). A File entrypoint uses an Object parameter named `file`, containing the opened file's `name` and `resourceUri`.
 
 ## Metadata fields
 
@@ -70,9 +69,6 @@ Optional hints that describe the action's behavior:
 |-------|------------|-------------|
 | **Invoking status text** | 64 chars | Message shown in the LLM platform while the action runs (for example, *Loading products ...*) |
 | **Invoked status text** | 64 chars | Message shown after the action completes (for example, *Products loaded ...*) |
-| **Widget description** | 512 chars | Maps to `_meta["openai/widgetDescription"]`; summarizes the rendered component for the model and reduces repeated narration |
-
-The action description controls when the model selects the action. The widget description explains what the component shows after it renders.
 
 ### Visibility
 
@@ -100,9 +96,9 @@ Model and widget exposure settings do not replace choosing a widget type.
 
 | Field | Description |
 |-------|-------------|
-| **Type / Widget type** | In the creation dialog, select **[!UICONTROL Edge Delivery Services block]** or **[!UICONTROL No widget]**. The saved editor labels the text-only choice **[!UICONTROL No interactive UI]** |
+| **Widget type** | **[!UICONTROL Edge Delivery Services block]** for an interactive widget, or **[!UICONTROL No interactive UI]** for a text-only action |
 | **Widget domain** | Sandbox origin used by the host. The UI identifies it as required for app submission and unique per app. This is separate from the EDS page's **Widget URL** |
-| **Prefers border** | Requests a bordered container; rendering depends on the host. Available in the creation dialog |
+| **Widget description** | Up to 512 characters. Maps to `_meta["openai/widgetDescription"]`; summarizes the rendered component for the model and reduces repeated narration. The action description controls when the model selects the action; the widget description explains what the component shows after it renders |
 
 ### Template URLs
 
@@ -123,15 +119,32 @@ Content Security Policy controls which external domains the widget iframe may co
 | **Redirect domains** | Trusted targets for `openExternal` redirect links ([!DNL ChatGPT]-specific) |
 | **Base URI domains** | The `base-uri` CSP directive (MCP Apps SDK only, not [!DNL ChatGPT]) |
 
-## Permissions
+## ChatGPT extension fields {#chatgpt-extension-fields}
 
-Widget permissions govern access to hardware and browser APIs. The permissions map to the iframe permission policy.
+These optional settings are ChatGPT-only; they do not configure Claude or other LLM platforms. Availability varies by ChatGPT client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
-Permission controls appear under **[!UICONTROL Permissions (MCP specific)]** in the creation dialog. Grant only capabilities the widget requires; host support and user consent also apply.
+### Entrypoints and action icons
 
-| Permission | Description |
-|------------|-------------|
-| **Camera** | Access the device camera |
-| **Microphone** | Access the device microphone |
-| **Geolocation** | Access the user's location |
-| **Clipboard** | Read from or write to the clipboard |
+Entrypoints require a widget. Select any combination of Global, Thread, and File for the same widget, or leave all unchecked. Global and Thread invoke the action without inputs; File supplies only the `file` object. Other required inputs prevent the corresponding entrypoint from working. If File is combined with Global or Thread, `file` must be optional.
+
+| Field | Description |
+|---|---|
+| **Where users can open this app** | Checkboxes for Global (fullscreen from navigation), Thread (a conversation-side content tab), and File (a custom viewer for matching file extensions). Multiple types can be selected |
+| **Icon URL** | Optional action icon shared by its entrypoints. Accepts an HTTP(S) URL or data URI; prefer a public HTTPS image URL. Changing or clearing the URL replaces any saved icon variants |
+| **File extensions** | At least one extension, such as `.csv`, for a File entrypoint. The editor adds a leading dot when omitted |
+
+Selecting File adds an optional Object input named `file` if it is missing. Existing definitions are preserved and must accept the opened file's `name` and `resourceUri`.
+
+### Display preferences
+
+These widget settings are separate from entrypoints. The host chooses the final presentation.
+
+| Field | Choices and default behavior |
+|---|---|
+| **Display when launched by the model** | `inline`, `fullscreen`, or **No preference** |
+| **Supported resource display modes** | **Inline**, **Fullscreen**, or both. Neither selected leaves host defaults in effect |
+| **Initial resource display** | **Host default**, **Inline**, or **Fullscreen**. When supported modes are selected, the initial mode must be included |
+
+### Composer mentions
+
+**Enable composer mentions** designates the app's resource-search action. Only one action per app can provide mention search. The action must be read-only and app-visible, with a String parameter named `query` that accepts empty text and no other required inputs. A provider can be text-only; enabling app visibility does not require configuring a widget for the search provider.

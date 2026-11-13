@@ -7,9 +7,7 @@ description: Understand and customize the Edge Delivery Services widget created 
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 >[!NOTE]
 >
@@ -23,7 +21,7 @@ Start by testing the generated widget. Then customize its data contract, interac
 
 ## Find the generated widget
 
-Open the EDS repository connected during [infrastructure setup](/help/guides/create-app.md). If you use Adobe managed infrastructure, request code access before continuing. Each generated widget is an EDS block:
+Open the EDS repository connected during [infrastructure setup](/help/guides/create-app.md). If you use [!DNL LLM Apps] managed infrastructure, request code access before continuing. Each generated widget is an EDS block:
 
 ```text
 blocks/
@@ -34,7 +32,7 @@ blocks/
 
 - The JavaScript file reads the action result and builds the interface.
 - The CSS file controls layout, responsive behavior, and visual design.
-- The generated pull request shows the exact files created for the action.
+- The generated pull request or branch shows the exact files created for the action.
 
 The slug uses hyphens: an action with code identifier `search_products` uses a block such as `blocks/search-products/`. The generated widget page is typically `/eds-widgets/search-products-demo`; use the actual **[!UICONTROL Widget URL]** in the action metadata.
 
@@ -67,6 +65,8 @@ The embed fetches the widget page's `.plain.html` content and imports its blocks
 - Keep its size synchronized with `bridge.autoResize()`.
 
 This guide covers the common bridge methods. See the [`@adobe/llmapps-sdk` package](https://www.npmjs.com/package/@adobe/llmapps-sdk) for the complete API.
+
+To let people open a prepared widget directly, beside a conversation, or as a file viewer on supported OpenAI clients, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md). That guide explains the UI setup and requirements. File handling, selection context, deep links, and rich-message controls need widget implementation; enabling an extension does not add that behavior automatically. Check host capabilities before using optional APIs. The separate `bridge.chatgpt` vendor API is available only in ChatGPT and is `null` elsewhere; it is not the same as the standard bridge API.
 
 ## Understand the data contract
 

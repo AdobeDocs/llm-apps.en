@@ -7,9 +7,7 @@ description: Field definitions, token requirements, discovery endpoints, handler
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this page to look up authentication fields and contracts. For setup instructions, see [Authenticate end users with your own identity provider](/help/guides/authentication.md).
 

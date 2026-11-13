@@ -7,9 +7,7 @@ description: Resolve common infrastructure, action generation, handler, widget, 
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Start with the observable symptom. Do not share credentials, tokens, private MCP URLs, or sensitive handler results while troubleshooting.
 
@@ -17,16 +15,17 @@ Start with the observable symptom. Do not share credentials, tokens, private MCP
 
 | Symptom | What to try |
 |---------|-------------|
-| Adobe managed infrastructure setup fails | Read the error under **Setup failed**, then select **Retry**. If the page cannot check progress, select **Check again**; setup continues in the background |
+| [!DNL LLM Apps] managed infrastructure setup fails | Read the error under **Setup failed**, then select **Retry**. If the page cannot check progress, select **Check again**; setup continues in the background |
 | No AEM program is available | Ask your administrator for program access. If loading failed, select **Retry loading programs** |
-| New repositories do not appear | Use **Connect another repository** to grant the Adobe LLM Apps GitHub App access, return to the wizard, and select **Refresh organizations and repositories** |
+| New repositories do not appear | Add the repository to the Cloud Manager program as a private repository and wait for its status to be **Ready**, then reopen the repository list. Repositories hosted by Adobe in Cloud Manager are not supported |
+| No Edge Delivery Services site linked | A widget repository that is not on GitHub must be linked to an EDS site in Cloud Manager with Bring Your Own Git. Link it, then select **Validate repository** again. See [Bring your own Git](https://www.aem.live/developer/byo-git) |
 | Action or widget repository validation fails | Use a compatible existing project or an empty repository. Use separate repositories for actions and widgets, then select **Validate repository** again |
-| AEM site setup or access validation fails | Follow [Set up AEM site access](/help/guides/create-app.md#aem-site-access). For a new Code Sync installation, complete its confirmation-page wizard. For an existing site, keep the installation and ask a site administrator to grant your Adobe account `admin` access through AEM User Admin. Confirm that Code Sync covers the widget repository, then select **Validate AEM setup** |
+| AEM site setup or access validation fails (GitHub widget repository) | Follow [Set up AEM site access](/help/guides/create-app.md#aem-site-access). For a new Code Sync installation, complete its confirmation-page wizard. For an existing site, keep the installation and ask a site administrator to grant your Adobe account `admin` access through AEM User Admin. Confirm that Code Sync covers the widget repository, then select **Validate AEM setup** |
 | DA write access is required | Ask a DA organization administrator to grant the Adobe account used in LLM Apps write access to all content in the site. Follow [Grant DA write access](/help/guides/create-app.md#da-write-access), sign in with that account, then select **Validate AEM setup**. AEM site roles do not grant DA permissions |
 | AEM or DA access could not be verified | Try **Validate AEM setup** again for a temporary verification failure. If the message instead reports an access denial, correct the AEM or DA permissions using the instructions above before retrying |
 | Creating the app did not generate actions | App creation only sets up infrastructure. On the app page, select **Build actions automatically**, enter **Your website**, and select **Build my actions**. See [Create actions](/help/guides/creating-actions.md) |
 | Actions are still generating | The UI estimates up to 30 minutes for generation. Follow progress on the Actions page, or leave the page and return later |
-| Action generation reports failure | Confirm the website is public over HTTPS and, for your own repositories, that repository access is still valid. Contact the Beta team with the visible error message if the problem persists |
+| Action generation reports failure | Confirm the website is public over HTTPS and, for your own repositories, that repository access is still valid. Contact the LLM Apps team with the visible error message if the problem persists |
 
 ## Actions and handlers
 
@@ -35,7 +34,7 @@ Start with the observable symptom. Do not share credentials, tokens, private MCP
 | Action is not invoked | Enable the app's plugin or connector in the conversation. Confirm **Expose to AI model** in the action settings and the action's **Visibility** switch on the app page are on. Improve the description and redeploy metadata changes |
 | Empty or error response | Run `npm test`, then call the handler with MCP Inspector or `curl`. See [Local handler development and testing](/help/reference/development.md) |
 | Handler works locally but not after deployment | Check the latest pushed commit, confirm the runtime configuration, and verify that the action code identifier matches `actions/<code-identifier>/index.js` |
-| Generated action cannot be marked as reviewed | Confirm handler and widget generation succeeded. Check the generated pull requests for merge conflicts, reload the action, and select **Mark as reviewed** again |
+| Generated action cannot be marked as reviewed | Confirm handler and widget generation succeeded. Check the generated pull requests or branches for merge conflicts, reload the action, and select **Mark as reviewed** again. With your own repositories, if the review asks you to merge a branch yourself, merge it with your usual process first |
 
 ## Widgets
 
@@ -96,4 +95,4 @@ Do not paste access tokens, claim sets, or identity provider client secrets into
 | Plugin uses the wrong environment | Edit or recreate the plugin with the intended Stage or Production MCP server URL |
 | Plugin still shows old action metadata | Deploy the changes, select **Refresh** on the ChatGPT connection, then start a new conversation |
 
-If the issue persists, record the app name, environment, failed step, time, and visible error message before contacting the Beta team. Do not include secrets or sensitive customer data.
+If the issue persists, record the app name, environment, failed step, time, and visible error message before contacting the LLM Apps team. Do not include secrets or sensitive customer data.

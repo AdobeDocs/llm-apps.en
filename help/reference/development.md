@@ -7,9 +7,7 @@ description: Handler project structure, local server commands, MCP testing, and 
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this reference while developing handlers locally. For the handler result contract, see [Customize a generated handler](/help/guides/customize-handler.md).
 
@@ -19,7 +17,7 @@ Use this reference while developing handlers locally. For the handler result con
 - npm.
 - A local clone of the linked handler repository.
 
-For Adobe managed infrastructure, request repository access before following this reference. Local handler execution does not require Adobe credentials, but protected upstream services still require their own authorized access.
+For [!DNL LLM Apps] managed infrastructure, request repository access before following this reference. Local handler execution does not require Adobe credentials, but protected upstream services still require their own authorized access.
 
 ## Project structure
 

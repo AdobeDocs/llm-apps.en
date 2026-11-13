@@ -7,9 +7,7 @@ description: Understand the three parts of an LLM App, how they work in a conver
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 An **LLM App** brings your brand's services into an AI conversation. For example, a customer asks for coffee recommendations, your app finds matching products, and the assistant shows the results.
 
@@ -19,7 +17,7 @@ An **LLM App** brings your brand's services into an AI conversation. For example
 
 One app can group several related actions, such as *Browse products*, *Compare products*, and *Find a store*. Each action has its own settings, handler, and optional widget. Adding an action does not require another pair of repositories.
 
-An app with interactive widgets has three parts: action settings, handler code, and widget code. You manage the settings in [!DNL LLM Apps]. The handler and widget code live in two separate [!DNL GitHub] repositories.
+An app with interactive widgets has three parts: action settings, handler code, and widget code. You manage the settings in [!DNL LLM Apps]. The handler and widget code live in two separate repositories.
 
 ```text
 ┌───────────────────────┐   ┌───────────────────────┐   ┌───────────────────────┐

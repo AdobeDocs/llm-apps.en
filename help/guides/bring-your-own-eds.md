@@ -8,9 +8,7 @@ hidefromtoc: true
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Use this guide to connect a compatible existing Edge Delivery Services (EDS) project or to add a widget to an action you created yourself. An existing project is optional. If you set up your own infrastructure, the default path starts with two empty repositories that the platform initializes during [infrastructure setup](/help/guides/create-app.md).
 
@@ -22,7 +20,7 @@ If the platform created your widget automatically, follow [Customize a generated
 
 You need:
 
-- An AEM boilerplate-compatible EDS repository with [AEM Code Sync](https://github.com/apps/aem-code-sync) installed and a configured content source.
+- An AEM boilerplate-compatible EDS repository with a configured content source, whose code reaches the site through [AEM Code Sync](https://github.com/apps/aem-code-sync) (GitHub) or through [!DNL Cloud Manager] with [Bring your own Git](https://www.aem.live/developer/byo-git) (other git providers).
 - Permission to add dependencies and create blocks in that repository.
 - Permission to configure response headers for the EDS site.
 - An action in [!DNL LLM Apps] with a handler that returns `structuredContent`.

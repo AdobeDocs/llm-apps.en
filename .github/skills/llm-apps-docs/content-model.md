@@ -55,7 +55,7 @@ Starts from an observable symptom.
 
 - **Adobe LLM Apps** — full product name on first mention.
 - **LLM App** — one app managed by the product.
-- **Adobe managed infrastructure** — infrastructure created and managed by Adobe; select **Let us handle it** in the create-app wizard. Do not describe this option as trial-only or make unconfirmed claims about production eligibility.
+- **LLM Apps managed infrastructure** — infrastructure created and managed by Adobe; select **Let us handle it** in the create-app wizard. Do not describe this option as trial-only or make unconfirmed claims about production eligibility.
 - **I'll set it up myself** — wizard option for connecting your own repositories, not a requirement to write actions manually. The default path starts with two empty repositories that the platform initializes; compatible existing projects are optional.
 - **Build actions automatically** — recommended action-creation choice on the app page after infrastructure setup.
 - **Build my actions** — button that starts website-based action generation.
@@ -79,7 +79,7 @@ The product is platform-agnostic: its MCP server works with any supported LLM pl
 ## Recommended reader sequence
 
 1. Overview.
-2. Create an app using Adobe managed infrastructure or your own repositories.
+2. Create an app using LLM Apps managed infrastructure or your own repositories.
 3. Start website-based action generation from the app page and review the generated actions.
 4. Deploy to Stage and test in a supported LLM platform.
 5. Customize generated handlers and widgets.

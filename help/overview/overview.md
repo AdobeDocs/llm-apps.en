@@ -11,7 +11,7 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 >[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
-[!DNL LLM Apps] is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
+You can open [!DNL LLM Apps] from [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) or go directly to [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
 
 ## What you can do with [!DNL LLM Apps]

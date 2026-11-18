@@ -70,6 +70,8 @@ Verify that:
 
 For mixed authentication, first call a public action without signing in. Then call a protected action, complete the sign-in prompt, and confirm that the same request succeeds afterward. Test missing permissions and invalid input as well.
 
+If you configured a **Global** entrypoint in **[!UICONTROL ChatGPT Extensions]**, also test direct opening from **[!UICONTROL Artifacts]** after connecting the app. Claude recognizes the same `openai/` metadata for Global entrypoints only. See [entrypoint configuration and testing](/help/guides/chatgpt-extensions.md#test-global-thread).
+
 After changing the app, redeploy and repeat the affected tests. If you need to change a connector's saved authentication settings, [!DNL Claude] may require you to remove and add the connector again.
 
 ## What's next

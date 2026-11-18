@@ -128,7 +128,7 @@ Content Security Policy controls which external domains the widget iframe may co
 
 ## ChatGPT extension fields {#chatgpt-extension-fields}
 
-These optional settings are ChatGPT-only; they do not configure Claude or other LLM platforms. Availability varies by ChatGPT client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
+These optional settings use OpenAI extension metadata. Global entrypoints also work in [!DNL Claude] using the same `openai/` metadata and configuration; this compatibility does not extend to the other settings in this section. Availability varies by host and client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
 ### Entrypoints and action icons
 
@@ -136,7 +136,7 @@ Entrypoints require a widget. Select any combination of Global, Thread, and File
 
 | Field | Description |
 |---|---|
-| **Where users can open this app** | Checkboxes for Global (fullscreen from navigation), Thread (a conversation-side content tab), and File (a custom viewer for matching file extensions). Multiple types can be selected |
+| **Where users can open this app** | Checkboxes for Global (direct opening from ChatGPT navigation or Claude Artifacts), Thread (a ChatGPT conversation-side content tab), and File (a custom viewer for matching file extensions in ChatGPT). Multiple types can be selected |
 | **Icon URL** | Optional action icon shared by its entrypoints. Accepts an HTTP(S) URL or data URI; prefer a public HTTPS image URL. Changing or clearing the URL replaces any saved icon variants |
 | **File extensions** | At least one extension, such as `.csv`, for a File entrypoint. The editor adds a leading dot when omitted |
 

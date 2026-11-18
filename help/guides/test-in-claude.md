@@ -19,7 +19,9 @@ For an app with public and protected actions, [!DNL Claude] supports deferred si
 
 ## Plan requirements
 
-Custom connectors using remote MCP are available for Free, Pro, Max, Team, and Enterprise plans. Free accounts support one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it. Enterprise custom roles may also grant that permission.
+Custom connectors using remote MCP are available for Free, Pro, Max, Ultra, Team, and Enterprise plans. Free accounts support one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it. Enterprise custom roles may also grant that permission.
+
+**Global entrypoints** require **Pro, Max, Ultra, Team, or Enterprise** with the [new Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); not available on Free.
 
 See [Claude's current custom connector instructions](https://claude.com/docs/connectors/custom/add-unlisted) for plan and organization controls. The remote MCP endpoint must be reachable from Claude's infrastructure, not just from your local browser.
 

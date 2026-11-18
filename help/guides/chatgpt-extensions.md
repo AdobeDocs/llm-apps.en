@@ -88,6 +88,8 @@ For **Thread**, open the conversation menu, select **[!UICONTROL Plugins]**, and
 >
 >[!DNL Claude] also supports **Global entrypoints** using the same `openai/` metadata. No separate configuration is needed.
 
+Requires **Claude Pro, Max, Ultra, Team, or Enterprise** with the [new Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); not available on Free.
+
 To open a Global entrypoint in **[!DNL Claude]**:
 
 1. [Connect your app to Claude](/help/guides/test-in-claude.md#add-the-custom-connector).

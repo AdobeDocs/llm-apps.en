@@ -143,25 +143,6 @@ approve generated actions, or deploy solely to complete this checklist.
 Third-party results need authenticated access to a compatible client. File
 entrypoints require desktop; the Work browser is not classic ChatGPT.
 
-### Claude Global entrypoints, 2026-11-18
-
-- Source: user-supplied Claude desktop screenshots in `docs-captures/`,
-  dated 2026-11-18. The connected app's Adobe deployment environment is
-  unspecified; these images are not a Production walkthrough.
-- The screenshots show Global entrypoints under Artifacts, in the
-  Make something new row and the sidebar Artifacts + menu, and the Home
-  widget opened with host Claude and fullscreen display mode.
-- Compatibility with the same OpenAI metadata for Global entrypoints only
-  was confirmed by the user. No support for other extensions is implied.
-- Publish only two images: the relevant menu crop and the full opened
-  dashboard with account details masked. Blur the unrelated Deep Link
-  Inspector and Resource viewer labels. Preserve source captures unchanged.
-
-| Filename | State and useful context | Suggested alt text |
-|---|---|---|
-| `claude-global-entrypoint-menu.png` | Artifacts sidebar + menu; crop excludes account details and unrelated artifacts | Claude Artifacts menu showing the Home Global entrypoint for the connected test llm apps connector |
-| `claude-global-entrypoint-open.png` | Full Home dashboard with account details masked | Claude showing the Home dashboard opened from a Global entrypoint, with host Claude and fullscreen display mode |
-
 ### Entrypoint documentation update, 2026-11-05
 
 - Source: current local `llm-apps-ui` components and input validation, not a

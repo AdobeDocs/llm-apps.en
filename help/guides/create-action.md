@@ -1,6 +1,6 @@
 ---
 title: Create an action from scratch
-description: Define action metadata, implement its handler, connect an EDS widget, test it, and deploy it with Adobe LLM Apps.
+description: Define an action in Adobe LLM Apps, then build its handler and EDS widget with an AI coding assistant or by hand, test it, and deploy it.
 ---
 
 # Create an action from scratch {#create-action-from-scratch}
@@ -13,21 +13,102 @@ description: Define action metadata, implement its handler, connect an EDS widge
 >
 >This guide assumes basic familiarity with Adobe Edge Delivery Services (EDS). If you are new to EDS, first read the [EDS developer tutorial](https://www.aem.live/developer/tutorial) and [Exploring blocks](https://www.aem.live/docs/exploring-blocks) to learn the essentials — blocks, the `decorate` function, and the EDS project structure — before connecting a widget.
 
-Add a capability that the platform did not create. Define the action in [!DNL LLM Apps], write its handler in the linked repository, and add a widget if needed.
+Add a capability that the platform did not create. Define the action in [!DNL LLM Apps], then build its handler and, if the action shows a visual result, its widget.
 
-**In this guide:** Learn how to define an action, implement its handler, and connect an optional widget. Test the action locally, deploy the app, and try the action in a supported LLM platform.
+**In this guide:** Learn how to build a new action with an AI coding assistant, which writes and checks the handler and widget for you. The later sections explain each part in detail, for review or for building the action by hand.
 
-For your first app, start with [Infrastructure setup](/help/guides/create-app.md), then [Create actions](/help/guides/creating-actions.md). The Create actions guide explains automatic generation from a website and manual creation.
+For your first app, start with [Create your app](/help/guides/create-app.md), then [Create actions](/help/guides/creating-actions.md). The Create actions guide explains automatic generation from a website and manual creation.
 
 ## Before you begin
 
 You need:
 
-- An existing LLM App.
-- A linked handler repository.
-- A local clone of the repository with its dependencies installed.
-- An EDS project if the action displays a widget.
-- A clear API or data source for production results.
+- An LLM App.
+- Access to the app's handler and EDS repositories. For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access).
+
+## How an action fits together
+
+An action has up to four parts, each in a different place:
+
+| Part | Where it lives | What it does |
+|---|---|---|
+| Action metadata | [!DNL LLM Apps] UI | Name, code identifier, description, input parameters, and widget settings. The LLM platform uses the description to decide when to call the action. |
+| Handler | Handler repository, `actions/<code-identifier>/index.js` | Runs when the LLM platform calls the action. Returns text in `content` and data for the widget in `structuredContent`. |
+| Widget block | EDS repository, `blocks/<code-identifier>/` | Renders the handler's `structuredContent` inside the LLM platform. |
+| Widget page | Your EDS content, published | A page that contains the block. Its URL is the action's **[!UICONTROL Widget URL]**. |
+
+When a user's prompt matches the action, the LLM platform calls the handler. It then loads the widget page and passes the handler result to the block. A text-only action needs only the metadata and the handler.
+
+## Build the action with an AI coding assistant {#build-with-ai}
+
+Each handler repository includes an agent skill, `llm-apps-action-author`, in `.claude/skills/`. An agent skill is a set of instructions and scripts that an AI coding assistant loads for a matching task. Given the action's code identifier and input parameters, the skill directs the assistant to:
+
+- Write the handler, its tests, and an example input.
+- Write the EDS widget block so that it reads exactly the data the handler returns.
+- Run the checks: tests, lint, and a contract check between the handler and the block.
+- Tell you the remaining steps in [!DNL LLM Apps] and your EDS content, with the URLs filled in.
+
+To build an action with an assistant:
+
+1. Create the action in [!DNL LLM Apps] as described in [Create the action metadata](#create-the-action-metadata). Note its **[!UICONTROL Code identifier]** and input parameters. If you are not sure how to describe the action, ask the assistant for help with the description before you save.
+1. Clone the handler repository and the EDS repository into the same parent folder:
+
+   ```text
+   my-app/        ← handler repository
+   my-app-eds/    ← EDS repository
+   ```
+
+   The skill finds an EDS repository named like the handler repository with an `-eds` suffix. Otherwise, include the EDS repository path in your prompt.
+
+1. Open the handler repository in your AI coding assistant. If the assistant does not load skills from `.claude/skills/` automatically, start your prompt with "Read `.claude/skills/llm-apps-action-author/SKILL.md` and follow it."
+1. Enter a prompt that names the code identifier, the input parameters, whether the action has a widget, and what it should do. See the examples below.
+1. Review the changes and the summary. Then complete the steps the assistant lists: push both repositories, [publish the widget page](#publish-the-widget-page), set the widget URLs, and [deploy and test](#deploy-and-test).
+
+### Example prompts
+
+Action with a widget that calls an API:
+
+```text
+I created the action search-products in LLM Apps. Its parameters are category
+(string, optional) and query (string, optional). Implement the handler: call the
+product API whose origin is in the PRODUCT_API_ORIGIN app variable and return the
+matching products. Create its EDS widget block in ../my-app-eds that shows the
+products as cards.
+```
+
+Placeholder action, to try the end-to-end flow first:
+
+```text
+I created the action savings-calculator with no parameters. Write a placeholder
+handler and a static EDS widget block for it.
+```
+
+Text-only action:
+
+```text
+Implement the text-only action order-status. It takes order_id (string, required)
+and returns the order status as text. It has no widget.
+```
+
+Action that does not exist yet:
+
+```text
+I want an action that compares two products side by side. Walk me through creating
+it in LLM Apps, help me write its description, then implement it.
+```
+
+Change to an existing action:
+
+```text
+I added the parameter max_results (integer, optional) to search-products in
+LLM Apps. Update the handler, tests, and widget block.
+```
+
+>[!IMPORTANT]
+>
+>Review generated code before you merge it, as you would review any contribution. The assistant creates a working, tested starting point; production behavior, such as error handling for your API and the final widget design, is your responsibility.
+
+The rest of this guide explains each step in detail. Use it to review the assistant's work, or to build the action by hand.
 
 ## Plan the action
 
@@ -56,7 +137,7 @@ Widget: product cards
 
 Keep related but different tasks separate. Use separate actions for product search and product purchase because the tasks have different inputs, risks, and confirmation requirements.
 
-## Create the action metadata
+## Create the action metadata {#create-the-action-metadata}
 
 Open the app and select **[!UICONTROL Actions]**, then select **[!UICONTROL Create Action]**.
 
@@ -186,7 +267,7 @@ Under **[!UICONTROL CSP Configuration]**, add only the origins the widget needs 
 
 ![Create new action — CSP Configuration with resource, connect, frame, redirect, and base URI domain lists](/help/assets/guide-create-action/widget-csp.png)
 
-If the EDS project or widget page does not exist yet, complete [Bring your own EDS project](/help/guides/bring-your-own-eds.md), then return to the action.
+If the widget page does not exist yet, leave the template URLs empty for now. Complete them after you [publish the widget page](#publish-the-widget-page).
 
 ## Save the action
 
@@ -384,21 +465,110 @@ Use MCP Inspector or `curl` to:
 3. Verify `content` and `structuredContent`.
 4. Test invalid and empty requests.
 
-## Connect and test the widget
+## Build the widget block {#build-the-widget-block}
 
-If the action has a widget:
+Skip this section for a text-only action.
 
-1. Make the widget read the handler's `structuredContent`.
-2. Render external values with safe DOM APIs such as `textContent`.
-3. Add loading, empty, and error states.
-4. Preview the EDS page locally.
-5. Verify CSP, CORS, and widget URLs.
+The widget is an Edge Delivery Services block in the EDS repository. Name the block folder after the action's code identifier:
 
-See [Bring your own EDS project](/help/guides/bring-your-own-eds.md).
+```text
+blocks/
+└── search-products/
+    ├── search-products.js
+    └── search-products.css
+```
 
-## Deploy and test
+The widget page loads the block by this name, so the names must match exactly.
 
-1. Commit and push the handler and widget changes.
+The block exports the standard EDS `decorate` function. In the LLM platform, the widget script `aem-embed.js` passes a bridge as the second argument, and the block reads the handler result from `bridge.toolResult`:
+
+```javascript
+// Sample data with the same shape as the handler's structuredContent.
+const PREVIEW_RESULT = {
+  products: [{ id: 'P-100', name: 'Product A', price: '$20' }],
+  total: 1
+};
+
+function render(block, data, isError) {
+  const products = Array.isArray(data?.products) ? data.products : [];
+  if (isError || products.length === 0) {
+    const message = document.createElement('p');
+    message.textContent = isError ? 'Product search is unavailable.' : 'No matching products were found.';
+    block.replaceChildren(message);
+    return;
+  }
+  const list = document.createElement('ul');
+  products.forEach((product) => {
+    const item = document.createElement('li');
+    item.textContent = `${product.name} – ${product.price}`;
+    list.append(item);
+  });
+  block.replaceChildren(list);
+}
+
+export default async function decorate(block, bridge) {
+  const live = bridge?.isConnected && bridge.hostContext?.preview !== true;
+  if (!live) {
+    render(block, PREVIEW_RESULT, false);
+    return;
+  }
+  const result = await bridge.toolResult;
+  render(block, result?.structuredContent, result?.isError);
+  bridge.autoResize(block);
+}
+```
+
+Follow these rules:
+
+- Read the same property names that the handler returns in `structuredContent`. Here the handler returns `products` and `total`.
+- Keep `PREVIEW_RESULT` in the same shape as the handler's real result. The preview shows it when no LLM platform is connected.
+- Check `bridge?.isConnected` before using the bridge. A direct EDS page view has no connected bridge, and `toolResult` never resolves without one.
+- Show empty and error states, not a blank widget.
+- Render external values with safe DOM APIs such as `textContent`. Do not concatenate external data into HTML.
+- Scope the block's CSS to the block class, for example `.search-products`.
+
+To preview the block with its sample data, start the local EDS server in the EDS repository:
+
+```bash
+npx -y @adobe/aem-cli up
+```
+
+Then open `http://localhost:3000/tools/widget-preview.html?block=search-products`. Generated EDS projects include this preview page, which does not need a content page.
+
+For the full bridge API, such as host styles, follow-up messages, and calling another action, see [Customize a generated widget](/help/guides/widgets.md).
+
+## Publish the widget page {#publish-the-widget-page}
+
+Skip this section for a text-only action.
+
+1. Commit and push the block to the EDS repository. Merging to the `main` branch publishes the block code.
+1. In your EDS content source, create a page for the widget. Generated actions use the path `/eds-widgets/<code-identifier>-demo`, for example `/eds-widgets/search-products-demo`.
+1. Add one table to the page. Its single header cell is the block name, which is the code identifier:
+
+   | search-products |
+   |---|
+   |   |
+
+1. Preview and publish the page.
+1. Verify that appending `.plain.html` to the page URL returns the page and that it contains the `search-products` block.
+
+Then open the action in [!DNL LLM Apps] and select **[!UICONTROL LLM Widget details]**. Under **[!UICONTROL Template URLs]**, enter:
+
+```text
+Script URL:
+https://main--<repo>--<owner>.aem.page/scripts/aem-embed.js
+
+Widget URL:
+https://main--<repo>--<owner>.aem.page/eds-widgets/search-products-demo
+```
+
+Use the origin where your EDS site serves the page. The EDS site name can differ from the GitHub repository and owner names. Add that origin to the **[!UICONTROL CSP Configuration]** connect and resource domains, plus any other origins the widget loads from. Select **[!UICONTROL Save changes]**.
+
+The saved widget settings take effect at the next deployment.
+
+## Deploy and test {#deploy-and-test}
+
+1. Commit and push the handler changes. For a widget action, confirm that the block is merged and the widget page is published.
 2. [Deploy the app](/help/guides/deploy-your-app.md) to Stage.
 3. Test the app in [ChatGPT](/help/guides/test-in-chatgpt.md) or [Claude](/help/guides/test-in-claude.md).
 4. Verify action selection with prompts that match the action and unrelated prompts that do not call for it.

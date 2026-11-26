@@ -5,25 +5,19 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 # Adobe LLM Apps - An Overview {#adobe-llm-apps-an-overview}
 
->[!IMPORTANT]
->
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
-
 ## What is [!DNL Adobe LLM Apps]?
 
 [!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].
 
 >[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
-[!DNL LLM Apps] is available at [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
+You can open [!DNL LLM Apps] from [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) or go directly to [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
 
 
 ## What you can do with [!DNL LLM Apps]
 
 - **Create brand-owned LLM actions** — Define the specific business flows you want to activate inside AI assistants (for example, *Schedule a Test Drive*, *Compare Products*, *Book a Service*).
-- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your [!DNL GitHub] repository.
+- **Build interactive LLM widgets** — Create visual UI components (product cards, booking forms, store locators) managed as AEM components in your git repository, on any supported git platform.
 - **Maintain centralized brand governance** — Authors and developers retain full control over all content, copy, and visuals exposed inside the LLM platform, with approvals managed through AEM.
 - **Deploy to staging and production** — A controlled deployment pipeline lets you test the experience in a staging environment before promoting to production.
 - **Control visibility at the action level** — Enable or disable individual actions, then deploy the app to apply the change.
@@ -49,7 +43,7 @@ The server-side function that runs when the LLM platform invokes an action. Use 
 
 ### Widget {#widgets-eds}
 
-The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With Adobe managed infrastructure, Adobe prepares and hosts the repository for you. Alternatively, connect your own repository.
+The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. In a Playground app, Adobe prepares and hosts the repository for you. Alternatively, connect your own repository.
 
 ### MCP server
 
@@ -73,10 +67,10 @@ For technical details about what to build and how the components work together, 
 
 ## Get started {#choose-your-journey}
 
-Creating an app and creating its actions are separate steps:
+Build your app in three steps:
 
-1. [Set up the infrastructure](/help/guides/create-app.md). Use Adobe managed infrastructure for a quick setup, or choose to use your own [!DNL GitHub] repositories.
-2. [Create your actions](/help/guides/creating-actions.md). Have the platform analyze your website and generate actions, or create them yourself.
+1. [Create your app](/help/guides/create-app.md). Select **[!UICONTROL Try in Playground]** to get a ready-to-test app built from your website, or **[!UICONTROL Create LLM App]** to use your own repositories added to [!DNL Cloud Manager].
+2. [Create your actions](/help/guides/creating-actions.md). A Playground app generates, reviews, and deploys its actions to Stage automatically. For an app with your own repositories, have the platform analyze your website and generate actions, or create them yourself.
 3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
 
 Automatic generation gives you a starting point with sample behavior. Before making the app available to customers, [connect your handlers to your systems](/help/guides/customize-handler.md) and [customize the widgets](/help/guides/widgets.md).

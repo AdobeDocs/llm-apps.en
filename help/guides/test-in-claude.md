@@ -7,9 +7,7 @@ description: Create a Claude connector from your Adobe LLM Apps MCP server URL a
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 After deployment, your LLM App exposes an MCP server URL. Add this URL to [!DNL Claude] as a custom connector, then test the generated actions and widgets.
 

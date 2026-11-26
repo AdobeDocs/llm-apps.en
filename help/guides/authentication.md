@@ -7,9 +7,7 @@ description: Turn on end-user authentication for your Adobe LLM App so a support
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 By default, every action in your app is public. Any LLM platform with your MCP server URL can call those actions, and your handler cannot identify the end user.
 
@@ -17,7 +15,7 @@ Turn on authentication when an action needs to know which end user is asking —
 
 **In this guide:** Learn how to connect your identity provider and choose which actions require sign-in. Use the verified identity in your handlers, deploy the app, and test sign-in and protected actions.
 
-Authentication setup is an advanced task. Complete [Infrastructure setup](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
+Authentication setup is an advanced task. Complete [Create your app](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
 
 ## How it works
 

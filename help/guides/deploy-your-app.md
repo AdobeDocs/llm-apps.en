@@ -7,9 +7,7 @@ description: Learn how to deploy your Adobe LLM App to staging and production us
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta. 
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 Once you have reviewed generated actions or pushed your own handler code to the linked repository, deploy the app from [!DNL LLM Apps]. For generated actions, review and merge the generated work before deploying.
 

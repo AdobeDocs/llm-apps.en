@@ -7,9 +7,7 @@ description: Configure ChatGPT extensions, including Global entrypoints also sup
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 These settings use OpenAI extension metadata and are configured in **[!UICONTROL ChatGPT Extensions]**. **Global entrypoints also work in [!DNL Claude]** using the same `openai/` metadata; no separate configuration is needed. This compatibility applies only to Global entrypoints, not Thread or File entrypoints, display preferences, composer mentions, or the additional ChatGPT widget features in this guide.
 

@@ -7,9 +7,7 @@ description: Understand and customize the Edge Delivery Services widget created 
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 >[!NOTE]
 >
@@ -23,7 +21,7 @@ Start by testing the generated widget. Then customize its data contract, interac
 
 ## Find the generated widget
 
-Open the EDS repository connected during [infrastructure setup](/help/guides/create-app.md). If you use Adobe managed infrastructure, request code access before continuing. Each generated widget is an EDS block:
+Open the EDS repository connected when you [created the app](/help/guides/create-app.md). For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) first. Each generated widget is an EDS block:
 
 ```text
 blocks/
@@ -34,7 +32,7 @@ blocks/
 
 - The JavaScript file reads the action result and builds the interface.
 - The CSS file controls layout, responsive behavior, and visual design.
-- The generated pull request shows the exact files created for the action.
+- The generated pull request or branch shows the exact files created for the action.
 
 The slug uses hyphens: an action with code identifier `search_products` uses a block such as `blocks/search-products/`. The generated widget page is typically `/eds-widgets/search-products-demo`; use the actual **[!UICONTROL Widget URL]** in the action metadata.
 

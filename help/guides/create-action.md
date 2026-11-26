@@ -7,9 +7,7 @@ description: Define action metadata, implement its handler, connect an EDS widge
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 >[!NOTE]
 >
@@ -62,15 +60,15 @@ Keep related but different tasks separate. Use separate actions for product sear
 
 Open the app and select **[!UICONTROL Actions]**, then select **[!UICONTROL Create Action]**.
 
-The creation dialog contains **[!UICONTROL Action]**, **[!UICONTROL Widget Metadata]**, and **[!UICONTROL ChatGPT Extensions]** tabs. Expand each section to configure its fields.
+The **[!UICONTROL Create new action]** dialog has four tabs: **[!UICONTROL Action details]**, **[!UICONTROL LLM Widget details]**, **[!UICONTROL Application Insights]**, and **[!UICONTROL ChatGPT Extensions]**. The dialog opens on **[!UICONTROL Action details]**. The saved-action editor uses the same tabs.
 
 The optional **[!UICONTROL ChatGPT Extensions]** settings let people open the app directly, use a custom file viewer, or find resources in the composer on supported clients. Configure these after the corresponding action and widget behavior is ready. See [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
-### Enter basic information
+### Enter the action information and input parameters
 
-![Create Action — basic information](/help/assets/guide-create-action/action-basic-info.png)
+![Create new action — Action details with the action name, code identifier, description, and two input parameters](/help/assets/guide-create-action/action-basic-info.png)
 
-Enter:
+Under **[!UICONTROL Action information]**, enter:
 
 - **[!UICONTROL Action name]** — a short task name, such as *Search Products*.
 - **[!UICONTROL Description]** — explain when to use the action and what it returns.
@@ -86,48 +84,12 @@ products with their names, prices, categories, and image URLs.
 
 Avoid vague descriptions such as *Gets product information*. The LLM platform uses the description to choose between actions.
 
-### Select annotations
+Under **[!UICONTROL Input parameters]**, select **[!UICONTROL Add parameter]** once for each value the handler accepts. For each parameter, enter:
 
-Annotations describe the action's behavior:
-
-- **Destructive hint** — the action can delete or permanently change data.
-- **Idempotent (same args = no extra effect)** — repeating the same request has the same effect.
-- **Open world hint** — the action communicates with external systems.
-- **Read only hint** — the action does not change data.
-
-Select only annotations that are true. For example, product search is normally read-only, idempotent, and open-world.
-
-### Add OpenAI metadata
-
-Enter short messages shown while the action runs and after it completes:
-
-```text
-Invoking: Searching products...
-Invoked: Products found
-```
-
-For actions with widgets, add **[!UICONTROL Widget description]**. The widget description differs from the action description:
-
-- **Action description** helps the model decide when to invoke the action.
-- **Widget description** maps to `_meta["openai/widgetDescription"]` and summarizes what the rendered component shows, reducing repeated narration.
-
-[!DNL LLM Apps] applies the widget description as component metadata. Do not return the description from the handler.
-
-### Configure visibility
-
-- **[!UICONTROL Expose to AI model]** lets the model select the action.
-- **[!UICONTROL Show as widget in app surface]** displays the configured widget.
-
-For a text-only action, also select **[!UICONTROL No widget]** under **[!UICONTROL Widget Metadata]** > **[!UICONTROL Type]**. Visibility controls do not choose the action's widget type.
-
-### Add input parameters
-
-Add one parameter for each value the handler accepts. Every parameter needs:
-
-- **Name** — the key the handler receives.
-- **Type** — String, Number, Integer, or Boolean.
-- **Description** — how to extract the value.
-- **Required** — whether the action requires the value.
+- **[!UICONTROL Parameter name]** — the key the handler receives.
+- **[!UICONTROL Type]** — String, Number, Integer, Boolean, Object, or File.
+- **[!UICONTROL Required]** — whether the action requires the value.
+- **[!UICONTROL Description]** — how to extract the value.
 
 For **Search Products**:
 
@@ -145,38 +107,70 @@ query
 
 Use stable parameter names. Changing a name also requires changing the handler and its tests.
 
-### Configure analytics {#configure-analytics}
+### Configure the LLM settings
 
-Enable **[!UICONTROL Collect user intent]** when you want analytics to include a summary of the conversation that led to the action.
+Expand **[!UICONTROL LLM settings]**. The section is collapsed by default.
+
+![Create new action — LLM settings with annotations, OpenAI metadata status texts, and visibility](/help/assets/guide-create-action/action-llm-settings.png)
+
+Under **[!UICONTROL Annotations]**, select only the hints that are true for the action:
+
+- **[!UICONTROL Destructive hint]** — the action can delete or permanently change data.
+- **[!UICONTROL Idempotent (same args = no extra effect)]** — repeating the same request has the same effect.
+- **[!UICONTROL Open world hint]** — the action communicates with external systems.
+- **[!UICONTROL Read only hint]** — the action does not change data.
+
+For example, product search is normally read-only, idempotent, and open-world.
+
+Under **[!UICONTROL OpenAI metadata]**, enter short messages shown while the action runs and after it completes, up to 64 characters each:
+
+```text
+Invoking status text: Searching products...
+Invoked status text: Products found
+```
+
+Under **[!UICONTROL Visibility]**:
+
+- **[!UICONTROL Expose to AI model]** lets the model select the action.
+- **[!UICONTROL Show as widget in app surface]** displays the configured widget.
+
+Visibility does not choose the widget type. For a text-only action, select **[!UICONTROL No interactive UI]** under **[!UICONTROL LLM Widget details]** > **[!UICONTROL Widget type]**.
+
+### Configure Application Insights {#configure-analytics}
+
+Open **[!UICONTROL Application Insights]**. **[!UICONTROL Collect user intent]** is selected by default: the LLM platform creates a short, anonymized summary of what the user was trying to accomplish when the action ran.
 
 If you set up your own [!DNL Adobe Analytics] or [!DNL Customer Journey Analytics], the user intent is sent there too. See [Set up Adobe Analytics and Customer Journey Analytics](/help/guides/analytics-setup.md).
 
-User intent collection is enabled by default. Review **[!UICONTROL User intent description]**, which contains the instructions for requesting the summary. Limit the instructions to non-sensitive, anonymized intent and describe your data collection in your privacy policy. The description accepts up to 2,000 characters.
+Review the instructions below the checkbox, which guide the summary. Limit them to non-sensitive, anonymized intent and describe your data collection in your privacy policy. The instructions accept up to 2,000 characters. Clear **[!UICONTROL Collect user intent]** to collect no summary.
 
-![Create Action — user intent analytics](/help/assets/guide-create-action/action-analytics-user-intent.png)
+![Create new action — Application Insights with Collect user intent and the default instructions](/help/assets/guide-create-action/action-analytics-user-intent.png)
 
 For complete field definitions, see [Action and widget fields](/help/reference/reference-docs.md).
 
 ## Configure the widget
 
-For a text-only action, open **[!UICONTROL Widget Metadata]** and set **[!UICONTROL Type]** to **[!UICONTROL No widget]**. Then skip the remaining widget settings.
+Open **[!UICONTROL LLM Widget details]**. For a text-only action, select **[!UICONTROL No interactive UI]** under **[!UICONTROL Widget type]** and skip the remaining widget settings.
 
-Open **[!UICONTROL Widget Metadata]**.
+![Create new action — LLM Widget details with Edge Delivery Services block selected and example template URLs](/help/assets/guide-create-action/widget-metadata.png)
 
-![Create Action — widget metadata](/help/assets/guide-create-action/widget-metadata.png)
+Under **[!UICONTROL Widget information]**, configure:
 
-Configure:
-
-- **[!UICONTROL Type]** — select **[!UICONTROL Edge Delivery Services block]** for an interactive widget.
+- **[!UICONTROL Widget type]** — select **[!UICONTROL Edge Delivery Services block]** for an interactive widget.
 - **[!UICONTROL Widget domain]** — the widget's sandbox origin. The UI identifies it as required for app submission and unique per app; it is not the same as the EDS page URL.
-- **Prefers border** — requests a bordered container in the host.
+- **[!UICONTROL Widget description]** — what the model says after the widget renders, up to 512 characters.
+
+The widget description differs from the action description:
+
+- **Action description** helps the model decide when to invoke the action.
+- **Widget description** maps to `_meta["openai/widgetDescription"]` and summarizes what the rendered component shows, reducing repeated narration.
+
+[!DNL LLM Apps] applies the widget description as component metadata. Do not return the description from the handler.
 
 Expand **[!UICONTROL Template URLs]** and enter:
 
 - **[!UICONTROL Script URL]** — the EDS widget entry point.
 - **[!UICONTROL Widget URL]** — the published EDS page for this action.
-
-![Create new action — script and widget URLs for an EDS widget](/help/assets/guide-create-action/widget-template-urls.png)
 
 Typical URLs are:
 
@@ -188,15 +182,9 @@ Widget URL:
 https://main--<repo>--<owner>.aem.live/<widget-page>
 ```
 
-Grant only required browser permissions and CSP domains.
+Under **[!UICONTROL CSP Configuration]**, add only the origins the widget needs for assets and network requests. A widget that loads external resources may not render if its CSP is incomplete.
 
-Expand **[!UICONTROL Permissions (MCP specific)]** only if the widget needs browser capabilities such as geolocation. Leave unused permissions off.
-
-![Create new action — optional browser permissions](/help/assets/guide-create-action/widget-permissions.png)
-
-Under **[!UICONTROL CSP Configuration]**, add the origins required for assets and network requests. A widget that loads external resources may not render if its CSP is incomplete.
-
-![Create new action — content security policy domain lists](/help/assets/guide-create-action/widget-csp.png)
+![Create new action — CSP Configuration with resource, connect, frame, redirect, and base URI domain lists](/help/assets/guide-create-action/widget-csp.png)
 
 If the EDS project or widget page does not exist yet, complete [Bring your own EDS project](/help/guides/bring-your-own-eds.md), then return to the action.
 
@@ -206,7 +194,7 @@ Select **[!UICONTROL Create new action]**. The action appears on the Actions pag
 
 Saving creates the metadata, but the action still needs a handler.
 
-When you reopen the saved action, the editor has **[!UICONTROL LLM Widget details]**, **[!UICONTROL Action details]**, and **[!UICONTROL Analytics]** tabs. To save later edits, select **[!UICONTROL Save changes]**. The creation dialog and saved-action editor have different layouts.
+When you reopen the saved action, the editor shows the same tabs. To save later edits, select **[!UICONTROL Save changes]**.
 
 ## Implement the handler
 

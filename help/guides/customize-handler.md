@@ -7,9 +7,7 @@ description: Understand the Adobe LLM Apps handler contract, replace generated s
 
 >[!IMPORTANT]
 >
->[!DNL Adobe LLM Apps] is currently in Beta.
->
->Features, workflows, and UI shown here do not necessarily represent the final state of the product. To join the Beta, send an email to llm-apps-beta@adobe.com.
+>LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
 The platform creates a working handler for every generated action. The handler initially returns sample data for testing the complete experience.
 
@@ -17,7 +15,7 @@ The platform creates a working handler for every generated action. The handler i
 
 ## Find the generated handler
 
-Open the handler repository connected during [infrastructure setup](/help/guides/create-app.md). If you use Adobe managed infrastructure, request code access before continuing.
+Open the handler repository connected when you [created the app](/help/guides/create-app.md). For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) first.
 
 ```text
 actions/
@@ -34,7 +32,7 @@ test/
     └── <action-slug>.test.js
 ```
 
-Use the generated pull request to locate the exact files. The folder slug uses hyphens: the platform generates an action with code identifier `search_products` under `actions/search-products/`. The runtime recognizes the hyphenated form as well as a folder matching the identifier exactly.
+Use the generated pull request or branch to locate the exact files. The folder slug uses hyphens: the platform generates an action with code identifier `search_products` under `actions/search-products/`. The runtime recognizes the hyphenated form as well as a folder matching the identifier exactly.
 
 Edit the generated `index.js` and any associated sample data. Do not change runtime files such as `entry.js`.
 

@@ -9,7 +9,7 @@ Raw captures stay in `docs-captures/<run-id>/`. Publish only visually reviewed,
 sanitized PNGs under `help/assets/`. Keep the filenames below stable when
 refreshing images.
 
-## Infrastructure setup
+## Create your app
 
 Article: `/help/guides/create-app.md`
 
@@ -17,10 +17,28 @@ Output directory: `help/assets/guide-infrastructure/`
 
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
-| `setup-choice.png` | Get started with both infrastructure options visible | Create your LLM App - choose Adobe managed infrastructure or your own repositories |
-| `app-details.png` | App name, AEM program, analytics region, and immutable-setting warning | App details - enter a name, select an AEM program, and choose an analytics region |
-| `action-repository.png` | Own-repository path with GitHub selected and repository connection instructions | Action infrastructure setup - connect an empty or compatible action repository |
-| `provisioning.png` | Approved Adobe managed setup in progress | App setup - Adobe is preparing the infrastructure |
+| `create-options.png` | Welcome page header with **Create LLM App** and **Try in Playground** and their captions; greeting masked; callouts on both buttons | Welcome page - Create LLM App and Try in Playground |
+| `playground-app-details.png` | Playground **App details** dialog: fixture name, public website, **We reached your website.**, no program selected; callout on Website URL and Check website. Discard afterward | Create your LLM App - Playground App details with a checked website URL |
+| `playground-home.png` | Playground app page after setup: Your path to launch, Test environment, generated action cards, Deploy. Test environment URL masked; callouts on Copy URL, Manage actions, Deploy | Playground app page - test link, generated actions, and Deploy |
+| `playground-repository-access.png` | Settings > General: Repository (names masked) and Repository access with the invite row outlined; no invitation sent | App settings - Repository access |
+| `action-repository.png` | Cloud Manager program and repository selected, **Repository validated** (wizard header cropped) | Action infrastructure setup - Cloud Manager program and repository selected |
+| `widget-source.png` | Widget source with **Select widget repository manually** (Cloud Manager EDS marked Coming soon; wizard header cropped) | Widget infrastructure setup - Widget source |
+| `widget-repository.png` | Non-GitHub widget repository validated, **Edge Delivery Services site** note | Widget infrastructure setup - widget repository validated and its linked EDS site |
+| `settings-repositories.png` | Settings > Repository with both Cloud Manager repository cards and the linked site | App settings - Repository section |
+
+Last capture of `create-options.png`, `playground-app-details.png`, `playground-home.png`, and
+`playground-repository-access.png`: 2026-11-26, local UI (`main` at cd2e7ba) inside the Stage Unified
+Shell (`experience-stage.adobe.com`), Frescopa Playground fixture app. Not yet verified in Production.
+Not captured: the Playground setup progress page (requires creating an app) and the own-repository
+**App details** step (requires repository validation).
+
+Earlier captures, with the old four-step wizard header cropped from `action-repository.png` and
+`widget-source.png` on 2026-11-26:
+2026-11-13, Stage
+(`experience-stage.adobe.com/llm-apps`), GitLab action and widget repositories with Bring Your
+Own Git. Program, repository, site, and origin values are masked; red outlines are callouts.
+Not captured: the GitHub widget path (Install AEM Code Sync, Validate AEM setup). Not yet
+verified in Production.
 
 Exclude account details, organization IDs, real program names, repository
 identifiers, and app IDs. Use empty fields or a neutral fixture name where
@@ -38,7 +56,7 @@ Output directory: `help/assets/guide-creating-actions/`
 | `build-choice.png` | Build actions automatically selected, a public website entered, and a stable start control if included | Actions - choose automatic generation and enter a public website |
 | `generating.png` | Generation running, the time estimate, and Go to actions | Actions - generation is running |
 | `actions-ready-for-review.png` | Fixture action names, review badges, and Review controls | Actions - generated actions are ready for review and not deployed |
-| `generated-action-review.png` | LLM Widget details, Action details, Analytics, a generated pull request notice, and Mark as reviewed | Generated action - inspect the widget and handler before approval |
+| `generated-action-review.png` | Action details, LLM Widget details, Application Insights, ChatGPT Extensions, the **Branch pushed** notice (own repositories), and Mark as reviewed. Last capture: 2026-11-13, Stage, GitLab app; app name masked | Generated action review - Branch pushed and Mark as reviewed |
 
 Mask private repository and pull request links. Crop out generated personal or
 contact details when the article only needs the review status. Do not select
@@ -56,19 +74,16 @@ Output directory: `help/assets/guide-create-action/`
 
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
-| `action-basic-info.png` | Search Products, its derived identifier, a useful description, and read-only annotations | Create new action - basic information and annotations |
-| `action-analytics-user-intent.png` | Collect user intent and the default anonymized-summary instructions | Create new action - review user intent collection |
-| `widget-metadata.png` | Edge Delivery Services block type and a safe example sandbox origin | Create new action - widget type and sandbox domain |
-| `widget-template-urls.png` | Example script and widget URLs | Create new action - script and widget URLs |
-| `widget-permissions.png` | Optional browser permissions, with unused permissions off | Create new action - browser permissions |
-| `widget-csp.png` | Resource, connect, frame, redirect, and base URI domain controls | Create new action - content security policy domains |
+| `action-basic-info.png` | Action details: Search Products, its code identifier, description, and the `category` and `query` parameters | Create new action - Action details with action information and input parameters |
+| `action-llm-settings.png` | LLM settings expanded: read-only, idempotent, open-world annotations, status texts, visibility | Create new action - LLM settings |
+| `action-analytics-user-intent.png` | Application Insights: Collect user intent and the default instructions | Create new action - Application Insights |
+| `widget-metadata.png` | LLM Widget details: Edge Delivery Services block, example widget domain, widget description, and template URLs | Create new action - LLM Widget details |
+| `widget-csp.png` | Template URLs and the CSP Configuration domain lists | Create new action - CSP Configuration |
 
-The existing captures show **Action** and **Widget Metadata** in the creation
-dialog, and **LLM Widget details**, **Action details**, and **Analytics** in the
-saved editor. The current implementation also has **ChatGPT Extensions** in both
-flows; verify that tab in the running UI when refreshing the images. Capture the
-layout the procedure actually uses. Fill example fields without saving, then
-discard the edits.
+Last capture: 2026-11-13, Stage, after the dialog refactor (same tabs as the action editor:
+Action details, LLM Widget details, Application Insights, ChatGPT Extensions; Permissions,
+Prefers border, and the File parameters section removed). Example values only; the dialog
+was cancelled without saving. Red outlines are callouts.
 
 ## Authentication
 
@@ -211,6 +226,28 @@ names, report suite IDs, datastream IDs, dataset IDs, emails, and personal names
 with these dummy values: `example-org`, `demo.<suffix>` report suites,
 `00000000-0000-0000-0000-000000000000`, `0000…0001`, `user@example.com`, and
 `Example User`.
+
+## Prepare for submission
+
+Article: `/help/guides/prepare-submission.md`
+
+Output directory: `help/assets/guide-submission/`
+
+| Filename | State and useful context | Suggested alt text |
+|---|---|---|
+| `submission-card.png` | App page after a Production deployment, Prepare for submission card with Set up | Prepare for submission - the Production preparation status and Set up |
+| `submission-setup.png` | Prepare for submission dialog, Set up & prepare, example publisher details and both icons saved | Set up & prepare - Publisher & legal details, Approved icons, and Save changes |
+| `submission-prepare.png` | Same dialog scrolled to Prepare your package, Readiness shows Ready to prepare, checkbox cleared | Prepare your package - Ready to prepare, the confirmation checkbox, and Prepare package |
+| `submission-progress.png` | Same dialog while a run is in progress | Preparation in progress - progress bar and start time |
+| `submission-results.png` | Results after a finished run with placeholder legal links: Preparation needs attention, Download package disabled | Results - the preparation summary, Download report, Download package, and Download recording |
+| `submission-test-cases.png` | Results, Test cases, first case outlined | Test cases - a review case with its request, Expected behavior, and Recorded status |
+| `submission-before-submit.png` | Results, Before you submit list and the PASS/WARN/FAIL checks; run ID below the crop | Before you submit - remaining details, Update details, and the package checks |
+
+Captured on stage, 2026-11-13, from an app deployed to Production. Use only
+example publisher values (`Frescopa Coffee (example)`, `https://www.example.com/...`)
+and placeholder icons. Each preparation run calls the deployed app and takes about
+20 minutes; start one only when the Results screens need a refresh. Mask MCP URLs,
+run IDs, and app names in Results captures.
 
 ## Existing capture provenance
 

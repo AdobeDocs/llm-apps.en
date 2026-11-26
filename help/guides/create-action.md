@@ -17,14 +17,14 @@ Add a capability that the platform did not create. Define the action in [!DNL LL
 
 **In this guide:** Learn how to build a new action with an AI coding assistant, which writes and checks the handler and widget for you. The later sections explain each part in detail, for review or for building the action by hand.
 
-For your first app, start with [Infrastructure setup](/help/guides/create-app.md), then [Create actions](/help/guides/creating-actions.md). The Create actions guide explains automatic generation from a website and manual creation.
+For your first app, start with [Create your app](/help/guides/create-app.md), then [Create actions](/help/guides/creating-actions.md). The Create actions guide explains automatic generation from a website and manual creation.
 
 ## Before you begin
 
 You need:
 
 - An existing LLM App.
-- Local clones of the app's handler repository and, if the action displays a widget, its EDS repository, with dependencies installed. If your app uses [!DNL LLM Apps] managed infrastructure, request code access first. See [Use [!DNL LLM Apps] managed infrastructure](/help/guides/create-app.md#adobe-managed-infrastructure).
+- Local clones of the app's handler repository and, if the action displays a widget, its EDS repository, with dependencies installed. For a Playground app, first [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) to its repositories.
 - A clear API or data source for production results.
 - Optional: an AI coding assistant that supports agent skills, such as [!DNL Claude Code], [!DNL GitHub Copilot], [!DNL Cursor], or [!DNL Codex].
 

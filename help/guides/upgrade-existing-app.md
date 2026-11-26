@@ -15,7 +15,7 @@ Use this guide only if your app uses `@adobe/llm-apps-runtime` earlier than 1.2.
 
 ## Before you begin {#before-you-begin}
 
-You need access to the handler repository and, for apps with EDS widgets, the EDS repository linked to your app. If your app uses [!DNL LLM Apps] managed infrastructure, request code access before making updates. See [Use [!DNL LLM Apps] managed infrastructure](/help/guides/create-app.md#adobe-managed-infrastructure).
+You need access to the handler repository and, for apps with EDS widgets, the EDS repository linked to your app. For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) before making updates. See [Work in the Playground repositories](/help/guides/create-app.md#playground-repository-access).
 
 Creating another app is not required. Update only the components that are below the supported versions. You can reuse existing Adobe configuration that meets the [analytics setup requirements](/help/guides/analytics-setup.md#setup-checklist).
 

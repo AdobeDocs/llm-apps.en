@@ -8,7 +8,7 @@ user-guide-description: Build, customize, deploy, and test interactive experienc
 
 + [Overview](/help/overview/overview.md)
 + Get started {#build-first-app}
-  + [Infrastructure setup](/help/guides/create-app.md)
+  + [Create your app](/help/guides/create-app.md)
   + [Create actions](/help/guides/creating-actions.md)
   + [How an app is wired together](/help/guides/app-architecture.md)
 + Customize the generated app {#customize-generated-app}

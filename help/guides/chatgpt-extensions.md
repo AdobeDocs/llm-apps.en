@@ -1,6 +1,6 @@
 ---
 title: Configure ChatGPT extensions
-description: Configure ChatGPT-only entrypoints, action icons, display preferences, and composer mentions, with requirements and troubleshooting.
+description: Configure ChatGPT extensions, including Global entrypoints also supported in Claude, with requirements and troubleshooting.
 ---
 
 # Configure ChatGPT extensions {#chatgpt-extensions}
@@ -9,7 +9,7 @@ description: Configure ChatGPT-only entrypoints, action icons, display preferenc
 >
 >LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
-**These are ChatGPT-only extensions.** They do not configure features in [!DNL Claude] or other LLM platforms. Your app can still work in those platforms through its standard actions and widgets.
+These settings use OpenAI extension metadata and are configured in **[!UICONTROL ChatGPT Extensions]**. **Global entrypoints also work in [!DNL Claude]** using the same `openai/` metadata; no separate configuration is needed. This compatibility applies only to Global entrypoints, not Thread or File entrypoints, display preferences, composer mentions, or the additional ChatGPT widget features in this guide.
 
 Use **[!UICONTROL ChatGPT Extensions]** to let people open your app directly, keep it beside a conversation, view supported files, or find items while composing a message.
 
@@ -24,11 +24,7 @@ You need:
 - An existing LLM App, permission to edit its actions, and a working action for the task.
 - A published widget for direct opening or file viewing. Text-only actions can provide mention search, but not entrypoints.
 - `@adobe/llm-apps-runtime` 1.3.0 and, for the widget features, `@adobe/llmapps-sdk` 0.2.1, or later supported versions. Ask your app maintainer to confirm both versions and update the served widget scripts if needed.
-- A connected app and a client that supports the selected extension.
-
->[!IMPORTANT]
->
->Availability varies by client. File entrypoints are **desktop-only**; composer mentions require **desktop or the Work browser**. OpenAI's web-support column excludes classic [!DNL ChatGPT]. Check [platform support](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support) before testing.
+- A connected app and a compatible client. For [!DNL ChatGPT], check [platform support](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
 
 >[!IMPORTANT]
 >
@@ -42,7 +38,7 @@ You need:
 
 The tab is also available during action creation. This guide uses an existing, reviewed action.
 
-Select **[!UICONTROL Save changes]** after editing. For publishing the configuration, follow [Deploy your app](/help/guides/deploy-your-app.md) and [refresh the ChatGPT connection](/help/guides/test-in-chatgpt.md#refresh-after-app-changes).
+Select **[!UICONTROL Save changes]** after editing. To publish the configuration, follow [Deploy your app](/help/guides/deploy-your-app.md), then [refresh the ChatGPT connection](/help/guides/test-in-chatgpt.md#refresh-after-app-changes) or follow the [Claude connector testing instructions](/help/guides/test-in-claude.md).
 
 ## Choose where people open your app {#configure-entrypoints}
 
@@ -57,7 +53,7 @@ An **entrypoint** is a place where people open your app without asking the model
 
    | Type | Result |
    |---|---|
-   | **[!UICONTROL Global]** | Open the catalog fullscreen from navigation |
+   | **[!UICONTROL Global]** | Open the catalog directly from ChatGPT navigation or Claude Artifacts |
    | **[!UICONTROL Thread]** | Open the catalog as a tab beside a conversation |
    | **[!UICONTROL File]** | Open matching files in your custom viewer |
 
@@ -68,13 +64,13 @@ For example, select both Global and Thread to open the same catalog widget from 
 
 ![ChatGPT Extensions - Global and Thread selected for the Home action, with File unchecked and a shared optional Icon URL](/help/assets/guide-chatgpt-extensions/global-thread-entrypoints.png)
 
-**Expected result:** Open the catalog from navigation for Global, or as a conversation-side tab for Thread.
+**Expected result:** Open the catalog directly for Global in [!DNL ChatGPT] or [!DNL Claude], or as a conversation-side tab for Thread in [!DNL ChatGPT].
 
 ### Open from navigation or a conversation {#test-global-thread}
 
 The following user-supplied screenshots illustrate the **Home** dashboard rather than the catalog example. Navigation and menu placement can vary by client.
 
-For **Global**, open the navigation menu and select your app's entrypoint. In this example, the entrypoint is **Home**.
+In **[!DNL ChatGPT]**, for **Global**, open the navigation menu and select your app's entrypoint. In this example, the entrypoint is **Home**.
 
 ![Full ChatGPT window with the navigation menu open and Home highlighted as the global entrypoint](/help/assets/guide-chatgpt-extensions/global-entrypoint-menu.png)
 
@@ -86,7 +82,27 @@ For **Thread**, open the conversation menu, select **[!UICONTROL Plugins]**, and
 
 ![Full ChatGPT window with the sidebar, blurred conversation, and Home dashboard open beside it](/help/assets/guide-chatgpt-extensions/thread-entrypoint-open.png)
 
+>[!IMPORTANT]
+>
+>[!DNL Claude] also supports **Global entrypoints** using the same `openai/` metadata. No separate configuration is needed.
+
+Requires **Claude Pro, Max, Ultra, Team, or Enterprise** with the [new Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); not available on Free.
+
+To open a Global entrypoint in **[!DNL Claude]**:
+
+1. [Connect your app to Claude](/help/guides/test-in-claude.md#add-the-custom-connector).
+1. Select **[!UICONTROL Artifacts]** in the sidebar. Under **[!UICONTROL Make something new]**, select your app's entrypoint. Scroll the row if needed.
+1. Alternatively, select **+** beside **[!UICONTROL Artifacts]** in the sidebar and choose the entrypoint from the menu. In this example, select **Home** under the connected app **test llm apps**.
+
+![Claude Artifacts menu showing the Home Global entrypoint for the connected test llm apps connector](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-menu.png)
+
+**Expected result:** The Home widget opens directly in [!DNL Claude] without a prompt or input parameters.
+
+![Claude showing the Home dashboard opened from a Global entrypoint, with host Claude and fullscreen display mode](/help/assets/guide-chatgpt-extensions/claude-global-entrypoint-open.png)
+
 ### Open a supported file in your app {#file-entrypoint}
+
+File entrypoints require [!DNL ChatGPT] desktop.
 
 For a prepared CSV catalog viewer:
 
@@ -117,6 +133,8 @@ Check that the widget remains usable in each mode you advertise.
 ## Let people find resources in the composer {#composer-mentions}
 
 Composer mentions let people search and select catalog items while writing a message. Use an action that already returns selectable search results.
+
+Use [!DNL ChatGPT] desktop or the Work browser, not classic [!DNL ChatGPT] web.
 
 1. Open the search action and select **[!UICONTROL Action details]**.
 1. Confirm a **String** input named `query` that accepts empty text, with no other required inputs.
@@ -162,7 +180,7 @@ Removing an entrypoint does not delete the action or user files. See [field defi
 
 | What you see | What to do |
 |---|---|
-| Feature or controls are missing | Check [client support](#before-you-begin). For entrypoints, confirm a widget is configured. These extensions do not apply to Claude or other hosts |
+| Feature or controls are missing | Check [client support](#before-you-begin). For entrypoints, confirm a widget is configured. Claude compatibility applies only to Global entrypoints; connect the app and look in Artifacts |
 | Save reports an incompatible required input | Global/Thread supply no inputs, File supplies `file`, and mentions supply `query`. Ask the maintainer to resolve the mismatch; do not remove an input the action needs |
 | File setup or viewing fails | Add a supported extension, confirm the Object `file` input, and use a compatible desktop client. The widget must implement that file format |
 | File saving fails | Confirm editing support and write permission. Reconcile conflicts instead of overwriting newer content; reduce oversized content |

@@ -17,7 +17,9 @@ For an app with public and protected actions, [!DNL Claude] supports deferred si
 
 ## Plan requirements
 
-Custom connectors using remote MCP are available for Free, Pro, Max, Team, and Enterprise plans. Free accounts support one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it. Enterprise custom roles may also grant that permission.
+Custom connectors using remote MCP are available for Free, Pro, Max, Ultra, Team, and Enterprise plans. Free accounts support one custom connector. On Team and Enterprise, an authorized owner adds the connector for the organization before members connect to it. Enterprise custom roles may also grant that permission.
+
+**Global entrypoints** require **Pro, Max, Ultra, Team, or Enterprise** with the [new Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude); not available on Free.
 
 See [Claude's current custom connector instructions](https://claude.com/docs/connectors/custom/add-unlisted) for plan and organization controls. The remote MCP endpoint must be reachable from Claude's infrastructure, not just from your local browser.
 
@@ -67,6 +69,8 @@ Verify that:
 - Widget controls work as expected.
 
 For mixed authentication, first call a public action without signing in. Then call a protected action, complete the sign-in prompt, and confirm that the same request succeeds afterward. Test missing permissions and invalid input as well.
+
+If you configured a **Global** entrypoint in **[!UICONTROL ChatGPT Extensions]**, also test direct opening from **[!UICONTROL Artifacts]** after connecting the app. Claude recognizes the same `openai/` metadata for Global entrypoints only. See [entrypoint configuration and testing](/help/guides/chatgpt-extensions.md#test-global-thread).
 
 After changing the app, redeploy and repeat the affected tests. If you need to change a connector's saved authentication settings, [!DNL Claude] may require you to remove and add the connector again.
 

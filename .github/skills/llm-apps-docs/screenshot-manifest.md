@@ -9,7 +9,7 @@ Raw captures stay in `docs-captures/<run-id>/`. Publish only visually reviewed,
 sanitized PNGs under `help/assets/`. Keep the filenames below stable when
 refreshing images.
 
-## Infrastructure setup
+## Create your app
 
 Article: `/help/guides/create-app.md`
 
@@ -17,15 +17,24 @@ Output directory: `help/assets/guide-infrastructure/`
 
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
-| `setup-choice.png` | Get started with **Let us handle it** and **Use my Cloud Manager setup**, callout on the own-repository option | Create your LLM App - Get started with Let us handle it and Use my Cloud Manager setup |
-| `action-repository.png` | Cloud Manager program and repository selected, **Repository validated** | Action infrastructure setup - Cloud Manager program and repository selected |
-| `widget-source.png` | Widget source with **Select widget repository manually** (Cloud Manager EDS marked Coming soon) | Widget infrastructure setup - Widget source |
+| `create-options.png` | Welcome page header with **Create LLM App** and **Try in Playground** and their captions; greeting masked; callouts on both buttons | Welcome page - Create LLM App and Try in Playground |
+| `playground-app-details.png` | Playground **App details** dialog: fixture name, public website, **We reached your website.**, no program selected; callout on Website URL and Check website. Discard afterward | Create your LLM App - Playground App details with a checked website URL |
+| `playground-home.png` | Playground app page after setup: Your path to launch, Test environment, generated action cards, Deploy. Test environment URL masked; callouts on Copy URL, Manage actions, Deploy | Playground app page - test link, generated actions, and Deploy |
+| `playground-repository-access.png` | Settings > General: Repository (names masked) and Repository access with the invite row outlined; no invitation sent | App settings - Repository access |
+| `action-repository.png` | Cloud Manager program and repository selected, **Repository validated** (wizard header cropped) | Action infrastructure setup - Cloud Manager program and repository selected |
+| `widget-source.png` | Widget source with **Select widget repository manually** (Cloud Manager EDS marked Coming soon; wizard header cropped) | Widget infrastructure setup - Widget source |
 | `widget-repository.png` | Non-GitHub widget repository validated, **Edge Delivery Services site** note | Widget infrastructure setup - widget repository validated and its linked EDS site |
-| `app-details.png` | App name, AEM program set from the repository, Application Insights data region | App details - name, AEM program, and Application Insights data region |
 | `settings-repositories.png` | Settings > Repository with both Cloud Manager repository cards and the linked site | App settings - Repository section |
-| `provisioning.png` | Approved LLM Apps managed setup in progress | App setup - Adobe is preparing the infrastructure |
 
-Last capture (all but `provisioning.png` and `da-write-permissions.png`): 2026-11-13, Stage
+Last capture of `create-options.png`, `playground-app-details.png`, `playground-home.png`, and
+`playground-repository-access.png`: 2026-11-26, local UI (`main` at cd2e7ba) inside the Stage Unified
+Shell (`experience-stage.adobe.com`), Frescopa Playground fixture app. Not yet verified in Production.
+Not captured: the Playground setup progress page (requires creating an app) and the own-repository
+**App details** step (requires repository validation).
+
+Earlier captures, with the old four-step wizard header cropped from `action-repository.png` and
+`widget-source.png` on 2026-11-26:
+2026-11-13, Stage
 (`experience-stage.adobe.com/llm-apps`), GitLab action and widget repositories with Bring Your
 Own Git. Program, repository, site, and origin values are masked; red outlines are callouts.
 Not captured: the GitHub widget path (Install AEM Code Sync, Validate AEM setup). Not yet

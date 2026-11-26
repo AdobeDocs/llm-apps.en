@@ -43,7 +43,7 @@ The server-side function that runs when the LLM platform invokes an action. Use 
 
 ### Widget {#widgets-eds}
 
-The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. With [!DNL LLM Apps] managed infrastructure, Adobe prepares and hosts the repository for you. Alternatively, connect your own repository.
+The visual response shown with the LLM's reply, such as a card, carousel, or table. Generated widgets are blocks in an [!DNL Edge Delivery Services] (EDS) repository. In a Playground app, Adobe prepares and hosts the repository for you. Alternatively, connect your own repository.
 
 ### MCP server
 
@@ -67,10 +67,10 @@ For technical details about what to build and how the components work together, 
 
 ## Get started {#choose-your-journey}
 
-Creating an app and creating its actions are separate steps:
+Build your app in three steps:
 
-1. [Set up the infrastructure](/help/guides/create-app.md). Use [!DNL LLM Apps] managed infrastructure for a quick setup, or use your own repositories added to [!DNL Cloud Manager].
-2. [Create your actions](/help/guides/creating-actions.md). Have the platform analyze your website and generate actions, or create them yourself.
+1. [Create your app](/help/guides/create-app.md). Select **[!UICONTROL Try in Playground]** to get a ready-to-test app built from your website, or **[!UICONTROL Create LLM App]** to use your own repositories added to [!DNL Cloud Manager].
+2. [Create your actions](/help/guides/creating-actions.md). A Playground app generates, reviews, and deploys its actions to Stage automatically. For an app with your own repositories, have the platform analyze your website and generate actions, or create them yourself.
 3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
 
 Automatic generation gives you a starting point with sample behavior. Before making the app available to customers, [connect your handlers to your systems](/help/guides/customize-handler.md) and [customize the widgets](/help/guides/widgets.md).

@@ -15,7 +15,7 @@ The platform creates a working handler for every generated action. The handler i
 
 ## Find the generated handler
 
-Open the handler repository connected during [infrastructure setup](/help/guides/create-app.md). If you use [!DNL LLM Apps] managed infrastructure, request code access before continuing.
+Open the handler repository connected when you [created the app](/help/guides/create-app.md). For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) first.
 
 ```text
 actions/

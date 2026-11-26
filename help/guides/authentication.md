@@ -15,7 +15,7 @@ Turn on authentication when an action needs to know which end user is asking —
 
 **In this guide:** Learn how to connect your identity provider and choose which actions require sign-in. Use the verified identity in your handlers, deploy the app, and test sign-in and protected actions.
 
-Authentication setup is an advanced task. Complete [Infrastructure setup](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
+Authentication setup is an advanced task. Complete [Create your app](/help/guides/create-app.md), [Create actions](/help/guides/creating-actions.md), and [Deploy your app](/help/guides/deploy-your-app.md) first.
 
 ## How it works
 

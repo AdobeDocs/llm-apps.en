@@ -17,7 +17,7 @@ Use this reference while developing handlers locally. For the handler result con
 - npm.
 - A local clone of the linked handler repository.
 
-For [!DNL LLM Apps] managed infrastructure, request repository access before following this reference. Local handler execution does not require Adobe credentials, but protected upstream services still require their own authorized access.
+For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) before following this reference. Local handler execution does not require Adobe credentials, but protected upstream services still require their own authorized access.
 
 ## Project structure
 

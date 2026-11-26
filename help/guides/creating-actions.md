@@ -11,13 +11,16 @@ description: Generate Adobe LLM App actions from a public website, follow genera
 
 Actions are the capabilities your app offers inside an LLM conversation, such as finding products, checking availability, or booking a service. Each action's handler performs the task, and an optional widget presents the result.
 
-After [infrastructure setup](/help/guides/create-app.md), choose how to create actions from the app page. Automatic generation is available with both [!DNL LLM Apps] managed infrastructure and your own repositories.
+How you get actions depends on how you [created the app](/help/guides/create-app.md):
 
-**In this guide:** Learn how to generate actions from your website or create them yourself. For automatic generation, start the process and review the results before deploying and testing the app.
+- **Playground app:** the platform generates the actions from the website you entered, reviews them, and deploys the app to Stage automatically. Skip to [Review the generated actions](#review-generated-actions) to check or change them.
+- **App with your own repositories:** choose how to create actions from the app page, as described below.
+
+**In this guide:** Learn how to generate actions from your website or create them yourself, and how to review generated actions before deploying and testing the app.
 
 ## Choose how to build actions
 
-Open your app. If Adobe is still preparing its infrastructure, wait for setup to finish.
+This choice applies to apps with your own repositories. Open the app page.
 
 In the **[!UICONTROL Actions]** section, **[!UICONTROL How do you want actions to be built?]** offers two choices:
 
@@ -26,7 +29,7 @@ In the **[!UICONTROL Actions]** section, **[!UICONTROL How do you want actions t
 | **[!UICONTROL Build actions automatically]** | You want the platform to analyze your website and generate suggested actions, handler code, tests, and widgets. This is the recommended starting point. |
 | **[!UICONTROL I'll create actions myself]** | You want to define each action and supply its implementation yourself. |
 
-Choosing the infrastructure in the create-app wizard does not select either of these options for you.
+Creating the app does not select either of these options for you.
 
 ## Generate actions from a website {#generate-from-website}
 
@@ -73,7 +76,7 @@ Review each suggested action before deployment. Confirm that it represents a use
 1. On the **[!UICONTROL Actions]** page, select **[!UICONTROL Review]** for an action that is ready.
 2. Review the action's description, input parameters, annotations, visibility, and generated handler.
 3. Review the widget configuration and preview, if the action has a widget.
-4. Inspect the generated code and tests. With [!DNL LLM Apps] managed infrastructure, the platform opens pull requests; with your own repositories, it pushes a branch to each repository. Check what is sample behavior and what must be replaced with real integrations.
+4. Inspect the generated code and tests. In a Playground app, the platform opens pull requests; with your own repositories, it pushes a branch to each repository. Check what is sample behavior and what must be replaced with real integrations.
 5. When the action is ready, select **[!UICONTROL Mark as reviewed]**.
 6. Return to the action list and repeat for the remaining actions.
 
@@ -81,7 +84,7 @@ The saved-action editor separates **[!UICONTROL Action details]**, **[!UICONTROL
 
 ![Generated action review — Branch pushed explains how the branch is merged, with the editor tabs and Mark as reviewed](/help/assets/guide-creating-actions/generated-action-review.png)
 
-Selecting **[!UICONTROL Mark as reviewed]** merges the generated changes if no merge blockers remain: pull requests with [!DNL LLM Apps] managed infrastructure, branches with your own repositories. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
+Selecting **[!UICONTROL Mark as reviewed]** merges the generated changes if no merge blockers remain: pull requests in a Playground app, branches with your own repositories. If an open pull request blocks review, resolve the blocker and retry. Do not approve an implementation with unresolved code-generation or merge failures.
 
 With your own repositories, your team can also merge the branch with its own process, such as a pull or merge request, before selecting **[!UICONTROL Mark as reviewed]**. If the platform cannot merge the branch itself, for example because the target branch is protected or the branch has conflicts, the review shows which branch to merge into which base. Merge it, then select **[!UICONTROL Mark as reviewed]** again.
 

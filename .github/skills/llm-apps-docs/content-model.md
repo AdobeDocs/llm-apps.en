@@ -55,9 +55,10 @@ Starts from an observable symptom.
 
 - **Adobe LLM Apps** — full product name on first mention.
 - **LLM App** — one app managed by the product.
-- **LLM Apps managed infrastructure** — infrastructure created and managed by Adobe; select **Let us handle it** in the create-app wizard. Do not describe this option as trial-only or make unconfirmed claims about production eligibility.
-- **I'll set it up myself** — wizard option for connecting your own repositories, not a requirement to write actions manually. The default path starts with two empty repositories that the platform initializes; compatible existing projects are optional.
-- **Build actions automatically** — recommended action-creation choice on the app page after infrastructure setup.
+- **Playground** — the Adobe-hosted option: **Try in Playground** on the welcome page, or **Create a Playground app** in the app menu. Adobe creates and hosts the GitHub repositories, generates actions from the website, reviews them, and deploys to Stage. Formerly "LLM Apps managed infrastructure" (**Let us handle it**); do not use the old terms. Use the UI's own description (sandbox environment; migration not available yet) and make no other production-eligibility claims.
+- **Create LLM App** — welcome-page entry for an app with your own repositories added to Cloud Manager (wizard: Action infrastructure setup → Widget infrastructure setup → App details). Not a requirement to write actions manually; the default path starts with two empty repositories that the platform initializes, and compatible existing projects are optional.
+- **Repository access** — Settings > General section where Playground apps invite GitHub collaborators (Can edit / Can view, up to 10).
+- **Build actions automatically** — recommended action-creation choice on the app page of an app with your own repositories.
 - **Build my actions** — button that starts website-based action generation.
 - **Action** — capability exposed to the LLM platform.
 - **Action metadata** — name, description, schema, annotations, visibility, and widget configuration stored by LLM Apps.
@@ -79,8 +80,8 @@ The product is platform-agnostic: its MCP server works with any supported LLM pl
 ## Recommended reader sequence
 
 1. Overview.
-2. Create an app using LLM Apps managed infrastructure or your own repositories.
-3. Start website-based action generation from the app page and review the generated actions.
+2. Create an app: a Playground app (actions generated and deployed to Stage automatically) or an app with your own repositories.
+3. For an app with your own repositories, start website-based action generation from the app page. Review the generated actions.
 4. Deploy to Stage and test in a supported LLM platform.
 5. Customize generated handlers and widgets.
 6. Deploy the customized app to Production.

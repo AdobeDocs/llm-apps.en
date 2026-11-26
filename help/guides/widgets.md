@@ -21,7 +21,7 @@ Start by testing the generated widget. Then customize its data contract, interac
 
 ## Find the generated widget
 
-Open the EDS repository connected during [infrastructure setup](/help/guides/create-app.md). If you use [!DNL LLM Apps] managed infrastructure, request code access before continuing. Each generated widget is an EDS block:
+Open the EDS repository connected when you [created the app](/help/guides/create-app.md). For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) first. Each generated widget is an EDS block:
 
 ```text
 blocks/

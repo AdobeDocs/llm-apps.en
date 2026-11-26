@@ -25,7 +25,6 @@ Open [Adobe LLM Apps](https://experience.adobe.com/llm-apps). The welcome page o
 | You provide | An app name, your website URL, an AEM program, and a data region. | Two repositories added to [!DNL Cloud Manager], an app name, and a data region. |
 | Repositories | Adobe creates and hosts them on [!DNL GitHub]. You can invite collaborators to work in them. | Your repositories, on [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket], or [!DNL Azure DevOps]. |
 | Actions | Adobe analyzes your website, generates the actions, reviews them, and deploys the app to Stage automatically, usually in 30–40 minutes. | You start action generation from the app page, or create actions yourself, then review and deploy them. |
-| Next step | [Test the app](#use-the-playground) with the test link. | [Create actions](/help/guides/creating-actions.md). |
 
 The UI describes the Playground as a sandbox environment: your production website, applications, and existing configurations are not changed. Moving a Playground app to your own repositories is not available yet. See [Move to your own repositories](#move-to-your-own-repositories).
 

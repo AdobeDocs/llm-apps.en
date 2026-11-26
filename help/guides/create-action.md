@@ -23,10 +23,8 @@ For your first app, start with [Create your app](/help/guides/create-app.md), th
 
 You need:
 
-- An existing LLM App.
-- Local clones of the app's handler repository and, if the action displays a widget, its EDS repository, with dependencies installed. For a Playground app, first [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) to its repositories.
-- A clear API or data source for production results.
-- Optional: an AI coding assistant that supports agent skills, such as [!DNL Claude Code], [!DNL GitHub Copilot], [!DNL Cursor], or [!DNL Codex].
+- An LLM App.
+- Access to the app's handler and EDS repositories. For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access).
 
 ## How an action fits together
 

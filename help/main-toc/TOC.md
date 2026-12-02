@@ -1,7 +1,7 @@
 ---
 user-guide-title: LLM Apps Guide
 breadcrumb-title: LLM Apps
-user-guide-description: Build, customize, deploy, and test interactive experiences in supported LLM platforms such as ChatGPT with Adobe LLM Apps.
+user-guide-description: Build, customize, deploy, and test interactive experiences with supported LLM platforms such as ChatGPT with Adobe LLM Apps.
 ---
 
 # [!DNL LLM Apps] Guide {#using}

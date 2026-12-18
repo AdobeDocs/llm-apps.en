@@ -25,36 +25,21 @@ Playground apps, which Adobe hosts, do not need the requirements below. You stil
 
 ## Apps with your own repositories {#own-repositories}
 
-To create an app, or make **any** change to an existing one, you need all four of these. Changes include editing, deploying, and deleting the app, and changing its actions, variables, collaborators, submission, or code.
+To create an app, or make **any** change to an existing one, you need all three of the following in the Adobe organization you are signed in to. Changes include editing, deploying, and deleting the app, and changing its actions, variables, collaborators, submission, or code. Administrators in your organization's Admin Console grant this access.
 
-| # | Requirement | Who grants it |
-|---|-------------|---------------|
-| 1 | **Access to the app's [!DNL Cloud Manager] program** | [!DNL Cloud Manager] administrator |
-| 2 | The **Developer** role on any product profile in your organization. It does not have to be an [!DNL App Builder] profile | Organization or product administrator |
-| 3 | An active **[!DNL App Builder]** entitlement in your organization. Administrators usually grant it by adding you as a user on an [!DNL Adobe Developer App Builder] product profile | Organization or product administrator |
-| 4 | **AEM Administrators** membership on the Author or Publish tier of **the app's selected environment** | AEM or organization administrator |
+1. **AEM Administrators in the app's environment.** You must be listed under **Users** in the AEM Administrators product profile for the Author or Publish tier of the environment selected for the app, and be able to access its program in [!DNL Cloud Manager]. The program must include AEM Sites or [!DNL Edge Delivery Services]. Being listed under the profile's **Admins** does not count, and neither does membership in another environment of the same program.
+1. **The Developer role** on any product profile in your organization. It does not have to be an [!DNL App Builder] profile. Being a user or an administrator of a product profile, without the Developer role, does not count.
+1. **An active [!DNL App Builder] entitlement** in your organization. Administrators usually grant it by adding you as a user on an [!DNL Adobe Developer App Builder] product profile.
 
-Things that do **not** count:
+### Get access {#grant-access}
 
-- Being listed on the **[!UICONTROL Admins]** tab of the AEM Administrators product profile. You must be listed on its **[!UICONTROL Users]** tab.
-- Being a user on a product profile without the **Developer** role, or an organization or product administrator without it.
-- AEM Administrators membership in another environment of the app's program. Only the environment selected for the app counts.
-- Roles and entitlements in another Adobe organization. All of them must be in the organization you are signed in to.
+Ask your administrator for the requirements you are missing.
 
-### Grant access to a user {#grant-access}
-
-Ask the administrators named in the table to:
-
-1. In [!DNL Cloud Manager], give the user access to the app's program.
-1. In the Admin Console, assign the user the **Developer** role on a product profile, for example with **[!UICONTROL Add developers]**.
-1. In the Admin Console, add the user to an [!DNL Adobe Developer App Builder] product profile.
-1. In the Admin Console, under [!DNL Adobe Experience Manager as a Cloud Service], add the user to the **Users** of the Author or Publish **AEM Administrators** product profile of the app's environment.
-
-The user then reloads [!DNL LLM Apps]. Changes to AEM permissions may not apply immediately; if the app is still read-only, wait a few minutes and reload again.
+After your access is updated, reload [!DNL LLM Apps]. Changes to AEM permissions may not apply immediately; if the app is still read-only, wait a few minutes and reload again.
 
 ## Choose an environment when you create an app {#choose-environment}
 
-The **[!UICONTROL AEM environment]** list in the create-app wizard shows only environments where you meet all four requirements. If no environment is listed, the wizard reports that no environments are eligible. Ask your administrators for the missing access, then try again.
+The **[!UICONTROL AEM environment]** list in the create-app wizard shows only environments where you meet all three requirements. If no environment is listed, the wizard reports that no environments are eligible. Ask your administrators for the missing access, then try again.
 
 For an app with your own repositories, the AEM program is the program of your action repository. It cannot be changed in the last step.
 
@@ -75,6 +60,6 @@ What you select depends on what the app already has:
 - **The app already has a program:** the **[!UICONTROL AEM program]** is shown and cannot be changed. Select the **[!UICONTROL AEM environment]**, then select **[!UICONTROL Link app]**.
 - **The app has neither:** select the **[!UICONTROL AEM program]**, then the **[!UICONTROL AEM environment]**, then select **[!UICONTROL Link app]**.
 
-Only environments where you can link the app are listed. To link an app, you need requirements 1, 2, and 4 for the environment you select. You do not need [!DNL App Builder] access. If you do not have the **Developer** role, the banner says so instead of showing the pickers.
+Only environments where you can link the app are listed. To link an app, you need requirements 1 and 2 for the environment you select. You do not need [!DNL App Builder] access. If you do not have the **Developer** role, the banner says so instead of showing the pickers.
 
-Linking does not change anything in your AEM program or environment. After the link is saved, it cannot be changed, and all four requirements apply to every change to the app.
+Linking does not change anything in your AEM program or environment. After the link is saved, it cannot be changed, and all three requirements apply to every change to the app.

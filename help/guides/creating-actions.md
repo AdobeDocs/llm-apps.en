@@ -22,6 +22,8 @@ How you get actions depends on how you [created the app](/help/guides/create-app
 
 This choice applies to apps with your own repositories. Open the app page.
 
+To build or review actions, you need permission to change the app. If the app page shows **[!UICONTROL Read only]**, these controls are unavailable; see [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories).
+
 In the **[!UICONTROL Actions]** section, **[!UICONTROL How do you want actions to be built?]** offers two choices:
 
 | Choice | Use it when |

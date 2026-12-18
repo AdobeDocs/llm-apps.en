@@ -19,6 +19,7 @@ To list your app in the [!DNL ChatGPT] plugin directory, you upload a submission
 
 ## Before you begin
 
+- Make sure that you can make changes to the app. Saving submission details and preparing a package change the app, so a read-only app cannot be prepared. See [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories).
 - [Deploy your app](/help/guides/deploy-your-app.md) to **Production**. [!DNL LLM Apps] sends its test requests to the Production version of your app.
 - Make sure that the actions you want to publish are reviewed and enabled.
 - Have your publisher name ready, and the URLs of your support page, privacy policy, and terms of service.

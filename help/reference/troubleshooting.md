@@ -16,8 +16,12 @@ Start with the observable symptom. Do not share credentials, tokens, private MCP
 | Symptom | What to try |
 |---------|-------------|
 | Playground app setup fails | Read the error under **[!UICONTROL Setup didn't finish]**, then select **[!UICONTROL Retry]**. If the page cannot check progress, select **[!UICONTROL Check again]**; setup continues in the background. If **[!UICONTROL Your app wasn't deployed to Stage]** appears, review the actions and deploy the app yourself. See [Create a Playground app](/help/guides/create-app.md#playground-setup) |
-| **[!UICONTROL Check website]** cannot reach the website | Confirm that the address is a public HTTPS website that loads without signing in, then check again. The check opens the site the same way action generation does. See [Create a Playground app](/help/guides/create-app.md#playground) |
 | No AEM program is available | Ask your administrator for program access. If loading failed, select **Retry loading programs** |
+| No AEM environment is eligible, or you cannot create in the selected environment | You need the Developer role, active App Builder access, and membership under **Users** in the AEM Administrators profile for Author or Publish in that environment. See [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories) |
+| The app shows **[!UICONTROL Read only]**, or its buttons are unavailable | Select **[!UICONTROL Read only]** to see the missing access, then ask your administrator for it. If **[!UICONTROL We could not check your access.]** appears instead, refresh the page. See [Read-only apps](/help/guides/permissions.md#read-only) |
+| A change or deployment fails with a permission error | Every change to an app with your own repositories requires the same access. Reload the page. If the app shows **[!UICONTROL Read only]**, select it to see the missing access, then ask your administrator for it. See [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories) |
+| **[!UICONTROL Link this app to an AEM environment]** appears | The app was created before apps were linked to an environment, so nobody can edit it. Select its environment, and its program if the app has none, then select **[!UICONTROL Link app]**. See [Link an existing app](/help/guides/permissions.md#link-existing-app) |
+| Repository validation asks for the Developer role or AEM Administrators access | Ask your administrator for the listed access, then select **Validate repository** again. See [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories) |
 | New repositories do not appear | Add the repository to the Cloud Manager program as a private repository and wait for its status to be **Ready**, then reopen the repository list. Repositories hosted by Adobe in Cloud Manager are not supported |
 | No Edge Delivery Services site linked | A widget repository that is not on GitHub must be linked to an EDS site in Cloud Manager with Bring Your Own Git. Link it, then select **Validate repository** again. See [Bring your own Git](https://www.aem.live/developer/byo-git) |
 | Action or widget repository validation fails | Use a compatible existing project or an empty repository. Use separate repositories for actions and widgets, then select **Validate repository** again |
@@ -43,7 +47,7 @@ Start with the observable symptom. Do not share credentials, tokens, private MCP
 |---------|-------------|
 | Widget does not render | Verify the Script URL, Widget URL, HTTPS, EDS publication, CSP domains, and CORS headers |
 | Widget renders but shows no data | Call the handler with MCP Inspector and compare its `structuredContent` shape with the fields read from `bridge.toolResult` |
-| Widget works in direct preview but not in ChatGPT | Direct preview might use sample data. Test the deployed handler result and verify the EDS origin is allowed by CORS and CSP |
+| Widget works in direct preview but not in the LLM platform | Direct preview might use sample data. Test the deployed handler result and verify the EDS origin is allowed by CORS and CSP |
 | Browser request is blocked | Add only the required origin to the correct CSP field and redeploy |
 | HTTP Headers Editor cannot save the configuration | Use the [AEM Configuration Service](https://aem.live/docs/config-service-setup) or ask the EDS administrator to initialize the site headers configuration |
 

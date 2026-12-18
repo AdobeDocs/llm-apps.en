@@ -41,6 +41,7 @@ You need:
 
 - **A supported runtime and SDK.** Your handler repository must use `@adobe/llm-apps-runtime` 1.2.0 or later. For EDS widgets, use the LLM Apps SDK 0.1.13 or later. To update an older app to the latest runtime and SDK before enabling Analytics, follow [Upgrade an existing app](/help/guides/upgrade-existing-app.md). Apps that meet these requirements do not need an upgrade.
 - **The agentic field groups.** Your organization must be enabled for the Agentic Information and Conversation Event field groups. If these field groups do not appear when you add field groups to a schema, contact your Adobe account team. See [Implement Conversation Insights](https://experienceleague.adobe.com/en/docs/analytics-platform/using/conversation-insights/implement#schema-and-datasets). Action calls are recorded in the `agenticExperience.tools` field of Agentic Information, which is in Beta in [!DNL Experience Platform].
+- **Permission to change the app.** For an app with your own repositories, saving the Analytics settings and deploying change the app. See [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories).
 - **[!DNL Experience Platform] permissions** to create identity namespaces, schemas, datasets, and datastreams in your sandbox.
 - **For [!DNL Adobe Analytics]:** permission to manage report suites and processing rules. Product admins have both by default.
 - **For [!DNL Customer Journey Analytics]:** product admin access to create connections and data views.
@@ -223,7 +224,7 @@ Then copy the **[!UICONTROL Datastream ID]** from the datastream details. You ne
 
 >[!IMPORTANT]
 >
->After you save, the datastream is read-only in App Settings. Contact the LLM Apps team to change it or to turn Analytics off. Check the datastream ID before you save. You can still change the report suite and the dataset in the datastream itself.
+>After you save, the datastream is read-only in the app settings. Contact the LLM Apps team to change it or to turn Analytics off. Check the datastream ID before you save. You can still change the report suite and the dataset in the datastream itself.
 
 1. Open your app and select **[!UICONTROL Settings]** in the left navigation.
 2. Select the **[!UICONTROL Analytics]** tab.
@@ -331,7 +332,7 @@ When the data looks right, [deploy your app](/help/guides/deploy-your-app.md) to
 | **Page** shows `mcp:<code identifier>`, but **User Intent** and the action fields are empty | Your handler repository uses `@adobe/llm-apps-runtime` 1.2.0 or later, and you deployed after upgrading. See [Before you begin](#before-you-begin). |
 | **User Intent** is empty for some actions | The processing rule from [Step 4](#processing-rule) uses the context data variables exactly as shown, in lowercase, and the correct eVar. The action has **[!UICONTROL Collect user intent]** turned on. The rule applies only to data collected after you saved it. |
 | [!DNL Customer Journey Analytics] shows fewer events than the dataset | **[!UICONTROL Import all new data]** is on. Events without a primary identity are skipped, for example action calls from platforms that do not provide a user ID. |
-| You cannot change the datastream ID or turn off Analytics | These settings are read-only in App Settings after activation. Contact the LLM Apps team for help. To route data elsewhere, change the report suite or dataset in the datastream itself. |
+| You cannot change the datastream ID or turn off Analytics | These settings are read-only in the app settings after activation. Contact the LLM Apps team for help. To route data elsewhere, change the report suite or dataset in the datastream itself. |
 
 ## What's next {#whats-next}
 

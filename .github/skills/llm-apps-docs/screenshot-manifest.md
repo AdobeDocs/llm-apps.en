@@ -18,7 +18,7 @@ Output directory: `help/assets/guide-infrastructure/`
 | Filename | State and useful context | Suggested alt text |
 |---|---|---|
 | `create-options.png` | Welcome page header with **Create LLM App** and **Try in Playground** and their captions; greeting masked; callouts on both buttons | Welcome page - Create LLM App and Try in Playground |
-| `playground-app-details.png` | Playground **App details** dialog: fixture name, public website, **We reached your website.**, no program selected; callout on Website URL and Check website. Discard afterward | Create your LLM App - Playground App details with a checked website URL |
+| `playground-app-details.png` | Playground **App details** dialog: fixture name, public website, an AEM program and AEM environment selected (values masked), and the managers note; callout on **Who can manage this app?**. Discard afterward | Create your LLM App - Playground App details with the AEM program and environment |
 | `playground-home.png` | Playground app page after setup: Your path to launch, Test environment, generated action cards, Deploy. Test environment URL masked; callouts on Copy URL, Manage actions, Deploy | Playground app page - test link, generated actions, and Deploy |
 | `playground-repository-access.png` | Settings > General: Repository (names masked) and Repository access with the invite row outlined; no invitation sent | App settings - Repository access |
 | `action-repository.png` | Cloud Manager program and repository selected, **Repository validated** (wizard header cropped) | Action infrastructure setup - Cloud Manager program and repository selected |
@@ -26,7 +26,12 @@ Output directory: `help/assets/guide-infrastructure/`
 | `widget-repository.png` | Non-GitHub widget repository validated, **Edge Delivery Services site** note | Widget infrastructure setup - widget repository validated and its linked EDS site |
 | `settings-repositories.png` | Settings > Repository with both Cloud Manager repository cards and the linked site | App settings - Repository section |
 
-Last capture of `create-options.png`, `playground-app-details.png`, `playground-home.png`, and
+Last capture of `playground-app-details.png`: 2026-12-18, local UI (`main` at 9c1ccb1) inside the Stage Unified
+Shell, Frescopa fixture values in an unsaved wizard that was discarded. Also used by
+`/help/guides/permissions.md`. Not yet verified in Production. The **Check website** control was removed
+from the UI (b3c3251) and is no longer documented.
+
+Last capture of `create-options.png`, `playground-home.png`, and
 `playground-repository-access.png`: 2026-11-26, local UI (`main` at cd2e7ba) inside the Stage Unified
 Shell (`experience-stage.adobe.com`), Frescopa Playground fixture app. Not yet verified in Production.
 Not captured: the Playground setup progress page (requires creating an app) and the own-repository
@@ -147,7 +152,7 @@ reviewed.
 | `thread-entrypoint-open.png` | Home dashboard beside a conversation | Home dashboard open beside a ChatGPT conversation |
 | `file-entrypoint.png` | Unsaved File entrypoint with .csv | File entrypoint - offer a custom viewer for CSV files |
 | `entrypoint-icon.png` | Unsaved optional Icon URL shared by the action's selected entrypoints | Entrypoint icon - set an optional shared action icon |
-| `display-settings.png` | Model-launch preference, supported resource modes, and initial display at host defaults | Display mode - resource and model-launch preferences at defaults |
+| `display-settings.png` | Supported resource display modes (Inline, Fullscreen) and **Initial display** at host defaults; callouts on both. Last captured 2026-12-18 from an unsaved **Create new action** dialog (local UI `main` at 9c1ccb1, Stage Unified Shell), cancelled afterward | Display mode - supported modes and Initial display at defaults |
 | `composer-mentions.png` | Search Mentions text-only action with the mention toggle on | Search Mentions - composer mentions enabled |
 | `composer-mentions-query.png` | Search Mentions action details with an optional String query input | Search Mentions - optional String input named query |
 | `composer-mentions-conflict.png` | Disabled mention toggle and warning naming the existing provider | Composer mentions unavailable because Search Mentions is already the provider |

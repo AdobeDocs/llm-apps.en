@@ -50,6 +50,7 @@ Configure authentication **per environment**. **[!UICONTROL Stage]** and **[!UIC
 - An OAuth 2.1 or OpenID Connect identity provider that issues **JWT** access tokens signed with an asymmetric algorithm. Opaque tokens and HMAC-signed tokens are not supported. See [Token requirements](/help/reference/authentication-reference.md#token-requirements).
 - Administrator access to that identity provider to register an API and a client.
 - Your app deployed at least once to the environment you are configuring. The deployed MCP server URL is the value your tokens must be scoped to.
+- For an app with your own repositories, [permission to change the app](/help/guides/permissions.md#own-repositories). If the app shows **[!UICONTROL Read only]**, see [Read-only apps](/help/guides/permissions.md#read-only).
 
 ## Copy the resource identifier
 
@@ -131,7 +132,7 @@ Select **[!UICONTROL Save]** when you are done. Auth mode and scope changes save
 
 >[!NOTE]
 >
->The current runtime supports this mixed-authentication behavior, verified against version 1.1.5. Older deployed apps may require a runtime update and redeployment. Some UI builds still show a legacy warning that Claude requires authentication for the whole connector. Verify the deployed runtime and use Claude's current **[!UICONTROL Sign in when needed]** option rather than relying on the warning.
+>The current runtime supports this mixed-authentication behavior, verified against version 1.1.5. Older deployed apps may require a runtime update and redeployment. Verify the deployed runtime and use Claude's current **[!UICONTROL Sign in when needed]** option.
 
 ## Deploy the change
 
@@ -206,7 +207,7 @@ Your existing plugin or connector uses the updated configuration after deploymen
 
 ### [!DNL ChatGPT]
 
-In the **[!UICONTROL New Plugin]** dialog, set **[!UICONTROL Authentication]** to match how you configured the app's actions:
+On [chatgpt.com/plugins](https://chatgpt.com/plugins), select **[!UICONTROL Add]**, then **[!UICONTROL Add custom MCP server]**. Choose the authentication method that matches how you configured the app's actions:
 
 | Your app's actions | Select |
 |--------------------|--------|

@@ -23,6 +23,7 @@ Variables hold non-sensitive settings. Secrets are intended for sensitive values
 
 You need:
 
+- **Permission to change the app.** For an app with your own repositories, if the app shows **[!UICONTROL Read only]**, you cannot add, update, or delete variables. See [Permissions to create and manage apps](/help/guides/permissions.md#read-only).
 - **Access to your app's handler repository** to update handlers that need to read variables.
 - **`@adobe/llm-apps-runtime` 1.1.0 or later** in that repository. Check the version before using the helper below.
 

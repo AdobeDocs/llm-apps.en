@@ -9,7 +9,7 @@ description: Configure ChatGPT extensions, including Global entrypoints also sup
 >
 >LLM Apps is available to all AEM Sites Cloud Service customers to develop and manage their own apps. Once metering begins, each app invocation will count toward the customer's AEM Sites Content Requests. Adobe will announce the metering rate and start date before metering takes effect.
 
-These settings use OpenAI extension metadata and are configured in **[!UICONTROL ChatGPT Extensions]**. **Global entrypoints also work in [!DNL Claude]** using the same `openai/` metadata; no separate configuration is needed. This compatibility applies only to Global entrypoints, not Thread or File entrypoints, display preferences, composer mentions, or the additional ChatGPT widget features in this guide.
+These settings use OpenAI extension metadata and are configured in **[!UICONTROL ChatGPT Extensions]**. **Global entrypoints also work in [!DNL Claude]** using the same `openai/` metadata; no separate configuration is needed. The **[!UICONTROL Initial display]** preference also applies to [!DNL Claude]. Thread and File entrypoints, supported display modes, composer mentions, and the additional ChatGPT widget features in this guide apply only to [!DNL ChatGPT].
 
 Use **[!UICONTROL ChatGPT Extensions]** to let people open your app directly, keep it beside a conversation, view supported files, or find items while composing a message.
 
@@ -21,7 +21,7 @@ Red outlines in the screenshots highlight controls used in the steps. They are d
 
 You need:
 
-- An existing LLM App, permission to edit its actions, and a working action for the task.
+- An existing LLM App, permission to change it, and a working action for the task. If the app shows **[!UICONTROL Read only]**, see [Read-only apps](/help/guides/permissions.md#read-only).
 - A published widget for direct opening or file viewing. Text-only actions can provide mention search, but not entrypoints.
 - `@adobe/llm-apps-runtime` 1.3.0 and, for the widget features, `@adobe/llmapps-sdk` 0.2.1, or later supported versions. Ask your app maintainer to confirm both versions and update the served widget scripts if needed.
 - A connected app and a compatible client. For [!DNL ChatGPT], check [platform support](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#platform-support).
@@ -120,13 +120,12 @@ For a prepared CSV catalog viewer:
 
 Under **[!UICONTROL Display mode]**:
 
-1. Set **[!UICONTROL Display when launched by the model]** to `inline`, `fullscreen`, or **[!UICONTROL No preference]**.
-1. Select the widget's **[!UICONTROL Supported resource display modes]**: Inline, Fullscreen, or both. Leave both unchecked to use host defaults.
-1. Choose **[!UICONTROL Initial resource display]**. If you selected supported modes, the initial mode must be included.
+1. Select the widget's **[!UICONTROL Supported resource display modes]**: **[!UICONTROL Inline]**, **[!UICONTROL Fullscreen]**, or both. Leave both unchecked to use host defaults.
+1. Set **[!UICONTROL Initial display]** to **[!UICONTROL Host default]**, **[!UICONTROL Inline]**, or **[!UICONTROL Fullscreen]**. If you selected supported modes, the initial mode must be included. The same preference applies when the model launches the widget and in [!DNL Claude].
 
-These are preferences; [!DNL ChatGPT] chooses the final presentation. Fullscreen does not create a side-panel tab: use a Thread entrypoint for that.
+These are preferences; the host chooses the final presentation. Fullscreen does not create a side-panel tab: use a Thread entrypoint for that.
 
-![Display mode - Inline and Fullscreen unchecked, initial resource display set to Host default, and model launch set to No preference](/help/assets/guide-chatgpt-extensions/display-settings.png)
+![Display mode - Inline and Fullscreen unchecked and Initial display set to Host default; red outlines mark both settings](/help/assets/guide-chatgpt-extensions/display-settings.png)
 
 Check that the widget remains usable in each mode you advertise.
 
@@ -172,7 +171,7 @@ Basic widget messaging and other standard SDK APIs are not ChatGPT-only. Ask you
 
 ## Change or remove an extension {#change-or-remove}
 
-In the same tab, clear the entrypoint's checkbox or turn off **[!UICONTROL Enable composer mentions]**. Clear File if no extensions remain. To remove the shared icon, select **[!UICONTROL Clear icon]**. To restore display defaults, select **[!UICONTROL No preference]**, clear the supported modes, and select **[!UICONTROL Host default]**.
+In the same tab, clear the entrypoint's checkbox or turn off **[!UICONTROL Enable composer mentions]**. Clear File if no extensions remain. To remove the shared icon, select **[!UICONTROL Clear icon]**. To restore display defaults, clear the supported modes and set **[!UICONTROL Initial display]** to **[!UICONTROL Host default]**.
 
 Removing an entrypoint does not delete the action or user files. See [field definitions and rules](/help/reference/reference-docs.md#chatgpt-extension-fields).
 
@@ -185,10 +184,10 @@ Removing an entrypoint does not delete the action or user files. See [field defi
 | File setup or viewing fails | Add a supported extension, confirm the Object `file` input, and use a compatible desktop client. The widget must implement that file format |
 | File saving fails | Confirm editing support and write permission. Reconcile conflicts instead of overwriting newer content; reduce oversized content |
 | Icon URL cannot be saved | Enter a valid image URL or data URI, or clear the optional icon. Prefer a public HTTPS image URL |
-| Display setting is rejected or ignored | Include the initial mode among supported modes. ChatGPT controls the final presentation |
+| Display setting is rejected or ignored | Include the initial mode among supported modes. The host controls the final presentation |
 | Mentions cannot be enabled | Check read-only behavior, app visibility, and the `query` input. Save removal of the old provider before enabling its replacement |
 | Search returns no items or an error | Try a known item. Empty results can be valid; report missing known items or errors to the search maintainer |
-| Actions cannot be loaded | Use **[!UICONTROL Retry loading app actions]** or **[!UICONTROL Refresh app actions]** when offered |
+| Actions cannot be loaded | Use **[!UICONTROL Retry loading app actions]** when offered |
 | Draft creation fails | Check client support. Do not automatically send a message that was intended as a draft |
 | Saved changes are missing | Deploy to the tested environment, refresh the connection, and confirm widget changes are published |
 | Unsupported Settings entrypoint blocks saving | Select the supported Global, Thread, or File checkboxes, or leave all unchecked |

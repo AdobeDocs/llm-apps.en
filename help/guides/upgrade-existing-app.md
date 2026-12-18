@@ -17,6 +17,8 @@ Use this guide only if your app uses `@adobe/llm-apps-runtime` earlier than 1.2.
 
 You need access to the handler repository and, for apps with EDS widgets, the EDS repository linked to your app. For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access) before making updates. See [Work in the Playground repositories](/help/guides/create-app.md#playground-repository-access).
 
+To redeploy an app with your own repositories, you need [permission to change the app](/help/guides/permissions.md#own-repositories). If the app shows **[!UICONTROL Read only]**, see [Read-only apps](/help/guides/permissions.md#read-only).
+
 Creating another app is not required. Update only the components that are below the supported versions. You can reuse existing Adobe configuration that meets the [analytics setup requirements](/help/guides/analytics-setup.md#setup-checklist).
 
 For apps with EDS widgets, publish and verify the SDK update first, then merge the runtime update and redeploy the app. The two repository updates can be prepared independently, but both must be available before you test the analytics-enabled deployment.

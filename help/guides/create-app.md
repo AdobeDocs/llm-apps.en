@@ -22,7 +22,7 @@ Open [Adobe LLM Apps](https://experience.adobe.com/llm-apps). The welcome page o
 | | **[!UICONTROL Try in Playground]** | **[!UICONTROL Create LLM App]** |
 |---|---|---|
 | Use it to | Explore the experience in minutes with a ready-to-test app built from your website. | Build an app in repositories you own. |
-| You provide | An app name, your website URL, an AEM program, and a data region. | Two repositories added to [!DNL Cloud Manager], an app name, and a data region. |
+| You provide | An app name, your website URL, an AEM program and environment, and a data region. | Two repositories added to [!DNL Cloud Manager], an app name, an AEM environment, and a data region. You also need [permissions in that environment](/help/guides/permissions.md#own-repositories). |
 | Repositories | Adobe creates and hosts them on [!DNL GitHub]. You can invite collaborators to work in them. | Your repositories, on [!DNL GitHub], [!DNL GitHub Enterprise], [!DNL GitLab], [!DNL Bitbucket], or [!DNL Azure DevOps]. |
 | Actions | Adobe analyzes your website, generates the actions, reviews them, and deploys the app to Stage automatically, usually in 30–40 minutes. | You start action generation from the app page, or create actions yourself, then review and deploy them. |
 
@@ -33,16 +33,15 @@ The UI describes the Playground as a sandbox environment: your production websit
 1. On the welcome page, select **[!UICONTROL Try in Playground]**. You can also select **[!UICONTROL Create a Playground app]** from the menu next to **Your app** on the page of an app with your own repositories.
 1. Enter the **[!UICONTROL LLM App Name]**. Use a name that identifies the brand or experience, such as *Frescopa Coffee*.
 1. Enter the **[!UICONTROL Website URL]** of a public website that represents your brand's products, services, or customer tasks, for example `https://frescopa.coffee/`. The platform analyzes this website to generate the app's actions. Use a website you are authorized to analyze.
-1. Select **[!UICONTROL Check website]**. The platform opens the website the same way it does during generation, which can take up to a minute. Continue when **[!UICONTROL We reached your website.]** appears. If the check reports that the website can't be reached, correct the address and check again.
-1. Under **[!UICONTROL Who can manage this app?]**, select an AEM program. Users with the AEM Developer role in that program can create and deploy the app. Your AEM program is not changed.
+1. Under **[!UICONTROL Who can manage this app?]**, select the **[!UICONTROL AEM program]** and **[!UICONTROL AEM environment]** the app belongs to. Your AEM program and environment are not changed.
 1. Under **[!UICONTROL Application Insights data region]**, choose **[!UICONTROL United States (US)]** or **[!UICONTROL Europe (EU)]**.
 1. Select **[!UICONTROL Create App]**.
 
-![Create your LLM App — Playground App details with the app name, a checked website URL, the AEM program, and the data region; the red outline marks the website URL and Check website](/help/assets/guide-infrastructure/playground-app-details.png)
+![Create your LLM App — Playground App details with the app name, website URL, a selected AEM program and AEM environment (names masked), and the data region; the red outline marks Who can manage this app?](/help/assets/guide-infrastructure/playground-app-details.png)
 
 >[!IMPORTANT]
 >
->The AEM program and Application Insights data region cannot be changed after the app is created. The region determines where the app's Application Insights data is stored.
+>The AEM program, AEM environment, and Application Insights data region cannot be changed after the app is created. The region determines where the app's Application Insights data is stored.
 
 To leave without creating the app, select **[!UICONTROL Cancel]**, then **[!UICONTROL Discard]**.
 
@@ -99,7 +98,7 @@ On the welcome page, select **[!UICONTROL Create LLM App]**. You can also select
 
 ### Before you begin {#own-repositories-prerequisites}
 
-- Access to the [!DNL Cloud Manager] program that the app will belong to.
+- The permissions to manage apps in the AEM environment that the app will belong to: access to its [!DNL Cloud Manager] program, the **Developer** role, an [!DNL App Builder] entitlement, and **AEM Administrators** membership in the environment. See [Permissions to create and manage apps](/help/guides/permissions.md).
 - Two repositories, one for action handlers and one for widgets. Empty repositories are fine, including a repository that contains only the README its git host created.
 - Both repositories [added to Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) as private repositories, with ownership validated and the status **Ready**. [!DNL Cloud Manager] must be able to write to them; a read-only access token is not enough.
 
@@ -203,15 +202,18 @@ If validation fails, follow the message to check [AEM site access](#aem-site-acc
 The last wizard step is **[!UICONTROL App details]**.
 
 1. Enter the **[!UICONTROL LLM App Name]**. Use a name that identifies the brand or experience, such as *Frescopa Coffee*.
-2. Under **[!UICONTROL Who can manage this app?]**, the wizard shows the program of your action repository. It cannot be changed here.
-3. Under **[!UICONTROL Application Insights data region]**, choose **[!UICONTROL United States (US)]** or **[!UICONTROL Europe (EU)]**.
-4. Select **[!UICONTROL Create App]**.
+2. Under **[!UICONTROL Who can manage this app?]**, the **[!UICONTROL AEM program]** is the program of your action repository. It cannot be changed here.
+3. Under **[!UICONTROL AEM environment]**, select the environment the app belongs to. The app inherits its permissions from this environment: people can manage the app if they are listed under **[!UICONTROL Users]** in the **AEM Administrators** profile for Author or Publish of this environment, and also have the **Developer** role and [!DNL App Builder] access in your organization. Only environments where you meet these requirements are listed. See [Permissions to create and manage apps](/help/guides/permissions.md).
+4. Under **[!UICONTROL Application Insights data region]**, choose **[!UICONTROL United States (US)]** or **[!UICONTROL Europe (EU)]**.
+5. Select **[!UICONTROL Create App]**.
 
 >[!IMPORTANT]
 >
->The AEM program and Application Insights data region cannot be changed after the app is created. The region determines where the app's Application Insights data is stored.
+>The AEM program, AEM environment, and Application Insights data region cannot be changed after the app is created. The region determines where the app's Application Insights data is stored.
 
-If no AEM program is available, ask your administrator for access. If loading the programs fails, select **[!UICONTROL Retry loading programs]**.
+Linking the app does not change anything in your AEM program or environment.
+
+If no AEM program is available, ask your administrator for access. If loading the programs fails, select **[!UICONTROL Retry loading programs]**. If no environment is eligible, ask your administrators for the missing access described in [Permissions to create and manage apps](/help/guides/permissions.md#own-repositories).
 
 The wizard opens the app page after creation. Creating the app does **not** start action generation; start it from the app page.
 

@@ -32,7 +32,7 @@ In [!DNL LLM Apps]:
 ## Create the plugin
 
 1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. Select **+**, then **[!UICONTROL Add custom MCP server]**.
+2. Select **[!UICONTROL Add]**, then **[!UICONTROL Add custom MCP server]**.
 3. Configure the connection:
    - **[!UICONTROL Name]** — the plugin name.
    - **[!UICONTROL Description]** — optional.

@@ -13,6 +13,8 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 [!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].
 
+**In this guide:** Learn what [!DNL LLM Apps] does, the key concepts behind an app, and how to start building your first app.
+
 >[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
 
 You can open [!DNL LLM Apps] from [[!DNL AEM Experience Hub]](https://experience.adobe.com/experiencemanager/) or go directly to [experience.adobe.com/llm-apps](https://experience.adobe.com/llm-apps).
@@ -76,6 +78,8 @@ Build your app in three steps:
 1. [Create your app](/help/guides/create-app.md). Select **[!UICONTROL Try in Playground]** to get a ready-to-test app built from your website, or **[!UICONTROL Create LLM App]** to use your own repositories added to [!DNL Cloud Manager].
 2. [Create your actions](/help/guides/creating-actions.md). A Playground app generates, reviews, and deploys its actions to Stage automatically. For an app with your own repositories, have the platform analyze your website and generate actions, or create them yourself.
 3. [Deploy and test the app](/help/guides/deploy-your-app.md). Review the generated work, deploy to Stage, and test in a supported LLM platform.
+
+To create or change an app with your own repositories, you need specific [!DNL Cloud Manager], Admin Console, and AEM permissions; see [Permissions to create and manage apps](/help/guides/permissions.md).
 
 Automatic generation gives you a starting point with sample behavior. Before making the app available to customers, [connect your handlers to your systems](/help/guides/customize-handler.md) and [customize the widgets](/help/guides/widgets.md).
 

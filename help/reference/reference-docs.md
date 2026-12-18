@@ -121,7 +121,7 @@ Content Security Policy controls which external domains the widget iframe may co
 
 ## ChatGPT extension fields {#chatgpt-extension-fields}
 
-These optional settings use OpenAI extension metadata. Global entrypoints also work in [!DNL Claude] using the same `openai/` metadata and configuration; this compatibility does not extend to the other settings in this section. Availability varies by host and client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
+These optional settings use OpenAI extension metadata. Global entrypoints also work in [!DNL Claude] using the same `openai/` metadata and configuration, and **Initial display** also sets the [!DNL Claude] display preference. The other settings in this section apply only to [!DNL ChatGPT]. Availability varies by host and client. For requirements and steps, see [Configure ChatGPT extensions](/help/guides/chatgpt-extensions.md).
 
 ### Entrypoints and action icons
 
@@ -141,9 +141,8 @@ These widget settings are separate from entrypoints. The host chooses the final 
 
 | Field | Choices and default behavior |
 |---|---|
-| **Display when launched by the model** | `inline`, `fullscreen`, or **No preference** |
 | **Supported resource display modes** | **Inline**, **Fullscreen**, or both. Neither selected leaves host defaults in effect |
-| **Initial resource display** | **Host default**, **Inline**, or **Fullscreen**. When supported modes are selected, the initial mode must be included |
+| **Initial display** | **Host default**, **Inline**, or **Fullscreen**. Applies to [!DNL ChatGPT], including launches by the model, and to [!DNL Claude], where **Fullscreen** requests the side panel. When supported modes are selected, the initial mode must be included |
 
 ### Composer mentions
 

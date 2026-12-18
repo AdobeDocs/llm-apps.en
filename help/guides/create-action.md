@@ -25,6 +25,7 @@ You need:
 
 - An LLM App.
 - Access to the app's handler and EDS repositories. For a Playground app, [invite yourself as a collaborator](/help/guides/create-app.md#playground-repository-access).
+- For an app with your own repositories, [permission to change the app](/help/guides/permissions.md#own-repositories). If the app shows **[!UICONTROL Read only]**, see [Read-only apps](/help/guides/permissions.md#read-only).
 
 ## How an action fits together
 

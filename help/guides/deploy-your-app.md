@@ -13,6 +13,8 @@ Once you have reviewed generated actions or pushed your own handler code to the 
 
 **In this guide:** Learn how to deploy your app to Stage, check the deployment result, and copy its MCP server URL for testing. Deploy to Production after testing succeeds.
 
+To deploy an app with your own repositories, you need [permission to change the app](/help/guides/permissions.md#own-repositories). If the app shows **[!UICONTROL Read only]**, **[!UICONTROL Deploy]** is unavailable; see [Read-only apps](/help/guides/permissions.md#read-only).
+
 ## Start the deployment
 
 Open the App Detail page and select **[!UICONTROL Deploy]**.
@@ -36,9 +38,9 @@ The deployment runs four steps:
 
 ## After a successful deployment
 
-When all steps complete, the dialog shows **Deploy successful**.
+When all steps complete, the dialog shows **[!UICONTROL Deploy successful]**.
 
-To dismiss the dialog, select **Close**. On the App Detail page, scroll to **[!UICONTROL Test the app]**:
+To dismiss the dialog, select **[!UICONTROL Close]**. On the App Detail page, scroll to **[!UICONTROL Test the app]**:
 
 ![App Detail — copy the MCP server URL](/help/assets/guide-onboarding-agent/app-mcp-url.png)
 

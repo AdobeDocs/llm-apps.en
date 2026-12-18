@@ -24,6 +24,7 @@ You need:
 - Permission to add dependencies and create blocks in that repository.
 - Permission to configure response headers for the EDS site.
 - An action in [!DNL LLM Apps] with a handler that returns `structuredContent`.
+- For an app with your own repositories, [permission to change the app](/help/guides/permissions.md#own-repositories). If the app shows **[!UICONTROL Read only]**, see [Read-only apps](/help/guides/permissions.md#read-only).
 
 When you link an existing repository, the platform checks for `scripts/aem.js`, `blocks/`, `styles/styles.css`, and `head.html`. The embed also imports `scripts/scripts.js` and calls its exported `decorateMain` function to prepare blocks. Keep the EDS block-loading contract intact. The required files alone do not confirm that a heavily customized project renders correctly.
 
@@ -144,7 +145,7 @@ For EDS configuration details, see the [Configuration Service](https://aem.live/
 
 ## Configure the action
 
-In [!DNL LLM Apps], open the action and select **[!UICONTROL LLM Widget details]**. Under **[!UICONTROL Widget information]**, set **[!UICONTROL Widget type]** to **[!UICONTROL EDS]**, then expand **[!UICONTROL Template URLs]**.
+In [!DNL LLM Apps], open the action and select **[!UICONTROL LLM Widget details]**. Under **[!UICONTROL Widget information]**, set **[!UICONTROL Widget type]** to **[!UICONTROL Edge Delivery Services block]**, then expand **[!UICONTROL Template URLs]**.
 
 Enter:
 

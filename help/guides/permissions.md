@@ -29,12 +29,10 @@ To create an app, or make **any** change to an existing one, you need all four o
 
 | # | Requirement | Who grants it | Where |
 |---|-------------|---------------|-------|
-| 1 | **Access to the app's [!DNL Cloud Manager] program**, plus any program that a linked repository belongs to | [!DNL Cloud Manager] administrator | [!DNL Cloud Manager] |
+| 1 | **Access to the app's [!DNL Cloud Manager] program** | [!DNL Cloud Manager] administrator | [!DNL Cloud Manager] |
 | 2 | The **Developer** role on any product profile in your organization. It does not have to be an [!DNL App Builder] profile | Organization or product administrator | Admin Console > product profile > **[!UICONTROL Developers]** |
 | 3 | An active **[!DNL App Builder]** entitlement: you are a user on an [!DNL App Builder] product profile | Organization or product administrator | Admin Console > [!DNL App Builder] > product profile > **[!UICONTROL Users]** |
 | 4 | **AEM Administrators** membership on the Author or Publish tier of **the app's selected environment** | AEM or organization administrator | Admin Console > AEM environment > **AEM Administrators** product profile > **[!UICONTROL Users]** |
-
-When the action or widget repository belongs to a different program than the app, being an AEM administrator in **any** environment of that program is enough.
 
 Things that do **not** count:
 
@@ -47,7 +45,7 @@ Things that do **not** count:
 
 Ask the administrators named in the table to:
 
-1. In [!DNL Cloud Manager], give the user access to the app's program, and to the program of each linked repository.
+1. In [!DNL Cloud Manager], give the user access to the app's program.
 1. In the Admin Console, open any product profile, select the **[!UICONTROL Developers]** tab, and add the user. Organization administrators can also use **[!UICONTROL Users]** > **[!UICONTROL Developers]** > **[!UICONTROL Add Developer]**.
 1. In the Admin Console, open an [!DNL App Builder] product profile and add the user on the **[!UICONTROL Users]** tab.
 1. In the Admin Console, open the AEM environment selected for the app, open its Author or Publish **AEM Administrators** product profile, and add the user on the **[!UICONTROL Users]** tab.

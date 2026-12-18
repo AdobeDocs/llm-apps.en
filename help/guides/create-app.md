@@ -99,7 +99,7 @@ On the welcome page, select **[!UICONTROL Create LLM App]**. You can also select
 ### Before you begin {#own-repositories-prerequisites}
 
 - The permissions to manage apps in the AEM environment that the app will belong to: access to its [!DNL Cloud Manager] program, the **Developer** role, an [!DNL App Builder] entitlement, and **AEM Administrators** membership in the environment. See [Permissions to create and manage apps](/help/guides/permissions.md).
-- Two repositories, one for action handlers and one for widgets. Empty repositories are fine, including a repository that contains only the README its git host created.
+- Two repositories in the same [!DNL Cloud Manager] program, one for action handlers and one for widgets. Empty repositories are fine, including a repository that contains only the README its git host created.
 - Both repositories [added to Cloud Manager](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-manager/content/managing-code/external-repositories) as private repositories, with ownership validated and the status **Ready**. [!DNL Cloud Manager] must be able to write to them; a read-only access token is not enough.
 
 Only repositories you host yourself are listed. Repositories hosted by Adobe in [!DNL Cloud Manager] are not supported.
@@ -142,7 +142,7 @@ Widgets are optional visual responses attached to actions, such as product cards
 
    ![Widget infrastructure setup — Widget source with Select widget repository manually](/help/assets/guide-infrastructure/widget-source.png)
 
-2. Under **[!UICONTROL Cloud Manager program]**, select the program that contains the widget repository. It can differ from the action repository's program.
+2. The **[!UICONTROL Cloud Manager program]** is the action repository's program and cannot be changed.
 3. Under **[!UICONTROL Edge Delivery Services repository]**, select the widget repository. Do not select the action repository.
 4. Select **[!UICONTROL Validate repository]**. Validation initializes an empty repository with the AEM boilerplate. An existing repository must be a compatible EDS project.
 

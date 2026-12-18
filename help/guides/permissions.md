@@ -27,12 +27,12 @@ Playground apps, which Adobe hosts, do not need the requirements below. You stil
 
 To create an app, or make **any** change to an existing one, you need all four of these. Changes include editing, deploying, and deleting the app, and changing its actions, variables, collaborators, submission, or code.
 
-| # | Requirement | Who grants it | Where |
-|---|-------------|---------------|-------|
-| 1 | **Access to the app's [!DNL Cloud Manager] program** | [!DNL Cloud Manager] administrator | [!DNL Cloud Manager] |
-| 2 | The **Developer** role on any product profile in your organization. It does not have to be an [!DNL App Builder] profile | Organization or product administrator | Admin Console > product profile > **[!UICONTROL Developers]** |
-| 3 | An active **[!DNL App Builder]** entitlement: you are a user on an [!DNL App Builder] product profile | Organization or product administrator | Admin Console > [!DNL App Builder] > product profile > **[!UICONTROL Users]** |
-| 4 | **AEM Administrators** membership on the Author or Publish tier of **the app's selected environment** | AEM or organization administrator | Admin Console > AEM environment > **AEM Administrators** product profile > **[!UICONTROL Users]** |
+| # | Requirement | Who grants it |
+|---|-------------|---------------|
+| 1 | **Access to the app's [!DNL Cloud Manager] program** | [!DNL Cloud Manager] administrator |
+| 2 | The **Developer** role on any product profile in your organization. It does not have to be an [!DNL App Builder] profile | Organization or product administrator |
+| 3 | An active **[!DNL App Builder]** entitlement in your organization. Administrators usually grant it by adding you as a user on an [!DNL Adobe Developer App Builder] product profile | Organization or product administrator |
+| 4 | **AEM Administrators** membership on the Author or Publish tier of **the app's selected environment** | AEM or organization administrator |
 
 Things that do **not** count:
 
@@ -46,9 +46,9 @@ Things that do **not** count:
 Ask the administrators named in the table to:
 
 1. In [!DNL Cloud Manager], give the user access to the app's program.
-1. In the Admin Console, open any product profile, select the **[!UICONTROL Developers]** tab, and add the user. Organization administrators can also use **[!UICONTROL Users]** > **[!UICONTROL Developers]** > **[!UICONTROL Add Developer]**.
-1. In the Admin Console, open an [!DNL App Builder] product profile and add the user on the **[!UICONTROL Users]** tab.
-1. In the Admin Console, open the AEM environment selected for the app, open its Author or Publish **AEM Administrators** product profile, and add the user on the **[!UICONTROL Users]** tab.
+1. In the Admin Console, assign the user the **Developer** role on a product profile, for example with **[!UICONTROL Add developers]**.
+1. In the Admin Console, add the user to an [!DNL Adobe Developer App Builder] product profile.
+1. In the Admin Console, under [!DNL Adobe Experience Manager as a Cloud Service], add the user to the **Users** of the Author or Publish **AEM Administrators** product profile of the app's environment.
 
 The user then reloads [!DNL LLM Apps]. Changes to AEM permissions may not apply immediately; if the app is still read-only, wait a few minutes and reload again.
 

@@ -7,6 +7,10 @@ description: Learn what Adobe LLM Apps is, how it works, and how to start buildi
 
 ## What is [!DNL Adobe LLM Apps]?
 
+>[!NOTE]
+>
+>Adobe LLM Apps is available to all AEM as a Cloud Service and AEM 6.5 AMS customers.
+
 [!DNL Adobe LLM Apps] lets your brand offer useful actions—such as product discovery, availability checks, or service bookings—inside supported AI assistants such as [!DNL ChatGPT] and [!DNL Claude].
 
 >[!VIDEO](https://video.tv.adobe.com/v/3504875/?learn=on&enablevpops)
